@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Network Engineer Roadmap</title>
+<meta name="claude:search" content="An interactive learning roadmap for becoming a network engineer and then a network or cloud architect. Ten phases are drawn as stations on a metro line, with a row of phase buttons; choosing one shows its topics, tagged by CCNA exam relevance and source course. Includes a CCNA-only filter, topic search and a project list mapped to phases. Similar to a study guide or skill tree.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning guide, crisp and confident
+   IDEA a metro map: each phase is a station, each stage a coloured line, the architect role is the terminus
+   PICTURE the full roadmap drawn as one thick metro line; the chosen station is filled
+   COLOUR white ground, black ink, line colours red, blue, amber, green; night #0e1116
+   TYPE Figtree 800 for display, Figtree for text
+   LAYOUT laptop: title + key figures across the top, map full width, phase buttons, phase detail; phone: title, figures, vertical line, buttons, detail */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111111,#f1f2f4);--soft:light-dark(#5b6170,#a3a9b6);--rule:light-dark(#e4e6ea,#262b35);--panel:light-dark(#f6f7f9,#161a22);--a:#e6261f;--b:#0a5cff;--c:#ffb400;--d:#00a05a;--station:light-dark(#ffffff,#0e1116)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+h3{font-size:16px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
+h3 small{color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.lead{color:var(--soft);max-width:62ch;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{border-top:4px solid var(--ink);padding-top:8px}
+.stat b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--soft)}
+.hint{display:flex;align-items:center;gap:10px;margin:26px 0 0;font-weight:600;font-size:15px}
+.hint svg{flex:none}
+#map{width:100%;margin-top:4px}
+#map svg{display:block;width:100%}
+#map text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Figtree,system-ui,sans-serif}
+.st{cursor:pointer}
+.st:hover circle.ring{stroke-width:7}
+.st:focus{outline:none}
+.st:focus-visible circle.ring{stroke-width:8;stroke:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:6px;font-size:14px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:28px;height:7px;border-radius:4px;display:inline-block}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 14px;scroll-snap-type:x proximity}
+.tabs button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font:600 14px Figtree,sans-serif;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:42px;white-space:nowrap}
+.tabs button:hover{border-color:var(--ink)}
+.tabs button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--ink);font:600 14px Figtree,sans-serif;padding:9px 16px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input[type=search]{font:16px Figtree,sans-serif;padding:9px 14px;border:1.5px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);width:min(280px,100%);min-height:40px}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-left:10px solid var(--line);padding-left:16px;margin-bottom:18px}
+.kicker{font-size:14px;font-weight:600;color:var(--soft)}
+.facts{font-size:14px;color:var(--soft);text-align:right}
+.facts b{display:block;color:var(--ink);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grp{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;border-top:4px solid var(--line)}
+.grp ul{list-style:none;margin:0;padding:0}
+.grp li{padding:7px 0 7px 18px;border-top:1px solid var(--rule);font-size:15px;line-height:1.4;position:relative}
+.grp li:first-child{border-top:0}
+.grp li::before{content:'';position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--line)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:1px;border:1px solid var(--rule);color:var(--soft);white-space:nowrap}
+.tag.c{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+mark{background:color-mix(in srgb,var(--c) 45%,transparent);color:inherit;border-radius:3px}
+.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:18px;font-size:15px;color:var(--soft)}
+.foot strong{color:var(--ink)}
+.nav{display:flex;gap:8px}
+.nav button{border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:600 14px Figtree,sans-serif;border-radius:999px;padding:8px 16px;cursor:pointer;min-height:42px}
+.nav button:disabled{opacity:.35;cursor:default}
+.empty{color:var(--soft);padding:20px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+.chip{display:inline-block;font:600 12px Figtree,sans-serif;color:#fff;border-radius:999px;padding:3px 10px;margin:0 4px 4px 0;border:0;cursor:pointer;white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px}
+ol.ladder{margin:0;padding-left:20px}
+ol.ladder li{padding:6px 0;border-bottom:1px solid var(--rule)}
+.src{font-size:13px;color:var(--soft)}
+.src a{color:inherit}
+@media(max-width:900px){.top,.cols{grid-template-columns:minmax(0,1fr)}.groups{grid-template-columns:minmax(0,1fr)}.facts{text-align:left}}
+@media(max-width:600px){.stats{gap:8px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-size:12px;flex:none}}
+</style>
+</head>
+<body>
+
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Network Engineer Roadmap</h1>
+      <p class="lead">Ten phases from CCNA to network/cloud architect, combining roadmap.sh, AlgoMaster's Computer Networks course and the CCNA syllabus.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>10</b><span>phases</span></div>
+      <div class="stat"><b id="nTopics">0</b><span>topics to learn</span></div>
+      <div class="stat"><b id="nCcna">0</b><span>on the CCNA exam</span></div>
+    </div>
+  </div>
+  <p class="hint"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Tap any station on the line to see what to learn in that phase.</p>
+  <div id="map" aria-label="Roadmap metro map"></div>
+  <div class="legend" id="legend"></div>
+</div></section>
+
+<section class="band" id="phases" style="padding-top:8px"><div class="wrap">
+  <div class="tabs" id="tabs" role="group" aria-label="Choose a phase"></div>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Topic filter">
+      <button id="fAll" aria-pressed="true">All topics</button>
+      <button id="fCcna" aria-pressed="false">CCNA ★ only</button>
+    </div>
+    <input type="search" id="q" placeholder="Search all phases, e.g. OSPF" aria-label="Search topics">
+  </div>
+  <div id="detail"></div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <div class="cols">
+    <div>
+      <h2>Projects by phase</h2>
+      <p class="lead" style="margin-bottom:12px">Build one project per phase to prove what you learned. Tap a phase chip to open that phase.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Project</th><th>Phases</th><th>Key skills</th></tr></thead><tbody id="proj"></tbody></table></div>
+    </div>
+    <div>
+      <h2>Certifications</h2>
+      <div class="scroll"><table class="stack"><thead><tr><th>Certification</th><th>When</th></tr></thead><tbody id="certs"></tbody></table></div>
+      <h2 style="margin-top:28px">Career ladder</h2>
+      <ol class="ladder">
+        <li><strong>NOC engineer or network support:</strong> monitoring, alerts, first-line troubleshooting</li>
+        <li><strong>Network engineer:</strong> routers, switches, firewalls and VPNs</li>
+        <li><strong>Senior or cloud network engineer:</strong> design, migrations, automation</li>
+        <li><strong>Network/cloud architect:</strong> large-scale secure and hybrid designs</li>
+      </ol>
+    </div>
+  </div>
+  <p class="src" style="margin-top:28px">★ CCNA = on the CCNA 200-301 exam (check Cisco's current blueprint before booking) · AM = <a href="https://algomaster.io/learn/computer-networks/course-roadmap">AlgoMaster Computer Networks</a> · RM = <a href="https://roadmap.sh/network-engineer">roadmap.sh Network Engineer</a>.</p>
+</div></section>
+
+<script>
+{
+const STAGES=[
+  {id:'a',name:'CCNA core',when:'Months 1–3',color:'var(--a)'},
+  {id:'b',name:'Protocol depth',when:'Months 4–6',color:'var(--b)'},
+  {id:'c',name:'Automation and cloud',when:'Months 7–12',color:'var(--c)'},
+  {id:'d',name:'Career',when:'Year 2+',color:'var(--d)'}
+];
+// topic tags after "|": C = CCNA, A = AlgoMaster, R = roadmap.sh
+const PH=[
+{n:0,s:'a',short:'Basics',name:'Foundations',time:'2–3 weeks',goal:'Explain how data gets from your laptop to a website, layer by layer, without notes.',labs:'Project 1',g:[
+ ['How networks and the internet work',['What a network is; how the internet works|R','20 must-know networking concepts|A','What happens when you type a URL, end to end|A','Binary, decimal and hexadecimal conversion|C']],
+ ['Models and encapsulation',['OSI 7-layer model: what each layer does and its PDU|CAR','TCP/IP 4-layer model and how it maps to OSI|CAR','Packet structure and encapsulation|CA']],
+ ['Network types, topologies, architectures',['LAN, WAN, MAN, PAN, WLAN, SAN, VPN and the internet|CAR','Topologies; two-tier vs three-tier campus; spine-leaf|CR','Client-server vs peer-to-peer; SOHO; on-premises vs cloud|CR','Virtual networks|R']],
+ ['Devices and media',['Routers, L2/L3 switches, firewalls, IPS, APs, WLCs, endpoints, servers|CR','Copper (UTP categories), single-mode vs multimode fiber, wireless|CR','Straight-through vs crossover, connectors, PoE|C','Collisions, errors, duplex and speed mismatch|C']],
+ ['Troubleshooting mindset',['Methodologies: top-down, bottom-up, divide and conquer|R','Common network issues and how to isolate them|R']]]},
+{n:1,s:'a',short:'Layer 2',name:'Data link layer and switching',time:'3 weeks',goal:'Build and troubleshoot a multi-VLAN campus switched network.',labs:'Projects 2 and 3',g:[
+ ['Ethernet and addressing',['Ethernet frames: preamble, MACs, EtherType, FCS|CA','MAC addresses vs IP addresses|CA','Switches vs hubs vs routers; collision and broadcast domains|CA','MAC address table: learning, flooding, forwarding, aging|C','ARP; gratuitous and proxy ARP|CA']],
+ ['VLANs and segmentation',['VLANs and network segmentation|CA','Access and trunk ports, 802.1Q, native VLAN|C','Inter-VLAN routing: router-on-a-stick and SVIs|C','Voice VLAN|C']],
+ ['Loop prevention and aggregation',['Spanning Tree: root election, port roles and states|C','Rapid PVST+, PortFast, BPDU Guard, root tuning|C','EtherChannel: LACP, PAgP, static|C','CDP and LLDP|C']],
+ ['Wireless',['Wi-Fi: 802.11a/b/g/n/ac/ax, bands, channels, SSIDs|CAR','Autonomous, lightweight, cloud-managed APs; CAPWAP, WLC|C','WPA2, WPA3, PSK vs enterprise|CR','Coverage and capacity planning|R']]]},
+{n:2,s:'a',short:'Layer 3',name:'Network layer, IP and routing',time:'4 weeks',goal:'Subnet in your head and design a redundant multi-site routed network.',labs:'Projects 1, 4, 5 and 6',g:[
+ ['IPv4 and IPv6',['IPv4 addressing, private ranges, and why it is running out|CA','Subnetting, CIDR, VLSM, summarization|CA','IPv6 address types: GUA, link-local, ULA, multicast, anycast|CA','SLAAC, EUI-64, NDP; dual-stack|C','Verifying IP settings on Windows, macOS, Linux|C']],
+ ['Routing',['Routing table, longest prefix match, AD, metrics|CA','Static, default and floating static routes|C','Distance vector vs link state|R','OSPFv2 single-area: neighbors, DR/BDR, cost|CA','OSPF multi-area and OSPFv3|','EIGRP concepts|R','BGP: eBGP vs iBGP, path attributes|AR']],
+ ['Addressing services',['NAT and PAT: static, dynamic, overload|CA','DHCP: DORA, relay agents, DHCPv6|CA','ICMP, ping and traceroute|CA']],
+ ['High availability',['High availability and failover concepts|R','HSRP; VRRP and GLBP|CR']]]},
+{n:5,s:'a',short:'Security',name:'Network security',time:'3 weeks',goal:'Harden the edge and access layer, and explain how common attacks are stopped.',labs:'Projects 7 and 8',g:[
+ ['Security fundamentals',['Threats, vulnerabilities, exploits; CIA triad|C','Security program: awareness, training, physical access|C','Password policies, MFA, certificates, biometrics|C','AAA: RADIUS and TACACS+|CR']],
+ ['Device and access-layer hardening',['Device access: enable secret, SSH only, local users|C','Standard and extended ACLs (IPv4 and IPv6)|C','Port security, DHCP snooping, Dynamic ARP Inspection|C','802.1X and network access control|CR']],
+ ['Attacks',['MITM, replay, downgrade|A','DDoS: SYN floods, amplification, Slowloris|A','DNS spoofing and cache poisoning|A','MAC flooding, VLAN hopping, ARP spoofing, rogue DHCP|']],
+ ['Defenses and secure connectivity',['Firewalls: stateless, stateful, NGFW; IDS vs IPS|CAR','TLS deep dive; certificate validation failures|A','Site-to-site and remote-access VPN; IPsec, GRE, WireGuard, OpenVPN|CAR','Zero trust networking|A','WPA2/WPA3 configuration via GUI|C']]]},
+{n:3,s:'b',short:'Transport',name:'Transport layer: TCP and UDP',time:'2 weeks',goal:'Read a TCP conversation in Wireshark and explain every flag, number and delay.',labs:'Project 3',g:[
+ ['Core',['TCP vs UDP: when each wins|CA','Ports, sockets, well-known ports|C','TCP three-way handshake|CA','Connection termination and TIME_WAIT|A','TCP header anatomy|A']],
+ ['Reliability and control',['Sequence numbers, ACKs, retransmission|A','Flow control and the sliding window|CA','Congestion control: slow start, AIMD, Reno, Cubic, BBR|A','Head-of-line blocking|A','UDP internals|A','TCP tuning knobs in production|A']]]},
+{n:4,s:'b',short:'App protocols',name:'Application protocols and services',time:'3 weeks',goal:'Debug DNS, HTTP and TLS problems, and run the services every network depends on.',labs:'Project 9',g:[
+ ['DNS',['DNS hierarchy; recursive vs iterative resolution|CA','Record types: A, AAAA, CNAME, MX, NS, TXT, PTR, SOA|A','Caching and TTLs|A','Anycast and GeoDNS|A','DoH, DoT and DNSSEC|A','Public resolvers: Cloudflare, Google, OpenDNS, Quad9|R','Debugging with dig and nslookup|A']],
+ ['HTTP, HTTPS and TLS',['Request/response, methods, status codes, headers|A','HTTP/1.1 vs HTTP/2 vs HTTP/3; multiplexing|A','HTTP/2 internals; HTTP/3 and QUIC|A','TLS handshake; certificates and PKI|A','Caching in browsers, proxies and CDNs|A']],
+ ['Modern and classic protocols',['WebSockets, SSE, long polling|A','gRPC, Protocol Buffers, GraphQL concerns|A','MQTT for IoT|A','SMTP, FTP/TFTP and SSH|CA']],
+ ['Network operations services',['NTP|C','SNMP|C','Syslog and severity levels|C','QoS: marking, queuing, policing vs shaping|C']]]},
+{n:6,s:'b',short:'Tools',name:'Tools, troubleshooting and performance',time:'2 weeks, then ongoing',goal:'Find where a problem is with evidence, not guesses.',labs:'Break-and-fix scenarios in every project',g:[
+ ['Tools',['Wireshark deep dive|A','tcpdump|A','netstat, ss, lsof|A','curl and wget|A','traceroute, mtr, ping|A','iperf bandwidth testing|A','Cisco show and debug commands|C','Packet Tracer, GNS3, EVE-NG, CML|R','Network diagrams and addressing tables|R']],
+ ['Monitoring',['SNMP polling, NetFlow, syslog collection|R','LibreNMS, Zabbix, Prometheus + Grafana|']],
+ ['Performance',['Latency vs throughput vs bandwidth; BDP|A','Where latency comes from|A','TCP optimization, pooling, keep-alive|A','Caching strategies, CDNs, compression|A','Finding bottlenecks in production|A','Reading a packet capture to find a real bug|A']]]},
+{n:7,s:'c',short:'Automation',name:'Linux, programming and automation',time:'6–8 weeks',goal:'Never configure 20 devices by hand again, and understand the code you run.',labs:'Project 10',g:[
+ ['Linux for networking',['Linux CLI, files, permissions, services|R','ip, ss, nftables, netplan; namespaces|R','Bash scripting|R']],
+ ['Socket programming (Python)',['TCP and UDP sockets|A','Multiple clients with threads|A','Non-blocking I/O, select(), epoll|A','asyncio networking|A','Concurrent TCP echo server|A']],
+ ['Network automation',['Controller-based networking and SDN|CR','JSON, YAML, XML|C','REST APIs, authentication, Postman|C','Python: Netmiko, NAPALM, Nornir|','NETCONF, RESTCONF, YANG|','Ansible; Puppet and Chef concepts|CR','Terraform (Infrastructure as Code)|R','Git workflow and CI for configs|']]]},
+{n:8,s:'c',short:'Cloud',name:'Cloud, data center and distributed systems',time:'3–4 months',goal:'Design hybrid networks that connect sites to the cloud and survive failures.',labs:'Capstone: hybrid cloud VPN',g:[
+ ['Virtualization and data center',['Virtual switches, containers, VRFs|C','NFV, SDN, VXLAN and EVPN|R','Spine-leaf design|','SD-WAN concepts|','Docker and Kubernetes networking|R']],
+ ['Cloud networking',['IaaS, PaaS, SaaS; public, private, hybrid|CR','AWS VPC, route tables, IGW, NAT GW, SG vs NACL|','Peering, Transit Gateway, VPN, Direct Connect, Route 53|','Azure VNet, NSG, VPN Gateway, ExpressRoute|','Cloud load balancers and CDNs|','Hybrid and multi-cloud patterns|']],
+ ['Load balancing and HA',['Layer 4 vs layer 7 load balancing|AR','Round robin, least connections, hashing|R','Health checks and service discovery|A','Graceful shutdown, connection draining|A']],
+ ['Distributed systems networking',['Eight fallacies of distributed computing|A','Timeouts, partial failures, partitions|A','Retries, backoff, idempotency|A','Circuit breakers, backpressure, rate limiting|A']]]},
+{n:9,s:'d',short:'Career',name:'Certifications and career',time:'Ongoing',goal:'Turn skills into a job and a reputation people trust.',labs:'Your portfolio and channel',g:[
+ ['Alongside every stage',['Every project on GitHub with diagram, configs, verification, break-fix notes|','One English video per week|','LinkedIn profile and posts per project|','Subnetting and troubleshooting interview drills|','Teach a community topic every month|']],
+ ['Certifications',['CCNA 200-301|C','AWS SAA or Azure AZ-700|','DevNet Associate or Ansible/Terraform cert|','CCNP Enterprise or a specialty|']]]}
+];
+const PROJ=[['1','Branch office from scratch',[0,2],'VLSM, DHCP, DNS, static routing, NAT'],['2','Campus switching',[1],'VLANs, trunks, STP, EtherChannel'],['3','Wireshark protocol analysis',[1,3,4],'ARP, DHCP, DNS, TCP, ICMP'],['4','Multi-site OSPF WAN',[2],'Multi-area OSPF, summarization'],['5','Gateway redundancy',[2],'HSRP, failover tests'],['6','IPv6 dual-stack migration',[2],'IPv6, OSPFv3'],['7','Secure edge',[5],'ACLs, NAT/PAT, SSH, port security'],['8','Site-to-site VPN',[5],'IPsec, GRE'],['9','Network operations',[4,6],'Syslog, SNMP, NTP, Grafana'],['10','Python and Ansible automation',[7],'Netmiko, Ansible'],['C','Capstone: hybrid cloud VPN',[8],'AWS VPC, site-to-site VPN'],['11','Concurrent TCP chat server',[3,7],'Sockets, threads, asyncio'],['12','DNS and HTTPS lab',[4,5],'Unbound, Nginx, Let\'s Encrypt'],['13','Packet-capture bug hunts',[6],'Wireshark, tcpdump, mtr, iperf'],['14','WireGuard remote-access VPN',[5,7],'WireGuard, nftables'],['15','Terraform AWS multi-tier VPC',[7,8],'Terraform, VPC, load balancer'],['16','Kubernetes networking lab',[8],'CNI, services, ingress'],['17','NetDevOps pipeline',[7],'GitHub Actions, Ansible, Batfish'],['18','IoT DDoS detection',[5,6],'CIC-IoT-2023, live traffic']];
+const CERTS=[['Cisco CCNA 200-301','Months 1–3'],['AWS SAA or Azure AZ-700','Months 7–12'],['DevNet Associate (optional)','Year 1–2'],['CCNP or a specialty','After 1–2 years'],['CCIE or cloud professional','Long term']];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const stage=id=>STAGES.find(s=>s.id===id);
+const topics=p=>p.g.flatMap((gr,gi)=>gr[1].map(t=>{const [text,tags]=t.split('|');return {text,tags:tags||'',gi}}));
+const ALL=PH.flatMap(p=>topics(p));
+document.getElementById('nTopics').textContent=ALL.length;
+document.getElementById('nCcna').textContent=ALL.filter(t=>t.tags.includes('C')).length;
+
+let sel=0,onlyCcna=false,q='';
+const fromHash=()=>{const m=location.hash.match(/^#phase-(\d)$/);if(m&&PH.some(p=>p.n===+m[1]))sel=+m[1]};
+fromHash();
+
+const map=document.getElementById('map');
+function drawMap(){
+  const W=map.clientWidth||800,vert=W<760;
+  const order=[...PH.map(p=>({p,short:p.short,n:p.n,s:p.s})),{goal:true,short:'Architect',s:'d'}];
+  let H,pos;
+  if(!vert){
+    H=210;const x0=46,x1=W-60,step=(x1-x0)/(order.length-1),lvl={a:74,b:136,c:74,d:136};
+    pos=order.map((o,i)=>({x:x0+i*step,y:lvl[o.s]}));
+  }else{const step=54;H=order.length*step+16;pos=order.map((o,i)=>({x:30,y:28+i*step}))}
+  let segs='';
+  for(let i=0;i<order.length-1;i++){
+    const a=pos.at(i),b=pos.at(i+1),c=stage(order.at(i+1).s).color;let d;
+    if(a.y===b.y||vert)d=`M${a.x} ${a.y}L${b.x} ${b.y}`;
+    else{const dy=Math.abs(b.y-a.y),mx=(a.x+b.x)/2;d=`M${a.x} ${a.y}L${mx-dy/2} ${a.y}L${mx+dy/2} ${b.y}L${b.x} ${b.y}`}
+    segs+=`<path d="${d}" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  const sts=order.map((o,i)=>{
+    const {x,y}=pos.at(i),c=stage(o.s).color,on=!o.goal&&o.n===sel,r=on?16:13;
+    const lab1=o.goal?'Goal':`Phase ${o.n}`;
+    let lt;
+    if(vert)lt=`<text x="${x+30}" y="${y+5}" font-size="15" font-weight="${on?800:600}" fill="var(--ink)">${lab1} · ${esc(o.short)}</text>`;
+    else{const up=y<100,ty=up?y-28:y+36;lt=`<text x="${x}" y="${ty}" text-anchor="middle" font-size="13" fill="var(--soft)">${lab1}</text><text x="${x}" y="${ty+(up?-17:18)}" text-anchor="middle" font-size="15" font-weight="${on?800:600}" fill="var(--ink)">${esc(o.short)}</text>`}
+    const ring=o.goal?`<circle cx="${x}" cy="${y}" r="${r+5}" fill="var(--station)" stroke="var(--ink)" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r}" fill="var(--station)" stroke="var(--ink)" stroke-width="3"/>`:`<circle cx="${x}" cy="${y}" r="24" fill="transparent"/><circle class="ring" cx="${x}" cy="${y}" r="${r}" fill="${on?c:'var(--station)'}" stroke="${on?'var(--ink)':c}" stroke-width="${on?4:4}"/>`;
+    const attrs=o.goal?'':` class="st" tabindex="0" role="button" aria-label="Open phase ${o.n}, ${esc(o.p.name)}" data-n="${o.n}"`;
+    return `<g${attrs}>${ring}${lt}</g>`;
+  }).join('');
+  map.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Roadmap metro map">${segs}${sts}</svg>`;
+  map.querySelectorAll('.st').forEach(g=>{const go=()=>pick(+g.dataset.n,true);g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+}
+const ro=new ResizeObserver(()=>drawMap());ro.observe(map);
+
+document.getElementById('legend').innerHTML=STAGES.map(s=>`<span><i style="background:${s.color}"></i><strong>${s.when}</strong> ${esc(s.name)}</span>`).join('');
+
+const tabs=document.getElementById('tabs');
+function drawTabs(){
+  tabs.innerHTML=PH.map(p=>`<button data-n="${p.n}" aria-pressed="${!q&&p.n===sel}"><i style="background:${stage(p.s).color}"></i>${p.n} · ${esc(p.short)}</button>`).join('');
+  const cur=tabs.querySelector('[aria-pressed=true]');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.n,false)});
+
+const tagHtml=t=>(t.includes('C')?'<span class="tag c">★ CCNA</span>':'')+(t.includes('A')?'<span class="tag">AM</span>':'')+(t.includes('R')?'<span class="tag">RM</span>':'');
+const hi=(text,ql)=>{if(!ql)return esc(text);const i=text.toLowerCase().indexOf(ql);if(i<0)return esc(text);return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+ql.length))+'</mark>'+esc(text.slice(i+ql.length))};
+function drawDetail(){
+  const box=document.getElementById('detail'),ql=q.trim().toLowerCase();
+  const match=t=>(!onlyCcna||t.tags.includes('C'))&&(!ql||t.text.toLowerCase().includes(ql));
+  const list=ql?PH:PH.filter(p=>p.n===sel);
+  let html='';
+  for(const p of list){
+    const st=stage(p.s),ts=topics(p),cc=ts.filter(t=>t.tags.includes('C')).length;
+    const groups=p.g.map((gr,gi)=>{
+      const items=ts.filter(t=>t.gi===gi&&match(t));
+      if(!items.length)return '';
+      return `<div class="grp"><h3>${esc(gr[0])}<small>${items.length}</small></h3><ul>${items.map(t=>`<li>${hi(t.text,ql)}${tagHtml(t.tags)}</li>`).join('')}</ul></div>`;
+    }).join('');
+    if(ql&&!groups)continue;
+    const idx=PH.indexOf(p),prev=PH.at(idx-1),next=PH.at(idx+1);
+    const nav=ql?'':`<div class="nav"><button data-go="${idx>0?prev.n:''}"${idx>0?'':' disabled'}>← ${idx>0?'Phase '+prev.n:'Previous'}</button><button data-go="${next?next.n:''}"${next?'':' disabled'}>${next?'Phase '+next.n:'Next'} →</button></div>`;
+    html+=`<div style="--line:${st.color};margin-bottom:34px"><div class="head"><div><div class="kicker">${st.when} · ${esc(st.name)} · ${esc(p.time)}</div><h2>Phase ${p.n}: ${esc(p.name)}</h2><p class="lead">${esc(p.goal)}</p></div><div class="facts"><b>${ts.length}</b>topics · ${cc} on CCNA</div></div>${groups?`<div class="groups">${groups}</div>`:'<p class="empty">No CCNA ★ topics in this phase. Switch to All topics.</p>'}<div class="foot"><span><strong>Build:</strong> ${esc(p.labs)}</span>${nav}</div></div>`;
+  }
+  box.innerHTML=html||`<p class="empty">No topics match “${esc(q)}”.</p>`;
+}
+document.getElementById('detail').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&b.dataset.go!=='')pick(+b.dataset.go,true)});
+
+document.getElementById('proj').innerHTML=PROJ.map(r=>`<tr><td data-l="#"><strong>${r[0]}</strong></td><td data-l="Project">${esc(r[1])}</td><td data-l="Phases">${r[2].map(n=>{const p=PH.find(x=>x.n===n);return `<button class="chip" style="background:${stage(p.s).color}${p.s==='c'?';color:#111':''}" data-n="${n}" aria-label="Open phase ${n}">Phase ${n}</button>`}).join('')}</td><td data-l="Skills">${esc(r[3])}</td></tr>`).join('');
+document.getElementById('proj').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pick(+b.dataset.n,true)});
+document.getElementById('certs').innerHTML=CERTS.map(r=>`<tr><td data-l="Certification">${esc(r[0])}</td><td data-l="When" style="white-space:nowrap">${esc(r[1])}</td></tr>`).join('');
+
+function pick(n,scroll){
+  sel=n;q='';document.getElementById('q').value='';
+  if(location.hash!==`#phase-${n}`)history.replaceState(null,'',`#phase-${n}`);
+  refresh();
+  if(scroll){const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;document.getElementById('phases').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+}
+function refresh(){drawMap();drawTabs();drawDetail()}
+const fa=document.getElementById('fAll'),fc=document.getElementById('fCcna');
+fa.onclick=()=>{onlyCcna=false;fa.setAttribute('aria-pressed','true');fc.setAttribute('aria-pressed','false');drawDetail()};
+fc.onclick=()=>{onlyCcna=true;fc.setAttribute('aria-pressed','true');fa.setAttribute('aria-pressed','false');drawDetail()};
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value;drawTabs();drawDetail()});
+window.addEventListener('hashchange',()=>{fromHash();refresh()});
+refresh();
+}
+</script>
+
+</body>
+</html>
