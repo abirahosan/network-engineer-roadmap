@@ -1,35 +1,35 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Network Engineer Roadmap</title>
-<meta name="claude:search" content="An interactive learning roadmap for becoming a network engineer and then a network or cloud architect. Ten phases are drawn as stations on a metro line, with a row of phase buttons; choosing one shows its topics, tagged by CCNA exam relevance and source course. Includes a CCNA-only filter, topic search and a project list mapped to phases. Similar to a study guide or skill tree.">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="An interactive learning roadmap from zero to network or cloud architect. Seventeen phases are drawn as stations on a metro line; choosing one lists its topics, tagged for the CCNA 200-301 v2.0 exam, the Bangladesh job market and their source course, and each topic links to the hands-on project that covers it. Includes filters, search, a project view and certifications. Similar to a study guide or skill tree.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday learning guide, crisp and confident
-   IDEA a metro map: each phase is a station, each stage a coloured line, the architect role is the terminus
-   PICTURE the full roadmap drawn as one thick metro line; the chosen station is filled
-   COLOUR white ground, black ink, line colours red, blue, amber, green; night #0e1116
-   TYPE Figtree 800 for display, Figtree for text
-   LAYOUT laptop: title + key figures across the top, map full width, phase buttons, phase detail; phone: title, figures, vertical line, buttons, detail */
+/* IDEA a metro map: phases are stations, stages are coloured lines, architect is the terminus. Figtree; white/black with red, blue, amber, green lines. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111111,#f1f2f4);--soft:light-dark(#5b6170,#a3a9b6);--rule:light-dark(#e4e6ea,#262b35);--panel:light-dark(#f6f7f9,#161a22);--a:#e6261f;--b:#0a5cff;--c:#ffb400;--d:#00a05a;--station:light-dark(#ffffff,#0e1116)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;margin:0;overflow-x:clip}
-.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h1{font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
 h2{font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
-h3{font-size:16px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
-h3 small{color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
-.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
-.lead{color:var(--soft);max-width:62ch;margin:0}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lead{color:var(--soft);max-width:66ch;margin:0}
+.scroll{overflow-x:auto}
+button{font-family:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:end}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .stat{border-top:4px solid var(--ink);padding-top:8px}
-.stat b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.stat b{display:block;font-size:clamp(26px,3.2vw,38px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:var(--soft)}
 .hint{display:flex;align-items:center;gap:10px;margin:26px 0 0;font-weight:600;font-size:15px}
 .hint svg{flex:none}
@@ -43,87 +43,102 @@ h3 small{color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
 .legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:6px;font-size:14px}
 .legend span{display:flex;align-items:center;gap:8px}
 .legend i{width:28px;height:7px;border-radius:4px;display:inline-block}
+.note{font-size:14px;color:var(--soft);margin-top:14px;max-width:90ch}
+.note strong{color:var(--ink)}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Network Engineer Roadmap</h1>
+      <p class="lead">Everything to learn from zero to network/cloud architect, in 17 phases. Every topic is covered by a hands-on project, so by the end your portfolio proves all of it.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>17</b><span>phases</span></div>
+      <div class="stat"><b id="nTopics"></b><span>topics</span></div>
+      <div class="stat"><b id="nCcna"></b><span>on CCNA v2.0</span></div>
+      <div class="stat"><b id="nProj"></b><span>projects</span></div>
+    </div>
+  </div>
+  <p class="hint"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Tap any station on the line to see what to learn in that phase.</p>
+  <div id="map" aria-label="Roadmap metro map"></div>
+  <div class="legend" id="legend"></div>
+  <p class="note"><strong>CCNA note:</strong> the exam switches from v1.1 to v2.0 on 3 February 2027. Starting now on a 3-month plan, you will sit v2.0, so ★ tags follow v2.0. Check Cisco's official exam topics PDF before booking.</p>
+</div></section>
+
+<style>
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 14px;scroll-snap-type:x proximity}
-.tabs button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font:600 14px Figtree,sans-serif;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:42px;white-space:nowrap}
+.tabs button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:42px;white-space:nowrap}
 .tabs button:hover{border-color:var(--ink)}
 .tabs button i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
-.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
-.seg button{border:0;background:none;color:var(--ink);font:600 14px Figtree,sans-serif;padding:9px 16px;cursor:pointer;min-height:40px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:22px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--ink);font-weight:600;font-size:14px;padding:9px 16px;cursor:pointer;min-height:40px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-input[type=search]{font:16px Figtree,sans-serif;padding:9px 14px;border:1.5px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);width:min(280px,100%);min-height:40px}
+input[type=search]{font:16px Figtree,sans-serif;padding:9px 14px;border:1.5px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);width:min(300px,100%);min-height:40px}
 .head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-left:10px solid var(--line);padding-left:16px;margin-bottom:18px}
 .kicker{font-size:14px;font-weight:600;color:var(--soft)}
 .facts{font-size:14px;color:var(--soft);text-align:right}
 .facts b{display:block;color:var(--ink);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
 .groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .grp{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;border-top:4px solid var(--line)}
+.grp h3{font-size:16px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
+.grp h3 small{color:var(--soft);font-weight:500}
 .grp ul{list-style:none;margin:0;padding:0}
-.grp li{padding:7px 0 7px 18px;border-top:1px solid var(--rule);font-size:15px;line-height:1.4;position:relative}
+.grp li{padding:7px 0 7px 18px;border-top:1px solid var(--rule);font-size:15px;line-height:1.45;position:relative}
 .grp li:first-child{border-top:0}
 .grp li::before{content:'';position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--line)}
 .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:1px;border:1px solid var(--rule);color:var(--soft);white-space:nowrap}
 .tag.c{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag.b{border-color:var(--d);color:var(--d)}
+.pchip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.pchip:hover{background:var(--ink);color:var(--bg)}
 mark{background:color-mix(in srgb,var(--c) 45%,transparent);color:inherit;border-radius:3px}
 .foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:18px;font-size:15px;color:var(--soft)}
 .foot strong{color:var(--ink)}
 .nav{display:flex;gap:8px}
-.nav button{border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:600 14px Figtree,sans-serif;border-radius:999px;padding:8px 16px;cursor:pointer;min-height:42px}
+.nav button,.back{border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px;border-radius:999px;padding:8px 16px;cursor:pointer;min-height:42px}
 .nav button:disabled{opacity:.35;cursor:default}
 .empty{color:var(--soft);padding:20px 0}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-size:13px;color:var(--soft);font-weight:600}
-.chip{display:inline-block;font:600 12px Figtree,sans-serif;color:#fff;border-radius:999px;padding:3px 10px;margin:0 4px 4px 0;border:0;cursor:pointer;white-space:nowrap}
-.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px}
-ol.ladder{margin:0;padding-left:20px}
-ol.ladder li{padding:6px 0;border-bottom:1px solid var(--rule)}
-.src{font-size:13px;color:var(--soft)}
-.src a{color:inherit}
-@media(max-width:900px){.top,.cols{grid-template-columns:minmax(0,1fr)}.groups{grid-template-columns:minmax(0,1fr)}.facts{text-align:left}}
-@media(max-width:600px){.stats{gap:8px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-size:12px;flex:none}}
+.pdesc{font-size:17px;max-width:70ch;margin:6px 0 0}
+@media(max-width:900px){.groups{grid-template-columns:minmax(0,1fr)}.facts{text-align:left}}
 </style>
-</head>
-<body>
-
-
-<section class="band"><div class="wrap">
-  <div class="top">
-    <div>
-      <h1>Network Engineer Roadmap</h1>
-      <p class="lead">Ten phases from CCNA to network/cloud architect, combining roadmap.sh, AlgoMaster's Computer Networks course and the CCNA syllabus.</p>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>10</b><span>phases</span></div>
-      <div class="stat"><b id="nTopics">0</b><span>topics to learn</span></div>
-      <div class="stat"><b id="nCcna">0</b><span>on the CCNA exam</span></div>
-    </div>
-  </div>
-  <p class="hint"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Tap any station on the line to see what to learn in that phase.</p>
-  <div id="map" aria-label="Roadmap metro map"></div>
-  <div class="legend" id="legend"></div>
-</div></section>
-
 <section class="band" id="phases" style="padding-top:8px"><div class="wrap">
   <div class="tabs" id="tabs" role="group" aria-label="Choose a phase"></div>
   <div class="tools">
     <div class="seg" role="group" aria-label="Topic filter">
-      <button id="fAll" aria-pressed="true">All topics</button>
-      <button id="fCcna" aria-pressed="false">CCNA ★ only</button>
+      <button data-f="all" aria-pressed="true">All topics</button>
+      <button data-f="C" aria-pressed="false">★ CCNA v2.0</button>
+      <button data-f="B" aria-pressed="false">BD job market</button>
     </div>
     <input type="search" id="q" placeholder="Search all phases, e.g. OSPF" aria-label="Search topics">
   </div>
   <div id="detail"></div>
 </div></section>
 
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td.n{font-weight:800;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:3px}
+.view{border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:600;font-size:13px;border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap;min-height:34px}
+.view:hover{background:var(--ink);color:var(--bg)}
+ol.ladder{margin:0;padding-left:20px}
+ol.ladder li{padding:6px 0;border-bottom:1px solid var(--rule)}
+.src{font-size:13px;color:var(--soft)}
+.src a{color:inherit}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--soft);font-size:12px}}
+</style>
 <section class="band" style="background:var(--panel)"><div class="wrap">
   <div class="cols">
     <div>
-      <h2>Projects by phase</h2>
-      <p class="lead" style="margin-bottom:12px">Build one project per phase to prove what you learned. Tap a phase chip to open that phase.</p>
-      <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Project</th><th>Phases</th><th>Key skills</th></tr></thead><tbody id="proj"></tbody></table></div>
+      <h2>Projects, in build order</h2>
+      <p class="lead" style="margin-bottom:12px">Every topic on the roadmap is covered by at least one of these. Open a project to see exactly which topics it proves. Numbers 1–10 and C match your current sprint.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Project</th><th>Phases</th><th>Topics</th><th></th></tr></thead><tbody id="proj"></tbody></table></div>
     </div>
     <div>
       <h2>Certifications</h2>
@@ -131,108 +146,173 @@ ol.ladder li{padding:6px 0;border-bottom:1px solid var(--rule)}
       <h2 style="margin-top:28px">Career ladder</h2>
       <ol class="ladder">
         <li><strong>NOC engineer or network support:</strong> monitoring, alerts, first-line troubleshooting</li>
-        <li><strong>Network engineer:</strong> routers, switches, firewalls and VPNs</li>
-        <li><strong>Senior or cloud network engineer:</strong> design, migrations, automation</li>
-        <li><strong>Network/cloud architect:</strong> large-scale secure and hybrid designs</li>
+        <li><strong>Network engineer:</strong> routers, switches, firewalls, VPNs</li>
+        <li><strong>Senior, ISP or cloud network engineer:</strong> design, migrations, automation</li>
+        <li><strong>Network/cloud architect:</strong> requirements to design, large secure hybrid networks</li>
       </ol>
     </div>
   </div>
-  <p class="src" style="margin-top:28px">★ CCNA = on the CCNA 200-301 exam (check Cisco's current blueprint before booking) · AM = <a href="https://algomaster.io/learn/computer-networks/course-roadmap">AlgoMaster Computer Networks</a> · RM = <a href="https://roadmap.sh/network-engineer">roadmap.sh Network Engineer</a>.</p>
+  <p class="src" style="margin-top:28px">★ CCNA v2.0 = on the CCNA 200-301 v2.0 exam (from 3 Feb 2027) · BD = often asked for in Bangladesh ISP and enterprise jobs; check current local listings · AM = <a href="https://algomaster.io/learn/computer-networks/course-roadmap">AlgoMaster Computer Networks</a> · RM = <a href="https://roadmap.sh/network-engineer">roadmap.sh Network Engineer</a> · <a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf">Cisco CCNA v2.0 exam topics</a>.</p>
 </div></section>
 
 <script>
 {
 const STAGES=[
   {id:'a',name:'CCNA core',when:'Months 1–3',color:'var(--a)'},
-  {id:'b',name:'Protocol depth',when:'Months 4–6',color:'var(--b)'},
-  {id:'c',name:'Automation and cloud',when:'Months 7–12',color:'var(--c)'},
-  {id:'d',name:'Career',when:'Year 2+',color:'var(--d)'}
+  {id:'b',name:'Engineer depth',when:'Months 4–8',color:'var(--b)'},
+  {id:'c',name:'Specialize',when:'Months 9–15',color:'var(--c)'},
+  {id:'d',name:'Architect',when:'Months 16–24+',color:'var(--d)'}
 ];
-// topic tags after "|": C = CCNA, A = AlgoMaster, R = roadmap.sh
+// topic = "text|tags|projects"; tags: C = CCNA v2.0, B = Bangladesh job market, A = AlgoMaster, R = roadmap.sh
 const PH=[
-{n:0,s:'a',short:'Basics',name:'Foundations',time:'2–3 weeks',goal:'Explain how data gets from your laptop to a website, layer by layer, without notes.',labs:'Project 1',g:[
- ['How networks and the internet work',['What a network is; how the internet works|R','20 must-know networking concepts|A','What happens when you type a URL, end to end|A','Binary, decimal and hexadecimal conversion|C']],
- ['Models and encapsulation',['OSI 7-layer model: what each layer does and its PDU|CAR','TCP/IP 4-layer model and how it maps to OSI|CAR','Packet structure and encapsulation|CA']],
- ['Network types, topologies, architectures',['LAN, WAN, MAN, PAN, WLAN, SAN, VPN and the internet|CAR','Topologies; two-tier vs three-tier campus; spine-leaf|CR','Client-server vs peer-to-peer; SOHO; on-premises vs cloud|CR','Virtual networks|R']],
- ['Devices and media',['Routers, L2/L3 switches, firewalls, IPS, APs, WLCs, endpoints, servers|CR','Copper (UTP categories), single-mode vs multimode fiber, wireless|CR','Straight-through vs crossover, connectors, PoE|C','Collisions, errors, duplex and speed mismatch|C']],
- ['Troubleshooting mindset',['Methodologies: top-down, bottom-up, divide and conquer|R','Common network issues and how to isolate them|R']]]},
-{n:1,s:'a',short:'Layer 2',name:'Data link layer and switching',time:'3 weeks',goal:'Build and troubleshoot a multi-VLAN campus switched network.',labs:'Projects 2 and 3',g:[
- ['Ethernet and addressing',['Ethernet frames: preamble, MACs, EtherType, FCS|CA','MAC addresses vs IP addresses|CA','Switches vs hubs vs routers; collision and broadcast domains|CA','MAC address table: learning, flooding, forwarding, aging|C','ARP; gratuitous and proxy ARP|CA']],
- ['VLANs and segmentation',['VLANs and network segmentation|CA','Access and trunk ports, 802.1Q, native VLAN|C','Inter-VLAN routing: router-on-a-stick and SVIs|C','Voice VLAN|C']],
- ['Loop prevention and aggregation',['Spanning Tree: root election, port roles and states|C','Rapid PVST+, PortFast, BPDU Guard, root tuning|C','EtherChannel: LACP, PAgP, static|C','CDP and LLDP|C']],
- ['Wireless',['Wi-Fi: 802.11a/b/g/n/ac/ax, bands, channels, SSIDs|CAR','Autonomous, lightweight, cloud-managed APs; CAPWAP, WLC|C','WPA2, WPA3, PSK vs enterprise|CR','Coverage and capacity planning|R']]]},
-{n:2,s:'a',short:'Layer 3',name:'Network layer, IP and routing',time:'4 weeks',goal:'Subnet in your head and design a redundant multi-site routed network.',labs:'Projects 1, 4, 5 and 6',g:[
- ['IPv4 and IPv6',['IPv4 addressing, private ranges, and why it is running out|CA','Subnetting, CIDR, VLSM, summarization|CA','IPv6 address types: GUA, link-local, ULA, multicast, anycast|CA','SLAAC, EUI-64, NDP; dual-stack|C','Verifying IP settings on Windows, macOS, Linux|C']],
- ['Routing',['Routing table, longest prefix match, AD, metrics|CA','Static, default and floating static routes|C','Distance vector vs link state|R','OSPFv2 single-area: neighbors, DR/BDR, cost|CA','OSPF multi-area and OSPFv3|','EIGRP concepts|R','BGP: eBGP vs iBGP, path attributes|AR']],
- ['Addressing services',['NAT and PAT: static, dynamic, overload|CA','DHCP: DORA, relay agents, DHCPv6|CA','ICMP, ping and traceroute|CA']],
- ['High availability',['High availability and failover concepts|R','HSRP; VRRP and GLBP|CR']]]},
-{n:5,s:'a',short:'Security',name:'Network security',time:'3 weeks',goal:'Harden the edge and access layer, and explain how common attacks are stopped.',labs:'Projects 7 and 8',g:[
- ['Security fundamentals',['Threats, vulnerabilities, exploits; CIA triad|C','Security program: awareness, training, physical access|C','Password policies, MFA, certificates, biometrics|C','AAA: RADIUS and TACACS+|CR']],
- ['Device and access-layer hardening',['Device access: enable secret, SSH only, local users|C','Standard and extended ACLs (IPv4 and IPv6)|C','Port security, DHCP snooping, Dynamic ARP Inspection|C','802.1X and network access control|CR']],
- ['Attacks',['MITM, replay, downgrade|A','DDoS: SYN floods, amplification, Slowloris|A','DNS spoofing and cache poisoning|A','MAC flooding, VLAN hopping, ARP spoofing, rogue DHCP|']],
- ['Defenses and secure connectivity',['Firewalls: stateless, stateful, NGFW; IDS vs IPS|CAR','TLS deep dive; certificate validation failures|A','Site-to-site and remote-access VPN; IPsec, GRE, WireGuard, OpenVPN|CAR','Zero trust networking|A','WPA2/WPA3 configuration via GUI|C']]]},
-{n:3,s:'b',short:'Transport',name:'Transport layer: TCP and UDP',time:'2 weeks',goal:'Read a TCP conversation in Wireshark and explain every flag, number and delay.',labs:'Project 3',g:[
- ['Core',['TCP vs UDP: when each wins|CA','Ports, sockets, well-known ports|C','TCP three-way handshake|CA','Connection termination and TIME_WAIT|A','TCP header anatomy|A']],
- ['Reliability and control',['Sequence numbers, ACKs, retransmission|A','Flow control and the sliding window|CA','Congestion control: slow start, AIMD, Reno, Cubic, BBR|A','Head-of-line blocking|A','UDP internals|A','TCP tuning knobs in production|A']]]},
-{n:4,s:'b',short:'App protocols',name:'Application protocols and services',time:'3 weeks',goal:'Debug DNS, HTTP and TLS problems, and run the services every network depends on.',labs:'Project 9',g:[
- ['DNS',['DNS hierarchy; recursive vs iterative resolution|CA','Record types: A, AAAA, CNAME, MX, NS, TXT, PTR, SOA|A','Caching and TTLs|A','Anycast and GeoDNS|A','DoH, DoT and DNSSEC|A','Public resolvers: Cloudflare, Google, OpenDNS, Quad9|R','Debugging with dig and nslookup|A']],
- ['HTTP, HTTPS and TLS',['Request/response, methods, status codes, headers|A','HTTP/1.1 vs HTTP/2 vs HTTP/3; multiplexing|A','HTTP/2 internals; HTTP/3 and QUIC|A','TLS handshake; certificates and PKI|A','Caching in browsers, proxies and CDNs|A']],
- ['Modern and classic protocols',['WebSockets, SSE, long polling|A','gRPC, Protocol Buffers, GraphQL concerns|A','MQTT for IoT|A','SMTP, FTP/TFTP and SSH|CA']],
- ['Network operations services',['NTP|C','SNMP|C','Syslog and severity levels|C','QoS: marking, queuing, policing vs shaping|C']]]},
-{n:6,s:'b',short:'Tools',name:'Tools, troubleshooting and performance',time:'2 weeks, then ongoing',goal:'Find where a problem is with evidence, not guesses.',labs:'Break-and-fix scenarios in every project',g:[
- ['Tools',['Wireshark deep dive|A','tcpdump|A','netstat, ss, lsof|A','curl and wget|A','traceroute, mtr, ping|A','iperf bandwidth testing|A','Cisco show and debug commands|C','Packet Tracer, GNS3, EVE-NG, CML|R','Network diagrams and addressing tables|R']],
- ['Monitoring',['SNMP polling, NetFlow, syslog collection|R','LibreNMS, Zabbix, Prometheus + Grafana|']],
- ['Performance',['Latency vs throughput vs bandwidth; BDP|A','Where latency comes from|A','TCP optimization, pooling, keep-alive|A','Caching strategies, CDNs, compression|A','Finding bottlenecks in production|A','Reading a packet capture to find a real bug|A']]]},
-{n:7,s:'c',short:'Automation',name:'Linux, programming and automation',time:'6–8 weeks',goal:'Never configure 20 devices by hand again, and understand the code you run.',labs:'Project 10',g:[
- ['Linux for networking',['Linux CLI, files, permissions, services|R','ip, ss, nftables, netplan; namespaces|R','Bash scripting|R']],
- ['Socket programming (Python)',['TCP and UDP sockets|A','Multiple clients with threads|A','Non-blocking I/O, select(), epoll|A','asyncio networking|A','Concurrent TCP echo server|A']],
- ['Network automation',['Controller-based networking and SDN|CR','JSON, YAML, XML|C','REST APIs, authentication, Postman|C','Python: Netmiko, NAPALM, Nornir|','NETCONF, RESTCONF, YANG|','Ansible; Puppet and Chef concepts|CR','Terraform (Infrastructure as Code)|R','Git workflow and CI for configs|']]]},
-{n:8,s:'c',short:'Cloud',name:'Cloud, data center and distributed systems',time:'3–4 months',goal:'Design hybrid networks that connect sites to the cloud and survive failures.',labs:'Capstone: hybrid cloud VPN',g:[
- ['Virtualization and data center',['Virtual switches, containers, VRFs|C','NFV, SDN, VXLAN and EVPN|R','Spine-leaf design|','SD-WAN concepts|','Docker and Kubernetes networking|R']],
- ['Cloud networking',['IaaS, PaaS, SaaS; public, private, hybrid|CR','AWS VPC, route tables, IGW, NAT GW, SG vs NACL|','Peering, Transit Gateway, VPN, Direct Connect, Route 53|','Azure VNet, NSG, VPN Gateway, ExpressRoute|','Cloud load balancers and CDNs|','Hybrid and multi-cloud patterns|']],
- ['Load balancing and HA',['Layer 4 vs layer 7 load balancing|AR','Round robin, least connections, hashing|R','Health checks and service discovery|A','Graceful shutdown, connection draining|A']],
- ['Distributed systems networking',['Eight fallacies of distributed computing|A','Timeouts, partial failures, partitions|A','Retries, backoff, idempotency|A','Circuit breakers, backpressure, rate limiting|A']]]},
-{n:9,s:'d',short:'Career',name:'Certifications and career',time:'Ongoing',goal:'Turn skills into a job and a reputation people trust.',labs:'Your portfolio and channel',g:[
- ['Alongside every stage',['Every project on GitHub with diagram, configs, verification, break-fix notes|','One English video per week|','LinkedIn profile and posts per project|','Subnetting and troubleshooting interview drills|','Teach a community topic every month|']],
- ['Certifications',['CCNA 200-301|C','AWS SAA or Azure AZ-700|','DevNet Associate or Ansible/Terraform cert|','CCNP Enterprise or a specialty|']]]}
+{n:0,s:'a',short:'Basics',name:'Foundations',time:'2 weeks',goal:'Explain how data moves from your laptop to a website, and set up your lab.',g:[
+ ['How computers and the internet work',['Binary, hexadecimal, bits and bytes|R|11','What a network is; how the internet works: ISPs, IXPs, submarine cables|R|11','20 must-know networking concepts|A|11','What happens when you type a URL, end to end|A|11,3','Bandwidth, latency and throughput units|A|11']],
+ ['Models and encapsulation',['OSI 7-layer model and PDUs|AR|11','TCP/IP 4-layer model|AR|11','Encapsulation and de-encapsulation|A|11,3','Common ports and protocols (22, 53, 80, 443…)||11']],
+ ['Network types and topologies',['LAN, WAN, MAN, PAN, WLAN, SAN, VPN|AR|11','Topologies: star, mesh, bus, ring, hybrid|R|11','Campus designs: two-tier, three-tier, spine-leaf|R|30,25','Client-server vs peer-to-peer; SOHO; on-premises vs cloud|R|11']],
+ ['Devices, cabling and hardware',['Routers, L2/L3 switches, firewalls, IPS, APs, WLCs, endpoints, servers|R|11','Copper (Cat5e/6/6A), single-mode vs multimode fiber, RJ45/LC/SC, SFP modules|C|11','Diagnose interface and cable issues: collisions, errors, duplex, speed, distance, signal levels, pinout|C|11','Structured cabling, racks, patch panels, labeling|B|11','Console access, terminal emulators, IOS modes and basic configuration|C|11','Password recovery and IOS image and boot basics||11']],
+ ['Lab and method',['Lab tools: Packet Tracer, GNS3, EVE-NG, Cisco Modeling Labs, containerlab|R|11','Hypervisors, virtual machines and containers|C|11,25','Troubleshooting methods: top-down, bottom-up, divide and conquer, follow the path|R|11,21','Network diagrams and addressing tables|R|11,30']]]},
+{n:1,s:'a',short:'Switching',name:'Switching and Layer 2',time:'3 weeks',goal:'Build and troubleshoot a multi-VLAN campus switched network.',g:[
+ ['Ethernet',['Ethernet frames: preamble, MACs, EtherType, FCS|A|3','MAC addresses vs IP addresses|A|3','MAC table: learning, flooding, forwarding, aging|A|2','Collision and broadcast domains; hubs vs switches vs routers|A|2','ARP; gratuitous and proxy ARP|A|3']],
+ ['VLANs',['VLANs and segmentation|CA|2','Access ports, 802.1Q trunks, native and allowed VLANs|C|2','Inter-VLAN routing: router-on-a-stick and SVIs|C|2','Edge ports for desktops, IP phones (voice VLAN), APs, IoT and virtual hosts; PoE|C|2,24','VTP, and why most networks turn it off||2']],
+ ['Loop prevention',['Spanning Tree: root election, port roles and states|C|2','Rapid PVST+, PortFast, BPDU Guard, Root Guard, Loop Guard|C|2','MST (Multiple Spanning Tree)||25']],
+ ['Aggregation, discovery, troubleshooting',['EtherChannel: LACP, PAgP, static; Layer 2 and Layer 3|C|2','CDP and LLDP to validate network documentation|C|2','Troubleshoot L2/L3 with show commands, logs, extended ping, traceroute and packet captures|C|2,3','Switch stacking and chassis redundancy concepts||25']]]},
+{n:2,s:'a',short:'IP addressing',name:'IP addressing: IPv4 and IPv6',time:'2–3 weeks',goal:'Subnet in your head and fix any host addressing problem.',g:[
+ ['IPv4',['IPv4 structure, private (RFC 1918) and public ranges|CA|1','Subnetting and CIDR; subnetting by requirements|CA|1','VLSM and route summarization|C|1,4','Troubleshoot IPv4 configuration and assignment|C|1','Special addresses: loopback, APIPA, broadcast, multicast||1','IP address management (IPAM) and address plans|B|30']],
+ ['IPv6',['IPv6 address types: global unicast, link-local, unique local, multicast, anycast|CA|6','SLAAC, EUI-64, stateful and stateless DHCPv6|C|6','Neighbor Discovery: NS/NA, RS/RA|C|6','Troubleshoot IPv6 configuration|C|6','Dual-stack and transition (NAT64, DS-Lite)||6','IPv6 prefix delegation for ISP customers|B|22']],
+ ['Hosts and DHCP',['Verify IP settings on Windows, macOS and Linux|C|1','DHCPv4: DORA, client, server and relay on IOS; troubleshooting|CA|1,13','Wired and wireless client connectivity troubleshooting|C|1,12']]]},
+{n:3,s:'a',short:'Routing',name:'IP routing',time:'3–4 weeks',goal:'Design and troubleshoot a redundant multi-site routed network.',g:[
+ ['Fundamentals',['How routing works; reading the routing table|CA|4','Longest prefix match, administrative distance, metrics|C|4','Static, default and floating static routes (IPv4 and IPv6)|C|1,4','Distance vector vs link state|R|4']],
+ ['OSPF',['OSPFv2 single-area: neighbors, DR/BDR, cost, router ID, network types|CA|4','OSPFv3 for IPv6|C|6','Multi-area OSPF, LSA types, stub areas||4','OSPF troubleshooting: adjacency states, MTU and timer mismatches|C|4']],
+ ['Other protocols',['EIGRP concepts|R|4','BGP fundamentals: eBGP vs iBGP, attributes, best-path selection|AR|23','Redistribution and filtering: prefix lists, route maps||23','Policy-based routing||23']],
+ ['High availability',['High availability and failover concepts|R|5','FHRP: HSRP and VRRP operation and status|CR|5','GLBP|R|5','BFD for fast failure detection||5']]]},
+{n:4,s:'a',short:'Wireless',name:'Wireless networking',time:'1–2 weeks',goal:'Plan, secure and troubleshoot an enterprise Wi-Fi network.',g:[
+ ['Principles',['RF basics: 2.4/5/6 GHz bands, channels, overlap, interference|C|12','802.11 standards up to Wi-Fi 6/6E/7|CAR|12','SSIDs, BSS, ESS and roaming|C|12']],
+ ['Architecture',['Autonomous, lightweight (CAPWAP) and cloud-managed APs|R|12','WLCs, AP modes and WLAN setup in a GUI|R|12']],
+ ['Security and design',['WPA2, WPA3, PSK vs enterprise (802.1X with RADIUS)|CR|12','Guest networks and captive portals|B|12,22','Coverage and capacity planning, site surveys|R|12','Wireless client troubleshooting|C|12']]]},
+{n:5,s:'a',short:'Services',name:'Network services',time:'2 weeks',goal:'Run and fix the services every network depends on.',g:[
+ ['DNS',['DNS hierarchy; recursive vs iterative resolution|A|13','DNS records and diagnosing them: A, AAAA, CNAME, MX, NS, PTR|CA|13,16','Caching and TTLs|A|13','Running a DNS server (BIND or Unbound)||13']],
+ ['NAT',['NAT and PAT: static, dynamic, overload; troubleshooting|CA|1,7','Carrier-grade NAT and why ISPs use it|B|22']],
+ ['Management services',['NTP|R|9','SNMP v2c vs v3|C|9','Syslog severity levels; interpreting syslog messages|C|9','SFTP and SCP for configs and IOS images|C|13','TFTP and FTP||13','Management approaches: CLI, controller-based, cloud-managed, infrastructure as code|C|10,19']],
+ ['QoS, voice and multicast',['QoS: classification, DSCP marking, queuing, policing vs shaping|R|24','VoIP basics: SIP, RTP, codecs, jitter|B|24','Multicast: IGMP and PIM basics||23']]]},
+{n:6,s:'a',short:'Security',name:'Network security',time:'3 weeks',goal:'Harden a network and explain how common attacks are stopped.',g:[
+ ['Fundamentals',['Threats, vulnerabilities, exploits; CIA triad|R|14','Security policy, awareness, physical security|R|30','Passwords, MFA, certificates, biometrics||7']],
+ ['Device access',['Local usernames, enable secret, SSH-only management|C|7','AAA with TACACS+ and RADIUS|CR|7','Management plane hardening and control plane policing||7']],
+ ['Layer 2 security',['Port security|C|7','DHCP snooping and Dynamic ARP Inspection|C|7','Storm control and RA guard|C|7,6','802.1X and network access control|R|12,7']],
+ ['Filtering and firewalls',['Standard and extended IPv4 ACLs; IPv6 ACLs|C|7','Firewalls: stateless, stateful, next-generation; zones|AR|15','IDS vs IPS (Suricata or Snort)|AR|14','FortiGate policies and UTM features|B|15']],
+ ['VPNs',['IPsec site-to-site VPN|CAR|8','GRE and GRE over IPsec|R|8','Remote access: WireGuard, OpenVPN, SSL VPN|AR|8','DMVPN concepts||8']],
+ ['Attacks and defense',['MITM, replay and downgrade attacks|A|14','DDoS: SYN floods, amplification, Slowloris|A|14,29','DNS spoofing and cache poisoning|A|14','Layer 2 attacks: MAC flooding, VLAN hopping, ARP spoofing, rogue DHCP||14','Scanning with nmap; vulnerability scanning||14','TLS deep dive; certificate validation failures|A|16','Zero trust and microsegmentation|A|26,30','SIEM and log correlation (Wazuh or ELK)||21']]]},
+{n:7,s:'b',short:'Protocols',name:'Transport and application protocols',time:'3 weeks',goal:'Read any TCP, HTTP or TLS conversation and explain every delay.',g:[
+ ['TCP and UDP',['TCP vs UDP: when each wins|A|17','Handshake, termination and TIME_WAIT|A|3','TCP header anatomy|A|3','Sequence numbers, ACKs, retransmission|A|3','Flow control and the sliding window|A|3','Congestion control: slow start, AIMD, Reno, Cubic, BBR|A|3,21','Head-of-line blocking|A|16','UDP internals|A|17','TCP tuning in production|A|21']],
+ ['HTTP and TLS',['HTTP requests, methods, idempotency, status codes, headers|A|16','HTTP/1.1 vs HTTP/2 vs HTTP/3 and QUIC|A|16','TLS handshake, certificates and PKI|A|16','HTTP caching in browsers, proxies and CDNs|A|16']],
+ ['DNS in depth',['Anycast and GeoDNS|A|16','DNS over HTTPS/TLS and DNSSEC|A|16','Public resolvers: Cloudflare, Google, OpenDNS, Quad9|R|13','Debugging DNS with dig and nslookup|A|13']],
+ ['Modern and classic protocols',['WebSockets, Server-Sent Events, long polling|A|17','gRPC and Protocol Buffers|A|17','GraphQL networking concerns|A|16','MQTT for IoT|A|29','SMTP, FTP and SSH internals|A|13']]]},
+{n:8,s:'b',short:'Linux and code',name:'Linux and programming',time:'4 weeks',goal:'Run Linux as a network device and write the code you automate with.',g:[
+ ['Linux for networking',['CLI, files, permissions, packages, systemd services|R|18','ip, ss, ip route, netplan, NetworkManager|R|18','iptables/nftables firewalling and NAT|R|18','Network namespaces and veth pairs|R|18,26','Bash scripting|R|18','Linux as a router with FRRouting|R|18']],
+ ['Python',['Python basics for network engineers|R|10','Regex and parsing show output (TextFSM, Genie)||10','Git and GitHub workflow||31,19']],
+ ['Socket programming',['TCP and UDP sockets|A|17','Multiple clients with threads|A|17','Non-blocking I/O: select(), epoll, kqueue|A|17','Async networking with asyncio|A|17','Concurrent TCP echo server|A|17']]]},
+{n:9,s:'b',short:'Automation + AI',name:'Network automation and AI',time:'5 weeks',goal:'Never configure 20 devices by hand, and use AI safely in operations.',g:[
+ ['Data and APIs',['JSON, YAML, XML|R|10','REST APIs: methods, authentication, Postman|R|10,19','NETCONF, RESTCONF and YANG||19']],
+ ['Tools',['Netmiko, NAPALM, Nornir|R|10','Ansible: inventories, playbooks, running commands on devices|CR|10','Terraform for network and cloud infrastructure|R|19,c','Jinja2 configuration templates||10']],
+ ['NetDevOps',['Source of truth with NetBox||19','CI/CD for configs, pre-change validation with Batfish, automated tests||19','Controller-based networking and SDN: northbound and southbound APIs|R|19']],
+ ['AI in network operations',['Generative vs predictive AI and machine learning in operations||20','Agentic AI in network operations|C|20','Writing prompts: data classification, output format, persona, instructions|C|20','Safe AI use: no secrets in prompts, verify every answer|C|20']]]},
+{n:10,s:'b',short:'Operations',name:'Operations, monitoring and performance',time:'3 weeks, then ongoing',goal:'Find problems with evidence and run a network like a professional NOC.',g:[
+ ['Tools',['Wireshark deep dive|A|3','tcpdump|A|18','netstat, ss, lsof|A|18','curl and wget|A|16','traceroute, mtr, ping|A|21','iperf bandwidth testing|A|21','Reading a packet capture to find a real bug|A|3,21']],
+ ['Monitoring',['SNMP polling, NetFlow/sFlow, syslog collection|R|9','Zabbix or LibreNMS; Prometheus and Grafana|R|9,21','Alerting, thresholds and on-call||21']],
+ ['Performance',['Latency vs throughput vs bandwidth; bandwidth-delay product|A|21','Where latency comes from|A|21','Connection pooling and keep-alive|A|28','Compression, CDNs and edge networks|A|16','Finding bottlenecks in production|A|21']],
+ ['Process',['Documentation: diagrams, runbooks, change records|B|21,30','ITIL basics: incident, problem and change management|B|21','Maintenance windows and rollback plans|B|21','Config backups and disaster recovery drills||13,30']]]},
+{n:11,s:'c',short:'ISP',name:'Service provider and ISP networks',time:'6 weeks',goal:'Run an ISP network the way Bangladeshi ISPs actually do.',g:[
+ ['MikroTik',['RouterOS and Winbox|B|22','PPPoE server with RADIUS for subscribers|B|22','Bandwidth management: simple queues and PCQ|B|22','Hotspot and captive portal|B|22','MikroTik firewall and NAT|B|22']],
+ ['Provider core',['BGP in depth: iBGP, route reflectors, communities, local preference, AS-path prepending|AR|23','Multihoming with two upstream providers|B|23','MPLS: labels, LDP, L3VPN|B|23','Segment routing concepts||23','IXPs and peering (BDIX)|B|23']],
+ ['Access networks',['FTTH and GPON: OLT, ONU, splitters, power budget|B|22','CGNAT and IPv6 rollout for subscribers|B|22','IPTV with multicast|B|23']]]},
+{n:12,s:'c',short:'Data center',name:'Data center and virtualization',time:'5 weeks',goal:'Build a modern data center fabric and its virtual networks.',g:[
+ ['Virtualization',['Hypervisors (ESXi, KVM, Proxmox) and virtual switches|C|25','Docker networking: bridge, host, overlay|R|25','VRFs and network virtualization|R|25','NFV: virtual routers and firewalls|R|25']],
+ ['Fabric',['Spine-leaf design and ECMP|R|25','VXLAN and EVPN|R|25','Data center interconnect||25']],
+ ['Load balancing and WAN',['Load balancers: layer 4 vs layer 7|AR|25','Round robin, least connections, hashing|R|25','Health checks and service discovery|A|28','SD-WAN concepts and design|R|25','Storage networking basics: iSCSI, NFS, SAN|R|25']]]},
+{n:13,s:'c',short:'Cloud',name:'Cloud networking',time:'8 weeks',goal:'Connect sites to the cloud securely, repeatably and at sensible cost.',g:[
+ ['Concepts',['IaaS, PaaS, SaaS; public, private, hybrid cloud|R|c','Shared responsibility model||c','Cloud cost: data transfer, NAT gateway and VPN pricing||c,30']],
+ ['AWS',['VPC, subnets, route tables, internet and NAT gateways|R|c','Security groups vs NACLs; VPC flow logs||c','VPC peering, Transit Gateway, PrivateLink||c','Site-to-site VPN and Direct Connect||c','Route 53, CloudFront, ALB and NLB||c,16']],
+ ['Azure and multi-cloud',['Azure VNet, NSG, VPN Gateway, ExpressRoute||27','Hybrid and multi-cloud connectivity patterns||27','Cloud DNS and private endpoints||27','Cloud security services: WAF, DDoS protection, cloud firewalls||c,27']],
+ ['Kubernetes',['Pods, CNI and services|R|26','Ingress and network policies|R|26','Service mesh basics (Istio, Linkerd)||26']],
+ ['Infrastructure as code',['Terraform modules for repeatable networks|R|c']]]},
+{n:14,s:'d',short:'Resilience',name:'Distributed systems and resilience',time:'3 weeks',goal:'Design services that keep working when parts of the network fail.',g:[
+ ['Failure',['Eight fallacies of distributed computing|A|28','Timeouts, partial failures, partitions|A|28','Chaos testing||28']],
+ ['Patterns',['Retries, exponential backoff, idempotency|A|28','Circuit breakers|A|28','Backpressure and rate limiting|A|28','Graceful shutdown and connection draining|A|28']]]},
+{n:15,s:'d',short:'Architecture',name:'Network and cloud architecture',time:'6 weeks, then ongoing',goal:'Turn business needs into a design people can build, pay for and run.',g:[
+ ['Method',['Requirements: business, technical, constraints|B|30','Top-down design; high-level and low-level design documents||30','Capacity planning and growth forecasting||30']],
+ ['Resilience and security',['High availability, disaster recovery, RPO and RTO||30','Redundant links, devices, power and sites||30','Security architecture: zero trust, segmentation, defense in depth||30']],
+ ['Frameworks and delivery',['AWS Well-Architected: reliability, security, cost, performance||30,c','Bill of materials, vendor comparison, budgets in BDT|B|30','Migration plans and phased rollouts||30','Presenting a design to stakeholders||30']]]},
+{n:16,s:'d',short:'Career',name:'Career and leadership',time:'Ongoing',goal:'Turn skills into jobs, trust and a reputation.',g:[
+ ['Certifications',['CCNA 200-301 (v2.0 from 3 Feb 2027)|C|31','MikroTik MTCNA|B|31','Fortinet firewall certification|B|31','AWS or Azure networking certification||31','CCNP Enterprise or a specialty, later CCIE||31']],
+ ['Portfolio and visibility',['GitHub portfolio: diagrams, configs, READMEs|B|31','YouTube channel and spoken English||31','LinkedIn and personal site||31']],
+ ['Jobs and leadership',['Interview prep: subnetting drills, troubleshooting scenarios, interview questions|A|31','NOC to engineer to architect career ladder|R|31','Teaching and running a community||31','Writing clearly: emails, reports, proposals||30,31','Working with vendors and customers||30']]]}
 ];
-const PROJ=[['1','Branch office from scratch',[0,2],'VLSM, DHCP, DNS, static routing, NAT'],['2','Campus switching',[1],'VLANs, trunks, STP, EtherChannel'],['3','Wireshark protocol analysis',[1,3,4],'ARP, DHCP, DNS, TCP, ICMP'],['4','Multi-site OSPF WAN',[2],'Multi-area OSPF, summarization'],['5','Gateway redundancy',[2],'HSRP, failover tests'],['6','IPv6 dual-stack migration',[2],'IPv6, OSPFv3'],['7','Secure edge',[5],'ACLs, NAT/PAT, SSH, port security'],['8','Site-to-site VPN',[5],'IPsec, GRE'],['9','Network operations',[4,6],'Syslog, SNMP, NTP, Grafana'],['10','Python and Ansible automation',[7],'Netmiko, Ansible'],['C','Capstone: hybrid cloud VPN',[8],'AWS VPC, site-to-site VPN'],['11','Concurrent TCP chat server',[3,7],'Sockets, threads, asyncio'],['12','DNS and HTTPS lab',[4,5],'Unbound, Nginx, Let\'s Encrypt'],['13','Packet-capture bug hunts',[6],'Wireshark, tcpdump, mtr, iperf'],['14','WireGuard remote-access VPN',[5,7],'WireGuard, nftables'],['15','Terraform AWS multi-tier VPC',[7,8],'Terraform, VPC, load balancer'],['16','Kubernetes networking lab',[8],'CNI, services, ingress'],['17','NetDevOps pipeline',[7],'GitHub Actions, Ansible, Batfish'],['18','IoT DDoS detection',[5,6],'CIC-IoT-2023, live traffic']];
-const CERTS=[['Cisco CCNA 200-301','Months 1–3'],['AWS SAA or Azure AZ-700','Months 7–12'],['DevNet Associate (optional)','Year 1–2'],['CCNP or a specialty','After 1–2 years'],['CCIE or cloud professional','Long term']];
+const PROJ=[
+ ['11','Lab setup and packet journey','Install Packet Tracer, GNS3 and a Linux VM; build a small network and trace one web request layer by layer.'],
+ ['1','Branch office from scratch','Plan a VLSM address scheme and build a branch with DHCP, DNS, static routing and NAT.'],
+ ['2','Campus switching','Multi-VLAN campus with trunks, inter-VLAN routing, Rapid PVST+, EtherChannel and edge ports.'],
+ ['3','Wireshark protocol analysis','Capture and explain ARP, DHCP, DNS, TCP and ICMP; find a real bug in a capture.'],
+ ['4','Multi-site OSPF WAN','HQ and three branches with OSPF, summarization and floating static backups.'],
+ ['5','Gateway redundancy','HSRP, VRRP and GLBP with failover tests and BFD.'],
+ ['6','IPv6 dual-stack migration','Add IPv6 to the WAN: SLAAC, DHCPv6, OSPFv3 and RA guard.'],
+ ['12','Enterprise wireless','WLC and APs, WPA3-Enterprise with RADIUS, a guest portal and a coverage plan.'],
+ ['13','Network services server','Linux server for DNS, DHCP relay, and SFTP/SCP config backups.'],
+ ['7','Secure edge','ACLs, NAT/PAT, AAA, SSH and Layer 2 security on the campus.'],
+ ['8','Site-to-site VPN','IPsec and GRE over IPsec between branches, plus WireGuard remote access.'],
+ ['9','Network operations','NTP, SNMP, syslog and NetFlow feeding a monitoring server.'],
+ ['14','Attack and defend lab','In an isolated lab, run common attacks, detect them with an IDS, and block them.'],
+ ['15','Next-generation firewall','FortiGate VM (or pfSense) with zones, policies, UTM and VPN.'],
+ ['16','HTTPS web stack and CDN','Nginx with TLS, HTTP/2 and HTTP/3, DNS records and a CDN in front.'],
+ ['17','Concurrent chat server','Python TCP/UDP chat server with threads, then asyncio, WebSockets and gRPC.'],
+ ['18','Linux router and firewall','Turn a Linux VM into a router and firewall with nftables, namespaces and FRRouting.'],
+ ['10','Python and Ansible automation','Netmiko scripts and Ansible playbooks that back up, configure and check devices.'],
+ ['19','NetDevOps pipeline','NetBox as source of truth, NETCONF/RESTCONF, and Git CI that tests changes before they deploy.'],
+ ['20','AI ops assistant','An LLM helper that summarizes syslog and suggests fixes, with safe prompts and human approval.'],
+ ['21','NOC and performance lab','Monitoring, alerting, SIEM, latency and bandwidth tests, plus incident runbooks.'],
+ ['24','VoIP phone system','Asterisk or FreePBX with IP phones on a voice VLAN and QoS end to end.'],
+ ['22','MikroTik ISP edge','A small ISP on MikroTik CHR: PPPoE, RADIUS, queues, hotspot, CGNAT, IPv6 and a GPON design.'],
+ ['23','Service provider core','BGP multihoming, route reflectors, MPLS L3VPN, policy routing and multicast IPTV.'],
+ ['25','Data center fabric','Spine-leaf VXLAN EVPN in containerlab, with load balancers and SD-WAN concepts.'],
+ ['26','Kubernetes networking','A cluster with CNI, services, ingress, network policies and a service mesh.'],
+ ['c','Capstone: hybrid cloud','Terraform-built AWS VPC with Transit Gateway, load balancers and a site-to-site VPN to the lab.'],
+ ['27','Azure and multi-cloud','Azure VNet with VPN Gateway, private endpoints and a link to the AWS capstone.'],
+ ['28','Resilient service','A small service with retries, timeouts, circuit breakers and rate limits, tested with chaos.'],
+ ['29','IoT DDoS detection','Your CIC-IoT-2023 work extended to live traffic, including MQTT.'],
+ ['30','Architect capstone','Full network design for a fictional company: HQ, five branches and cloud, from requirements to budget.'],
+ ['31','Portfolio and career','GitHub, channel, LinkedIn, certifications and mock interviews that show all of the above.']
+];
+const CERTS=[['Cisco CCNA 200-301 (v2.0)','Months 2–4'],['MikroTik MTCNA','Months 9–10'],['AWS or Azure networking (e.g. AZ-700)','Months 12–15'],['Fortinet firewall certification','Months 12–18'],['CCNP Enterprise or a specialty','After 1–2 years'],['CCIE or cloud professional level','Long term']];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const stage=id=>STAGES.find(s=>s.id===id);
-const topics=p=>p.g.flatMap((gr,gi)=>gr[1].map(t=>{const [text,tags]=t.split('|');return {text,tags:tags||'',gi}}));
+const label=id=>id==='c'?'C':id;
+const topics=p=>p.g.flatMap((gr,gi)=>gr[1].map(t=>{const [text,tags,pr]=t.split('|');return {text,tags:tags||'',projects:(pr||'').split(',').filter(Boolean),gi,p}}));
 const ALL=PH.flatMap(p=>topics(p));
+const byProj=id=>ALL.filter(t=>t.projects.includes(id));
+const projPhases=id=>[...new Set(byProj(id).map(t=>t.p.n))];
+{const ids=new Set(PROJ.map(r=>r[0]));const bad=ALL.filter(t=>!t.projects.length||t.projects.some(x=>!ids.has(x)));const empty=PROJ.filter(r=>!byProj(r[0]).length);if(bad.length||empty.length)console.warn('coverage',bad.map(t=>t.text),empty.map(r=>r[0]))}
 document.getElementById('nTopics').textContent=ALL.length;
 document.getElementById('nCcna').textContent=ALL.filter(t=>t.tags.includes('C')).length;
+document.getElementById('nProj').textContent=PROJ.length;
 
-let sel=0,onlyCcna=false,q='';
-const fromHash=()=>{const m=location.hash.match(/^#phase-(\d)$/);if(m&&PH.some(p=>p.n===+m[1]))sel=+m[1]};
+let sel=0,selP=null,filt='all',q='';
+const fromHash=()=>{const h=location.hash;let m=h.match(/^#phase-(\d+)$/);if(m&&PH.some(p=>p.n===+m[1])){sel=+m[1];selP=null}m=h.match(/^#project-([0-9c]+)$/);if(m&&PROJ.some(r=>r[0]===m[1]))selP=m[1]};
 fromHash();
 
 const map=document.getElementById('map');
 function drawMap(){
-  const W=map.clientWidth||800,vert=W<760;
+  const W=map.clientWidth||800,vert=W<1000;
   const order=[...PH.map(p=>({p,short:p.short,n:p.n,s:p.s})),{goal:true,short:'Architect',s:'d'}];
   let H,pos;
-  if(!vert){
-    H=210;const x0=46,x1=W-60,step=(x1-x0)/(order.length-1),lvl={a:74,b:136,c:74,d:136};
-    pos=order.map((o,i)=>({x:x0+i*step,y:lvl[o.s]}));
-  }else{const step=54;H=order.length*step+16;pos=order.map((o,i)=>({x:30,y:28+i*step}))}
+  if(!vert){H=200;const x0=40,x1=W-48,step=(x1-x0)/(order.length-1);pos=order.map((o,i)=>({x:x0+i*step,y:100}))}
+  else{const step=50;H=order.length*step+14;pos=order.map((o,i)=>({x:30,y:26+i*step}))}
   let segs='';
-  for(let i=0;i<order.length-1;i++){
-    const a=pos.at(i),b=pos.at(i+1),c=stage(order.at(i+1).s).color;let d;
-    if(a.y===b.y||vert)d=`M${a.x} ${a.y}L${b.x} ${b.y}`;
-    else{const dy=Math.abs(b.y-a.y),mx=(a.x+b.x)/2;d=`M${a.x} ${a.y}L${mx-dy/2} ${a.y}L${mx+dy/2} ${b.y}L${b.x} ${b.y}`}
-    segs+=`<path d="${d}" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  }
+  for(let i=0;i<order.length-1;i++){const a=pos.at(i),b=pos.at(i+1);segs+=`<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="${stage(order.at(i+1).s).color}" stroke-width="10" fill="none" stroke-linecap="round"/>`}
   const sts=order.map((o,i)=>{
-    const {x,y}=pos.at(i),c=stage(o.s).color,on=!o.goal&&o.n===sel,r=on?16:13;
-    const lab1=o.goal?'Goal':`Phase ${o.n}`;
-    let lt;
-    if(vert)lt=`<text x="${x+30}" y="${y+5}" font-size="15" font-weight="${on?800:600}" fill="var(--ink)">${lab1} · ${esc(o.short)}</text>`;
-    else{const up=y<100,ty=up?y-28:y+36;lt=`<text x="${x}" y="${ty}" text-anchor="middle" font-size="13" fill="var(--soft)">${lab1}</text><text x="${x}" y="${ty+(up?-17:18)}" text-anchor="middle" font-size="15" font-weight="${on?800:600}" fill="var(--ink)">${esc(o.short)}</text>`}
-    const ring=o.goal?`<circle cx="${x}" cy="${y}" r="${r+5}" fill="var(--station)" stroke="var(--ink)" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r}" fill="var(--station)" stroke="var(--ink)" stroke-width="3"/>`:`<circle cx="${x}" cy="${y}" r="24" fill="transparent"/><circle class="ring" cx="${x}" cy="${y}" r="${r}" fill="${on?c:'var(--station)'}" stroke="${on?'var(--ink)':c}" stroke-width="${on?4:4}"/>`;
+    const {x,y}=pos.at(i),c=stage(o.s).color,on=!o.goal&&!selP&&o.n===sel,r=on?16:12;
+    const l1=o.goal?'Goal':`Phase ${o.n}`;let lt;
+    if(vert)lt=`<text x="${x+30}" y="${y+5}" font-size="15" font-weight="${on?800:600}" fill="var(--ink)">${l1} · ${esc(o.short)}</text>`;
+    else{const up=i%2===0,ty=up?y-28:y+34;lt=`<text x="${x}" y="${ty}" text-anchor="middle" font-size="12.5" fill="var(--soft)">${l1}</text><text x="${x}" y="${ty+(up?-16:17)}" text-anchor="middle" font-size="14" font-weight="${on?800:600}" fill="var(--ink)">${esc(o.short)}</text>`}
+    const ring=o.goal?`<circle cx="${x}" cy="${y}" r="${r+5}" fill="var(--station)" stroke="var(--ink)" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r}" fill="var(--station)" stroke="var(--ink)" stroke-width="3"/>`:`<circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle class="ring" cx="${x}" cy="${y}" r="${r}" fill="${on?c:'var(--station)'}" stroke="${on?'var(--ink)':c}" stroke-width="4"/>`;
     const attrs=o.goal?'':` class="st" tabindex="0" role="button" aria-label="Open phase ${o.n}, ${esc(o.p.name)}" data-n="${o.n}"`;
     return `<g${attrs}>${ring}${lt}</g>`;
   }).join('');
@@ -240,58 +320,63 @@ function drawMap(){
   map.querySelectorAll('.st').forEach(g=>{const go=()=>pick(+g.dataset.n,true);g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 }
 const ro=new ResizeObserver(()=>drawMap());ro.observe(map);
-
 document.getElementById('legend').innerHTML=STAGES.map(s=>`<span><i style="background:${s.color}"></i><strong>${s.when}</strong> ${esc(s.name)}</span>`).join('');
 
 const tabs=document.getElementById('tabs');
 function drawTabs(){
-  tabs.innerHTML=PH.map(p=>`<button data-n="${p.n}" aria-pressed="${!q&&p.n===sel}"><i style="background:${stage(p.s).color}"></i>${p.n} · ${esc(p.short)}</button>`).join('');
+  tabs.innerHTML=PH.map(p=>`<button data-n="${p.n}" aria-pressed="${!q&&!selP&&p.n===sel}"><i style="background:${stage(p.s).color}"></i>${p.n} · ${esc(p.short)}</button>`).join('');
   const cur=tabs.querySelector('[aria-pressed=true]');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.n,false)});
 
-const tagHtml=t=>(t.includes('C')?'<span class="tag c">★ CCNA</span>':'')+(t.includes('A')?'<span class="tag">AM</span>':'')+(t.includes('R')?'<span class="tag">RM</span>':'');
+const tagHtml=t=>(t.includes('C')?'<span class="tag c">★ CCNA</span>':'')+(t.includes('B')?'<span class="tag b">BD</span>':'')+(t.includes('A')?'<span class="tag">AM</span>':'')+(t.includes('R')?'<span class="tag">RM</span>':'');
+const chips=(t,except)=>t.projects.filter(x=>x!==except).map(x=>`<button class="pchip" data-p="${x}" aria-label="Open project ${label(x)}">P${label(x)}</button>`).join('');
 const hi=(text,ql)=>{if(!ql)return esc(text);const i=text.toLowerCase().indexOf(ql);if(i<0)return esc(text);return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+ql.length))+'</mark>'+esc(text.slice(i+ql.length))};
+const match=(t,ql)=>(filt==='all'||t.tags.includes(filt))&&(!ql||t.text.toLowerCase().includes(ql));
+const emptyMsg=()=>filt==='C'?'No CCNA ★ topics here.':filt==='B'?'No Bangladesh-market topics here.':'Nothing here.';
+
+function phaseBlock(p,ql,nav){
+  const st=stage(p.s),ts=topics(p),cc=ts.filter(t=>t.tags.includes('C')).length;
+  const groups=p.g.map((gr,gi)=>{const items=ts.filter(t=>t.gi===gi&&match(t,ql));if(!items.length)return '';
+    return `<div class="grp"><h3>${esc(gr[0])}<small>${items.length}</small></h3><ul>${items.map(t=>`<li>${hi(t.text,ql)}${tagHtml(t.tags)}${chips(t)}</li>`).join('')}</ul></div>`}).join('');
+  if(ql&&!groups)return '';
+  const idx=PH.indexOf(p),prev=PH.at(idx-1),next=PH.at(idx+1);
+  const navHtml=nav?`<div class="nav"><button data-go="${idx>0?prev.n:''}"${idx>0?'':' disabled'}>← ${idx>0?'Phase '+prev.n:'Previous'}</button><button data-go="${next?next.n:''}"${next?'':' disabled'}>${next?'Phase '+next.n:'Next'} →</button></div>`:'';
+  const projs=[...new Set(ts.flatMap(t=>t.projects))];
+  return `<div style="--line:${st.color};margin-bottom:34px"><div class="head"><div><div class="kicker">${st.when} · ${esc(st.name)} · ${esc(p.time)}</div><h2>Phase ${p.n}: ${esc(p.name)}</h2><p class="lead">${esc(p.goal)}</p></div><div class="facts"><b>${ts.length}</b>topics · ${cc} on CCNA</div></div>${groups?`<div class="groups">${groups}</div>`:`<p class="empty">${emptyMsg()}</p>`}<div class="foot"><span><strong>Projects:</strong>${projs.map(x=>`<button class="pchip" data-p="${x}">P${label(x)}</button>`).join('')}</span>${navHtml}</div></div>`;
+}
+function projectBlock(id){
+  const r=PROJ.find(x=>x[0]===id),ts=byProj(id).filter(t=>match(t,''));
+  const phases=projPhases(id).map(n=>PH.find(p=>p.n===n));
+  const st=stage(phases[0].s);
+  const groups=phases.map(p=>{const items=ts.filter(t=>t.p===p);if(!items.length)return '';
+    return `<div class="grp" style="--line:${stage(p.s).color}"><h3>Phase ${p.n}: ${esc(p.name)}<small>${items.length}</small></h3><ul>${items.map(t=>`<li>${esc(t.text)}${tagHtml(t.tags)}${chips(t,id)}</li>`).join('')}</ul></div>`}).join('');
+  return `<div style="--line:${st.color};margin-bottom:34px"><div class="head"><div><div class="kicker">Project · covers ${phases.length} phase${phases.length>1?'s':''}</div><h2>P${label(id)}: ${esc(r[1])}</h2><p class="pdesc">${esc(r[2])}</p></div><div class="facts"><b>${byProj(id).length}</b>topics it proves</div></div>${groups?`<div class="groups">${groups}</div>`:`<p class="empty">${emptyMsg()}</p>`}<div class="foot"><span>Other projects can also touch these topics; the chips show where.</span><button class="back" data-go="${sel}">← Back to Phase ${sel}</button></div></div>`;
+}
 function drawDetail(){
   const box=document.getElementById('detail'),ql=q.trim().toLowerCase();
-  const match=t=>(!onlyCcna||t.tags.includes('C'))&&(!ql||t.text.toLowerCase().includes(ql));
-  const list=ql?PH:PH.filter(p=>p.n===sel);
   let html='';
-  for(const p of list){
-    const st=stage(p.s),ts=topics(p),cc=ts.filter(t=>t.tags.includes('C')).length;
-    const groups=p.g.map((gr,gi)=>{
-      const items=ts.filter(t=>t.gi===gi&&match(t));
-      if(!items.length)return '';
-      return `<div class="grp"><h3>${esc(gr[0])}<small>${items.length}</small></h3><ul>${items.map(t=>`<li>${hi(t.text,ql)}${tagHtml(t.tags)}</li>`).join('')}</ul></div>`;
-    }).join('');
-    if(ql&&!groups)continue;
-    const idx=PH.indexOf(p),prev=PH.at(idx-1),next=PH.at(idx+1);
-    const nav=ql?'':`<div class="nav"><button data-go="${idx>0?prev.n:''}"${idx>0?'':' disabled'}>← ${idx>0?'Phase '+prev.n:'Previous'}</button><button data-go="${next?next.n:''}"${next?'':' disabled'}>${next?'Phase '+next.n:'Next'} →</button></div>`;
-    html+=`<div style="--line:${st.color};margin-bottom:34px"><div class="head"><div><div class="kicker">${st.when} · ${esc(st.name)} · ${esc(p.time)}</div><h2>Phase ${p.n}: ${esc(p.name)}</h2><p class="lead">${esc(p.goal)}</p></div><div class="facts"><b>${ts.length}</b>topics · ${cc} on CCNA</div></div>${groups?`<div class="groups">${groups}</div>`:'<p class="empty">No CCNA ★ topics in this phase. Switch to All topics.</p>'}<div class="foot"><span><strong>Build:</strong> ${esc(p.labs)}</span>${nav}</div></div>`;
-  }
-  box.innerHTML=html||`<p class="empty">No topics match “${esc(q)}”.</p>`;
+  if(ql)html=PH.map(p=>phaseBlock(p,ql,false)).join('')||`<p class="empty">No topics match “${esc(q)}”.</p>`;
+  else if(selP)html=projectBlock(selP);
+  else html=phaseBlock(PH.find(p=>p.n===sel),'',true);
+  box.innerHTML=html;
 }
-document.getElementById('detail').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&b.dataset.go!=='')pick(+b.dataset.go,true)});
+document.getElementById('detail').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&g.dataset.go!==''){pick(+g.dataset.go,true);return}const c=e.target.closest('.pchip');if(c)openProject(c.dataset.p)});
 
-document.getElementById('proj').innerHTML=PROJ.map(r=>`<tr><td data-l="#"><strong>${r[0]}</strong></td><td data-l="Project">${esc(r[1])}</td><td data-l="Phases">${r[2].map(n=>{const p=PH.find(x=>x.n===n);return `<button class="chip" style="background:${stage(p.s).color}${p.s==='c'?';color:#111':''}" data-n="${n}" aria-label="Open phase ${n}">Phase ${n}</button>`}).join('')}</td><td data-l="Skills">${esc(r[3])}</td></tr>`).join('');
-document.getElementById('proj').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pick(+b.dataset.n,true)});
-document.getElementById('certs').innerHTML=CERTS.map(r=>`<tr><td data-l="Certification">${esc(r[0])}</td><td data-l="When" style="white-space:nowrap">${esc(r[1])}</td></tr>`).join('');
+document.getElementById('proj').innerHTML=PROJ.map(r=>{const ph=projPhases(r[0]);return `<tr><td class="n">${label(r[0])}</td><td><strong>${esc(r[1])}</strong><br><span style="color:var(--soft);font-size:14px">${esc(r[2])}</span></td><td>${ph.map(n=>`<span class="dot" style="background:${stage(PH.find(p=>p.n===n).s).color}"></span>${n}`).join(' ')}</td><td>${byProj(r[0]).length}</td><td><button class="view" data-p="${r[0]}">View topics</button></td></tr>`}).join('');
+document.getElementById('proj').addEventListener('click',e=>{const b=e.target.closest('.view');if(b)openProject(b.dataset.p)});
+document.getElementById('certs').innerHTML=CERTS.map(r=>`<tr><td>${esc(r[0])}</td><td style="white-space:nowrap">${esc(r[1])}</td></tr>`).join('');
 
-function pick(n,scroll){
-  sel=n;q='';document.getElementById('q').value='';
-  if(location.hash!==`#phase-${n}`)history.replaceState(null,'',`#phase-${n}`);
-  refresh();
-  if(scroll){const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;document.getElementById('phases').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
-}
+const scrollToDetail=()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;document.getElementById('phases').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
+function clearSearch(){q='';document.getElementById('q').value=''}
+function pick(n,scroll){sel=n;selP=null;clearSearch();if(location.hash!==`#phase-${n}`)history.replaceState(null,'',`#phase-${n}`);refresh();if(scroll)scrollToDetail()}
+function openProject(id){selP=id;clearSearch();if(location.hash!==`#project-${id}`)history.replaceState(null,'',`#project-${id}`);refresh();scrollToDetail()}
 function refresh(){drawMap();drawTabs();drawDetail()}
-const fa=document.getElementById('fAll'),fc=document.getElementById('fCcna');
-fa.onclick=()=>{onlyCcna=false;fa.setAttribute('aria-pressed','true');fc.setAttribute('aria-pressed','false');drawDetail()};
-fc.onclick=()=>{onlyCcna=true;fc.setAttribute('aria-pressed','true');fa.setAttribute('aria-pressed','false');drawDetail()};
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));drawDetail()});
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value;drawTabs();drawDetail()});
 window.addEventListener('hashchange',()=>{fromHash();refresh()});
 refresh();
 }
 </script>
-
 </body>
 </html>
