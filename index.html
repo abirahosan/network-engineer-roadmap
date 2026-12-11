@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Network Engineer Roadmap</title>
-<meta name="claude:search" content="A scroll-driven story roadmap from zero to network or cloud architect. A packet travels down a metro line as you scroll through 17 phase chapters grouped into four stages; each topic is tagged for the CCNA v2.0 exam and the Bangladesh job market and links to the hands-on project that proves it, which opens in a side panel. Includes filters, search, a project gallery and certifications. Similar to an interactive skill tree or study guide.">
+<meta name="claude:search" content="A scroll-driven story roadmap from zero to network or cloud architect. A packet travels down a metro line as you scroll through 17 phase chapters grouped into four stages; each topic is tagged for the CCNA v2.0 exam and links to the hands-on project that proves it, which opens in a side panel. Includes filters, search, a project gallery and certifications. Similar to an interactive skill tree or study guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -165,7 +165,6 @@ mark{background:color-mix(in srgb,var(--c) 45%,transparent);color:inherit;border
       <div class="seg" role="group" aria-label="Topic filter">
         <button data-f="all" aria-pressed="true">All topics</button>
         <button data-f="C" aria-pressed="false">★ CCNA v2.0</button>
-        <button data-f="B" aria-pressed="false">BD job market</button>
       </div>
       <input type="search" id="q" placeholder="Search, e.g. OSPF" aria-label="Search topics">
       <span id="qinfo" aria-live="polite"></span>
@@ -425,7 +424,7 @@ let filt='all',q='';
 const match=(t,ql)=>(filt==='all'||t.tags.includes(filt))&&(!ql||t.text.toLowerCase().includes(ql));
 const decor=`<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="14"/><circle cx="100" cy="100" r="40" fill="currentColor"/><path d="M0 100H20M180 100H200" stroke="currentColor" stroke-width="14"/></svg>`;
 function chapterHTML(p,ql){
-  const st=stage(p.s),ts=topics(p),cc=ts.filter(t=>t.tags.includes('C')).length,bd=ts.filter(t=>t.tags.includes('B')).length;
+  const st=stage(p.s),ts=topics(p),cc=ts.filter(t=>t.tags.includes('C')).length;
   const groups=p.g.map((gr,gi)=>{const items=ts.filter(t=>t.gi===gi&&match(t,ql));if(!items.length)return '';
     return `<div class="grp"><h4>${esc(gr[0])}<small>${items.length}</small></h4><ul>${items.map(t=>`<li>${hi(t.text,ql)}${tagHtml(t.tags)}${chips(t)}</li>`).join('')}</ul></div>`}).join('');
   const shown=ts.filter(t=>match(t,ql)).length;
@@ -433,8 +432,8 @@ function chapterHTML(p,ql){
   const idx=PH.indexOf(p),nx=PH.at(idx+1);
   return `<article class="ch${(ql||filt!=='all')&&!shown?' dim':''}" id="phase-${p.n}" data-n="${p.n}" style="--line:${st.color}">
    <div class="chhead"><div class="big" aria-hidden="true">${p.n}</div><div><div class="kicker">Stop ${p.n} · ${esc(st.name)} · ${esc(p.time)}</div><h3>${esc(p.name)}</h3><p class="goal">${esc(p.goal)}</p>
-   <div class="meta"><span><b>${ts.length}</b> topics</span><span><b>${cc}</b> on CCNA</span><span><b>${bd}</b> for BD jobs</span><span><b>${[...new Set(ts.flatMap(t=>t.projects))].length}</b> projects touch this stop</span></div></div></div>
-   ${groups?`<div class="groups">${groups}</div>`:`<p class="none">${ql?'No matches at this stop.':filt==='C'?'No CCNA ★ topics at this stop.':'No Bangladesh-market topics at this stop.'}</p>`}
+   <div class="meta"><span><b>${ts.length}</b> topics</span><span><b>${cc}</b> on CCNA</span><span><b>${[...new Set(ts.flatMap(t=>t.projects))].length}</b> projects touch this stop</span></div></div></div>
+   ${groups?`<div class="groups">${groups}</div>`:`<p class="none">${ql?'No matches at this stop.':'No CCNA ★ topics at this stop.'}</p>`}
    ${prim.length?`<div class="build"><h4>Build at this stop</h4><div class="pcards">${prim.map(r=>`<button class="pcard" data-p="${r[0]}"><b>Project ${label(r[0])}</b><strong>${esc(r[1])}</strong><span>${byProj(r[0]).length} topics · open →</span></button>`).join('')}</div></div>`:''}
    <div class="next">${nx?`<a href="#phase-${nx.n}">Next stop: ${nx.n} · ${esc(nx.short)} →</a>`:`<a href="#finale">Final stop: Architect →</a>`}</div></article>`;
 }
