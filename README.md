@@ -1,6 +1,6 @@
 # Network Engineer Roadmap
 
-An interactive roadmap from zero to network/cloud architect, drawn as a metro map.
+A 3D subway ride from zero to network/cloud architect. Scroll to drive the train through 17 stations; at each stop, a panel shows what to learn and the projects that prove it. Built with Three.js.
 
 **Live site:** https://abirahosan.github.io/network-engineer-roadmap/
 
