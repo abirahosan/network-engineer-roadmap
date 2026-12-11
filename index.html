@@ -4,156 +4,256 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Network Engineer Roadmap</title>
-<meta name="claude:search" content="An interactive learning roadmap from zero to network or cloud architect. Seventeen phases are drawn as stations on a metro line; choosing one lists its topics, tagged for the CCNA 200-301 v2.0 exam, the Bangladesh job market and their source course, and each topic links to the hands-on project that covers it. Includes filters, search, a project view and certifications. Similar to a study guide or skill tree.">
+<meta name="claude:search" content="A scroll-driven story roadmap from zero to network or cloud architect. A packet travels down a metro line as you scroll through 17 phase chapters grouped into four stages; each topic is tagged for the CCNA v2.0 exam and the Bangladesh job market and links to the hands-on project that proves it, which opens in a side panel. Includes filters, search, a project gallery and certifications. Similar to an interactive skill tree or study guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <style>
-/* IDEA a metro map: phases are stations, stages are coloured lines, architect is the terminus. Figtree; white/black with red, blue, amber, green lines. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111111,#f1f2f4);--soft:light-dark(#5b6170,#a3a9b6);--rule:light-dark(#e4e6ea,#262b35);--panel:light-dark(#f6f7f9,#161a22);--a:#e6261f;--b:#0a5cff;--c:#ffb400;--d:#00a05a;--station:light-dark(#ffffff,#0e1116)}
+/* IDEA a metro journey: you ride a packet from Phase 0 to the Architect terminus. Figtree; white/black with red, blue, amber, green lines; night #0e1116. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111111,#f1f2f4);--soft:light-dark(#5b6170,#a3a9b6);--rule:light-dark(#e4e6ea,#262b35);--panel:light-dark(#f6f7f9,#161a22);--a:#e6261f;--b:#0a5cff;--c:#ffb400;--d:#00a05a;--station:light-dark(#ffffff,#0e1116);--line:var(--a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1{font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
-h2{font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
-.lead{color:var(--soft);max-width:66ch;margin:0}
-.scroll{overflow-x:auto}
-button{font-family:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero{padding-block:clamp(28px,5vw,64px) 24px}
+.hero h1{font-weight:900;font-size:clamp(38px,6vw,72px);line-height:1;letter-spacing:-.03em;margin:0;max-width:14ch}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:56ch;margin:16px 0 0}
+.herotop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .stat{border-top:4px solid var(--ink);padding-top:8px}
-.stat b{display:block;font-size:clamp(26px,3.2vw,38px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.stat b{display:block;font-size:clamp(28px,3.4vw,42px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:var(--soft)}
-.hint{display:flex;align-items:center;gap:10px;margin:26px 0 0;font-weight:600;font-size:15px}
-.hint svg{flex:none}
-#map{width:100%;margin-top:4px}
-#map svg{display:block;width:100%}
-#map text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Figtree,system-ui,sans-serif}
-.st{cursor:pointer}
-.st:hover circle.ring{stroke-width:7}
-.st:focus{outline:none}
-.st:focus-visible circle.ring{stroke-width:8;stroke:var(--ink)}
-.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:6px;font-size:14px}
-.legend span{display:flex;align-items:center;gap:8px}
-.legend i{width:28px;height:7px;border-radius:4px;display:inline-block}
-.note{font-size:14px;color:var(--soft);margin-top:14px;max-width:90ch}
-.note strong{color:var(--ink)}
-@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#heroMap{margin-top:28px;width:100%}
+#heroMap svg{display:block;width:100%;overflow:visible}
+#heroMap text{font-family:Figtree,system-ui,sans-serif}
+.hst{cursor:pointer}
+.hst circle{transition:r .15s}
+.hst:hover circle.r{r:13}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.6s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pop{opacity:0;animation:pop .4s ease-out forwards}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.go{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:16px;cursor:pointer;min-height:48px;text-decoration:none}
+.go svg{animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+.cta small{color:var(--soft);font-size:14px}
+.ccna{margin-top:18px;font-size:14px;color:var(--soft);max-width:92ch}
+.ccna strong{color:var(--ink)}
+@media(max-width:900px){.herotop{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="band"><div class="wrap">
-  <div class="top">
+<header class="band hero"><div class="wrap">
+  <div class="herotop">
     <div>
-      <h1>Network Engineer Roadmap</h1>
-      <p class="lead">Everything to learn from zero to network/cloud architect, in 17 phases. Every topic is covered by a hands-on project, so by the end your portfolio proves all of it.</p>
+      <h1>From zero to network architect</h1>
+      <p class="lead">A 17-stop journey through everything a network and cloud architect knows. Scroll to ride the line: every topic you meet is proven by a hands-on project.</p>
+      <div class="cta"><a class="go" href="#phase-0">Start the journey <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><small>or tap any station to jump there</small></div>
     </div>
     <div class="stats">
-      <div class="stat"><b>17</b><span>phases</span></div>
-      <div class="stat"><b id="nTopics"></b><span>topics</span></div>
-      <div class="stat"><b id="nCcna"></b><span>on CCNA v2.0</span></div>
-      <div class="stat"><b id="nProj"></b><span>projects</span></div>
+      <div class="stat"><b>17</b><span>stops</span></div>
+      <div class="stat"><b id="nTopics">261</b><span>topics</span></div>
+      <div class="stat"><b id="nCcna">55</b><span>on CCNA v2.0</span></div>
+      <div class="stat"><b id="nProj">32</b><span>projects</span></div>
     </div>
   </div>
-  <p class="hint"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Tap any station on the line to see what to learn in that phase.</p>
-  <div id="map" aria-label="Roadmap metro map"></div>
-  <div class="legend" id="legend"></div>
-  <p class="note"><strong>CCNA note:</strong> the exam switches from v1.1 to v2.0 on 3 February 2027. Starting now on a 3-month plan, you will sit v2.0, so ★ tags follow v2.0. Check Cisco's official exam topics PDF before booking.</p>
-</div></section>
+  <div id="heroMap" aria-label="The whole journey as a metro line"></div>
+  <p class="ccna"><strong>CCNA note:</strong> the exam moves from v1.1 to v2.0 on 3 February 2027. On a 3-month plan you will sit v2.0, so ★ tags follow v2.0. Check Cisco's exam topics PDF before booking.</p>
+</div></header>
 
 <style>
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 14px;scroll-snap-type:x proximity}
-.tabs button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:42px;white-space:nowrap}
-.tabs button:hover{border-color:var(--ink)}
-.tabs button i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
+#mbar{display:none;position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px) 0}
+#mbar .row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#mbar .now{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mbar .now i{width:12px;height:12px;border-radius:50%;flex:none;background:var(--line)}
+#mbar button{border:1.5px solid var(--ink);background:var(--bg);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;min-height:38px;cursor:pointer;flex:none}
+#mbar .prog{height:4px;background:var(--rule);margin:10px calc(-1*max(5vw,16px)) 0}
+#mbar .prog i{display:block;height:100%;width:0;background:var(--line);transition:width .1s linear}
+#mlist{display:none;max-height:60vh;overflow:auto;padding:8px 0 12px}
+#mlist.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#mlist a{display:flex;gap:8px;align-items:center;padding:9px 10px;border-radius:10px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+#mlist a i{width:10px;height:10px;border-radius:50%;flex:none}
+.story{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start;padding-bottom:20px}
+#rail{position:sticky;top:12px;height:calc(100vh - 24px);max-height:900px}
+#rail svg{display:block;width:100%;height:100%;overflow:visible}
+#rail text{font-family:Figtree,system-ui,sans-serif}
+.rs{cursor:pointer}
+.rs:hover text.lab{fill:var(--ink)}
+#packet{transition:none}
+.ping{animation:ping 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ping{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(2.6)}}
+@media(max-width:900px){#mbar{display:block}.story{grid-template-columns:minmax(0,1fr)}#rail{display:none}}
+</style>
+<div id="mbar" aria-label="Where you are on the journey">
+  <div class="row"><span class="now" id="mnow"><i></i><span>Phase 0 · Basics</span></span><button id="mbtn" aria-expanded="false" aria-controls="mlist">All stops</button></div>
+  <nav id="mlist" aria-label="Jump to a phase"></nav>
+  <div class="prog"><i id="mprog"></i></div>
+</div>
+
+<style>
+.toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:1px solid var(--rule)}
 .seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:22px;overflow:hidden}
-.seg button{border:0;background:none;color:var(--ink);font-weight:600;font-size:14px;padding:9px 16px;cursor:pointer;min-height:40px}
+.seg button{border:0;background:none;font-weight:600;font-size:14px;padding:9px 15px;cursor:pointer;min-height:40px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-input[type=search]{font:16px Figtree,sans-serif;padding:9px 14px;border:1.5px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);width:min(300px,100%);min-height:40px}
-.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-left:10px solid var(--line);padding-left:16px;margin-bottom:18px}
-.kicker{font-size:14px;font-weight:600;color:var(--soft)}
-.facts{font-size:14px;color:var(--soft);text-align:right}
-.facts b{display:block;color:var(--ink);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
-.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.grp{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;border-top:4px solid var(--line)}
-.grp h3{font-size:16px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
-.grp h3 small{color:var(--soft);font-weight:500}
+input[type=search]{font:16px Figtree,sans-serif;padding:9px 14px;border:1.5px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);width:min(260px,100%);min-height:40px}
+input[type=search]:focus{border-color:var(--ink);outline:none}
+#qinfo{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:8px}
+#qinfo button{border:1.5px solid var(--ink);background:var(--bg);border-radius:999px;padding:5px 12px;font-weight:600;font-size:13px;cursor:pointer;min-height:34px}
+@media(max-width:900px){.toolbar{position:static}}
+</style>
+
+<style>
+.inter{margin:56px 0 10px;border-radius:20px;background:var(--line);color:#fff;padding:clamp(24px,4vw,44px);position:relative;overflow:hidden}
+.inter.c{color:#111}
+.inter .when{font-weight:700;font-size:15px;opacity:.9}
+.inter h2{font-weight:900;font-size:clamp(30px,4.4vw,56px);line-height:1;letter-spacing:-.025em;margin:6px 0 12px}
+.inter p{font-size:clamp(16px,1.5vw,19px);max-width:56ch;margin:0}
+.inter svg{position:absolute;right:-10px;bottom:-20px;width:min(40%,340px);opacity:.22}
+.inter .stops{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.inter .stops a{color:inherit;border:1.5px solid currentColor;border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;text-decoration:none}
+.inter .stops a:hover{background:rgba(255,255,255,.2)}
+.ch{padding:44px 0 26px;border-bottom:1px solid var(--rule);scroll-margin-top:70px}
+.chhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:start}
+.big{font-weight:900;font-size:clamp(64px,9vw,120px);line-height:.82;color:var(--line);letter-spacing:-.04em;font-variant-numeric:tabular-nums;transition:transform .4s,opacity .4s;opacity:.35}
+.ch.on .big{opacity:1;transform:translateX(4px)}
+.kicker{font-size:14px;font-weight:700;color:var(--soft)}
+.ch h3{font-weight:900;font-size:clamp(26px,3.2vw,40px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 8px}
+.goal{font-size:clamp(16px,1.5vw,19px);margin:0;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);margin-top:10px}
+.meta b{color:var(--ink)}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.grp{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:16px;border-top:4px solid var(--line);transition:transform .2s,box-shadow .2s}
+.grp:hover{transform:translateY(-2px);box-shadow:0 8px 24px -16px rgba(0,0,0,.35)}
+.grp h4{font-size:16px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
+.grp h4 small{color:var(--soft);font-weight:500}
 .grp ul{list-style:none;margin:0;padding:0}
 .grp li{padding:7px 0 7px 18px;border-top:1px solid var(--rule);font-size:15px;line-height:1.45;position:relative}
 .grp li:first-child{border-top:0}
 .grp li::before{content:'';position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--line)}
-.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:1px;border:1px solid var(--rule);color:var(--soft);white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:1px;border:1px solid var(--rule);color:var(--soft);white-space:nowrap}
 .tag.c{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tag.b{border-color:var(--d);color:var(--d)}
-.pchip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.pchip{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px;border:1.5px solid var(--ink);background:var(--bg);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
 .pchip:hover{background:var(--ink);color:var(--bg)}
 mark{background:color-mix(in srgb,var(--c) 45%,transparent);color:inherit;border-radius:3px}
-.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:18px;font-size:15px;color:var(--soft)}
-.foot strong{color:var(--ink)}
-.nav{display:flex;gap:8px}
-.nav button,.back{border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px;border-radius:999px;padding:8px 16px;cursor:pointer;min-height:42px}
-.nav button:disabled{opacity:.35;cursor:default}
-.empty{color:var(--soft);padding:20px 0}
-.pdesc{font-size:17px;max-width:70ch;margin:6px 0 0}
-@media(max-width:900px){.groups{grid-template-columns:minmax(0,1fr)}.facts{text-align:left}}
+.build{margin-top:22px}
+.build h4{font-size:15px;margin:0 0 10px;color:var(--soft);font-weight:700}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pcard{text-align:left;border:1.5px solid var(--rule);background:var(--bg);border-radius:14px;padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,transform .2s;min-height:44px}
+.pcard:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pcard b{font-size:13px;color:var(--soft)}
+.pcard strong{font-size:16px;line-height:1.25}
+.pcard span{font-size:13px;color:var(--soft)}
+.next{display:flex;justify-content:flex-end;margin-top:22px}
+.next a{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--line);padding-bottom:2px}
+.none{color:var(--soft);font-size:15px;margin:16px 0 0}
+.ch.dim{opacity:.45}
+@media(max-width:900px){.groups{grid-template-columns:minmax(0,1fr)}.chhead{grid-template-columns:minmax(0,1fr)}.big{font-size:64px}}
 </style>
-<section class="band" id="phases" style="padding-top:8px"><div class="wrap">
-  <div class="tabs" id="tabs" role="group" aria-label="Choose a phase"></div>
-  <div class="tools">
-    <div class="seg" role="group" aria-label="Topic filter">
-      <button data-f="all" aria-pressed="true">All topics</button>
-      <button data-f="C" aria-pressed="false">★ CCNA v2.0</button>
-      <button data-f="B" aria-pressed="false">BD job market</button>
+<section class="band" id="story"><div class="wrap story">
+  <aside id="rail" aria-label="Journey progress"></aside>
+  <main>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Topic filter">
+        <button data-f="all" aria-pressed="true">All topics</button>
+        <button data-f="C" aria-pressed="false">★ CCNA v2.0</button>
+        <button data-f="B" aria-pressed="false">BD job market</button>
+      </div>
+      <input type="search" id="q" placeholder="Search, e.g. OSPF" aria-label="Search topics">
+      <span id="qinfo" aria-live="polite"></span>
     </div>
-    <input type="search" id="q" placeholder="Search all phases, e.g. OSPF" aria-label="Search topics">
-  </div>
-  <div id="detail"></div>
+    <div id="chapters"></div>
+  </main>
 </div></section>
 
 <style>
-.cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-size:13px;color:var(--soft);font-weight:600}
-td.n{font-weight:800;white-space:nowrap}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:3px}
-.view{border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:600;font-size:13px;border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap;min-height:34px}
-.view:hover{background:var(--ink);color:var(--bg)}
-ol.ladder{margin:0;padding-left:20px}
-ol.ladder li{padding:6px 0;border-bottom:1px solid var(--rule)}
-.src{font-size:13px;color:var(--soft)}
-.src a{color:inherit}
-@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--soft);font-size:12px}}
+#projects{background:var(--ink);color:var(--bg);padding-block:clamp(40px,6vw,80px)}
+#projects h2{font-weight:900;font-size:clamp(32px,4.6vw,56px);line-height:1;letter-spacing:-.025em;margin:0 0 12px}
+#projects .lead{color:color-mix(in srgb,var(--bg) 70%,var(--ink));max-width:60ch;margin:0 0 26px;font-size:17px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pg{text-align:left;background:color-mix(in srgb,var(--bg) 7%,var(--ink));color:var(--bg);border:1.5px solid color-mix(in srgb,var(--bg) 18%,var(--ink));border-radius:16px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:transform .2s,border-color .2s}
+.pg:hover{transform:translateY(-3px);border-color:var(--bg)}
+.pg .num{font-weight:900;font-size:30px;line-height:1}
+.pg strong{font-size:17px;line-height:1.2}
+.pg p{margin:0;font-size:14px;opacity:.75}
+.pg .dots{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;opacity:.85;margin-top:auto;padding-top:6px}
+.pg .dots i{width:9px;height:9px;border-radius:50%;display:inline-block}
 </style>
-<section class="band" style="background:var(--panel)"><div class="wrap">
-  <div class="cols">
-    <div>
-      <h2>Projects, in build order</h2>
-      <p class="lead" style="margin-bottom:12px">Every topic on the roadmap is covered by at least one of these. Open a project to see exactly which topics it proves. Numbers 1–10 and C match your current sprint.</p>
-      <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Project</th><th>Phases</th><th>Topics</th><th></th></tr></thead><tbody id="proj"></tbody></table></div>
-    </div>
-    <div>
-      <h2>Certifications</h2>
-      <div class="scroll"><table class="stack"><thead><tr><th>Certification</th><th>When</th></tr></thead><tbody id="certs"></tbody></table></div>
-      <h2 style="margin-top:28px">Career ladder</h2>
+<section id="projects" class="band"><div class="wrap">
+  <h2>32 projects prove every topic</h2>
+  <p class="lead">In build order. Open one to see exactly which topics it proves across the journey. Numbers 1–10 and C match your current sprint.</p>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<style>
+#finale{padding-block:clamp(40px,6vw,80px)}
+.term{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+.term svg{flex:none}
+.term h2{font-weight:900;font-size:clamp(32px,4.6vw,56px);line-height:1;letter-spacing:-.025em;margin:0}
+.term p{margin:6px 0 0;color:var(--soft);font-size:17px}
+.fcols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+.fcols h3{font-size:20px;margin:0 0 12px}
+.certs{list-style:none;margin:0;padding:0;position:relative}
+.certs li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.certs li i{width:14px;height:14px;border-radius:50%;border:3px solid var(--line);background:var(--station)}
+.certs li span{color:var(--soft);font-size:14px;white-space:nowrap}
+.ladder{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:8px}
+.ladder li{border-radius:12px;padding:12px 14px;background:var(--panel);border-left:6px solid var(--line)}
+.ladder li:nth-child(1){margin-right:30%}.ladder li:nth-child(2){margin-right:20%}.ladder li:nth-child(3){margin-right:10%}
+.src{font-size:13px;color:var(--soft);margin-top:36px}
+.src a{color:inherit}
+@media(max-width:900px){.fcols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="finale" class="band" style="--line:var(--d)"><div class="wrap">
+  <div class="term"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="15" fill="var(--d)"/></svg><div><h2>Terminus: Architect</h2><p>Where the line ends: certifications along the way, and the job ladder they lead to.</p></div></div>
+  <div class="fcols">
+    <div><h3>Certifications, in order</h3><ol class="certs" id="certs"></ol></div>
+    <div><h3>Career ladder</h3>
       <ol class="ladder">
-        <li><strong>NOC engineer or network support:</strong> monitoring, alerts, first-line troubleshooting</li>
-        <li><strong>Network engineer:</strong> routers, switches, firewalls, VPNs</li>
-        <li><strong>Senior, ISP or cloud network engineer:</strong> design, migrations, automation</li>
-        <li><strong>Network/cloud architect:</strong> requirements to design, large secure hybrid networks</li>
+        <li><strong>NOC engineer or network support</strong><br><span style="color:var(--soft);font-size:14px">Monitoring, alerts, first-line troubleshooting</span></li>
+        <li><strong>Network engineer</strong><br><span style="color:var(--soft);font-size:14px">Routers, switches, firewalls, VPNs</span></li>
+        <li><strong>Senior, ISP or cloud network engineer</strong><br><span style="color:var(--soft);font-size:14px">Design, migrations, automation</span></li>
+        <li><strong>Network/cloud architect</strong><br><span style="color:var(--soft);font-size:14px">Requirements to design; large, secure hybrid networks</span></li>
       </ol>
     </div>
   </div>
-  <p class="src" style="margin-top:28px">★ CCNA v2.0 = on the CCNA 200-301 v2.0 exam (from 3 Feb 2027) · BD = often asked for in Bangladesh ISP and enterprise jobs; check current local listings · AM = <a href="https://algomaster.io/learn/computer-networks/course-roadmap">AlgoMaster Computer Networks</a> · RM = <a href="https://roadmap.sh/network-engineer">roadmap.sh Network Engineer</a> · <a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf">Cisco CCNA v2.0 exam topics</a>.</p>
+  <p class="src">★ CCNA = on the CCNA 200-301 v2.0 exam (from 3 Feb 2027) · BD = often asked for in Bangladesh ISP and enterprise jobs; check current local listings · AM = <a href="https://algomaster.io/learn/computer-networks/course-roadmap">AlgoMaster Computer Networks</a> · RM = <a href="https://roadmap.sh/network-engineer">roadmap.sh Network Engineer</a> · <a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf">Cisco CCNA v2.0 exam topics</a> · Built by <a href="https://abirahosanratul.vercel.app">Abir Ahosan Ratul</a>.</p>
 </div></section>
+
+<style>
+#veil{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+#veil.open{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);z-index:50;transform:translateX(102%);transition:transform .32s cubic-bezier(.3,.7,.2,1);display:flex;flex-direction:column;border-left:6px solid var(--line);box-shadow:-20px 0 50px -30px rgba(0,0,0,.6)}
+#drawer.open{transform:none}
+.dhead{padding:20px 22px 14px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.dhead .pn{font-weight:900;font-size:44px;line-height:.9;color:var(--line)}
+.dhead h2{font-weight:900;font-size:26px;line-height:1.1;margin:6px 0}
+.dhead p{margin:0;color:var(--soft)}
+#dclose{border:1.5px solid var(--ink);background:var(--bg);border-radius:999px;width:44px;height:44px;font-size:22px;line-height:1;cursor:pointer}
+.dbody{overflow:auto;padding:16px 22px 28px}
+.dphase{margin-top:16px}
+.dphase>a{font-weight:800;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;font-size:15px}
+.dphase>a i{width:10px;height:10px;border-radius:50%}
+.dphase>a:hover{text-decoration:underline}
+.dphase ul{list-style:none;margin:6px 0 0;padding:0}
+.dphase li{padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
+.dsteps{background:var(--panel);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--soft);margin-top:14px}
+.dsteps strong{color:var(--ink)}
+@media(max-width:600px){#drawer{top:auto;height:88vh;width:100%;border-left:0;border-top:6px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(102%)}}
+</style>
+<div id="veil"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true">
+  <div class="dhead"><div><div class="pn" id="dnum"></div><h2 id="dtitle"></h2><p id="ddesc"></p></div><button id="dclose" aria-label="Close project">×</button></div>
+  <div class="dbody" id="dbody"></div>
+</aside>
 
 <script>
 {
@@ -282,6 +382,12 @@ const PROJ=[
 ];
 const CERTS=[['Cisco CCNA 200-301 (v2.0)','Months 2–4'],['MikroTik MTCNA','Months 9–10'],['AWS or Azure networking (e.g. AZ-700)','Months 12–15'],['Fortinet firewall certification','Months 12–18'],['CCNP Enterprise or a specialty','After 1–2 years'],['CCIE or cloud professional level','Long term']];
 
+
+const INTRO={
+ a:'Learn how networks really work, pass the CCNA and build your first labs. Seven stops that turn you from curious into capable.',
+ b:'Go under the hood: protocols, Linux, code and automation. This is where engineers separate from certificate holders.',
+ c:'Run networks the way Bangladeshi ISPs do, then build data center fabrics and connect them to the cloud.',
+ d:'Design for failure, turn business needs into designs people can build, and lead others along the same line.'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const stage=id=>STAGES.find(s=>s.id===id);
 const label=id=>id==='c'?'C':id;
@@ -289,93 +395,138 @@ const topics=p=>p.g.flatMap((gr,gi)=>gr[1].map(t=>{const [text,tags,pr]=t.split(
 const ALL=PH.flatMap(p=>topics(p));
 const byProj=id=>ALL.filter(t=>t.projects.includes(id));
 const projPhases=id=>[...new Set(byProj(id).map(t=>t.p.n))];
-{const ids=new Set(PROJ.map(r=>r[0]));const bad=ALL.filter(t=>!t.projects.length||t.projects.some(x=>!ids.has(x)));const empty=PROJ.filter(r=>!byProj(r[0]).length);if(bad.length||empty.length)console.warn('coverage',bad.map(t=>t.text),empty.map(r=>r[0]))}
+const primary=id=>{const c={};byProj(id).forEach(t=>c[t.p.n]=(c[t.p.n]||0)+1);return +Object.keys(c).sort((x,y)=>c[y]-c[x]||x-y)[0]};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.getElementById('nTopics').textContent=ALL.length;
 document.getElementById('nCcna').textContent=ALL.filter(t=>t.tags.includes('C')).length;
 document.getElementById('nProj').textContent=PROJ.length;
 
-let sel=0,selP=null,filt='all',q='';
-const fromHash=()=>{const h=location.hash;let m=h.match(/^#phase-(\d+)$/);if(m&&PH.some(p=>p.n===+m[1])){sel=+m[1];selP=null}m=h.match(/^#project-([0-9c]+)$/);if(m&&PROJ.some(r=>r[0]===m[1]))selP=m[1]};
-fromHash();
-
-const map=document.getElementById('map');
-function drawMap(){
-  const W=map.clientWidth||800,vert=W<1000;
-  const order=[...PH.map(p=>({p,short:p.short,n:p.n,s:p.s})),{goal:true,short:'Architect',s:'d'}];
-  let H,pos;
-  if(!vert){H=200;const x0=40,x1=W-48,step=(x1-x0)/(order.length-1);pos=order.map((o,i)=>({x:x0+i*step,y:100}))}
-  else{const step=50;H=order.length*step+14;pos=order.map((o,i)=>({x:30,y:26+i*step}))}
-  let segs='';
-  for(let i=0;i<order.length-1;i++){const a=pos.at(i),b=pos.at(i+1);segs+=`<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="${stage(order.at(i+1).s).color}" stroke-width="10" fill="none" stroke-linecap="round"/>`}
-  const sts=order.map((o,i)=>{
-    const {x,y}=pos.at(i),c=stage(o.s).color,on=!o.goal&&!selP&&o.n===sel,r=on?16:12;
-    const l1=o.goal?'Goal':`Phase ${o.n}`;let lt;
-    if(vert)lt=`<text x="${x+30}" y="${y+5}" font-size="15" font-weight="${on?800:600}" fill="var(--ink)">${l1} · ${esc(o.short)}</text>`;
-    else{const up=i%2===0,ty=up?y-28:y+34;lt=`<text x="${x}" y="${ty}" text-anchor="middle" font-size="12.5" fill="var(--soft)">${l1}</text><text x="${x}" y="${ty+(up?-16:17)}" text-anchor="middle" font-size="14" font-weight="${on?800:600}" fill="var(--ink)">${esc(o.short)}</text>`}
-    const ring=o.goal?`<circle cx="${x}" cy="${y}" r="${r+5}" fill="var(--station)" stroke="var(--ink)" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r}" fill="var(--station)" stroke="var(--ink)" stroke-width="3"/>`:`<circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle class="ring" cx="${x}" cy="${y}" r="${r}" fill="${on?c:'var(--station)'}" stroke="${on?'var(--ink)':c}" stroke-width="4"/>`;
-    const attrs=o.goal?'':` class="st" tabindex="0" role="button" aria-label="Open phase ${o.n}, ${esc(o.p.name)}" data-n="${o.n}"`;
-    return `<g${attrs}>${ring}${lt}</g>`;
-  }).join('');
-  map.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Roadmap metro map">${segs}${sts}</svg>`;
-  map.querySelectorAll('.st').forEach(g=>{const go=()=>pick(+g.dataset.n,true);g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+/* hero metro line */
+const hero=document.getElementById('heroMap');
+function drawHero(){
+  const W=hero.clientWidth||900,n=PH.length+1,small=W<640,H=small?120:150,x0=18,x1=W-22,step=(x1-x0)/(n-1),y=small?70:86;
+  const xs=i=>x0+i*step;
+  let segs='',heads='',sts='';
+  STAGES.forEach(s=>{const idx=PH.map((p,i)=>p.s===s.id?i:-1).filter(i=>i>=0);const a=Math.max(idx[0]-(idx[0]?0.5:0),0),b=s.id==='d'?n-1:idx.at(-1)+0.5;const len=(b-a)*step;
+    segs+=`<path class="${reduce?'':'draw'}" style="--len:${len};animation-delay:${STAGES.indexOf(s)*0.25}s" d="M${xs(a)} ${y}H${xs(b)}" stroke="${s.color}" stroke-width="${small?8:12}" stroke-linecap="round"/>`;
+    heads+=`<text x="${xs(a)+4}" y="${y-(small?26:34)}" font-size="${small?12:14}" font-weight="800" fill="var(--ink)">${esc(small?s.when:s.name)}</text>${small?'':`<text x="${xs(a)+4}" y="${y-18}" font-size="12.5" fill="var(--soft)">${esc(s.when)}</text>`}`});
+  PH.forEach((p,i)=>{const c=stage(p.s).color;sts+=`<g class="hst" data-n="${p.n}" tabindex="0" role="link" aria-label="Go to phase ${p.n}, ${esc(p.name)}"><circle cx="${xs(i)}" cy="${y}" r="20" fill="transparent"/><circle class="r ${reduce?'':'pop'}" style="animation-delay:${0.2+i*0.06}s;transform-origin:${xs(i)}px ${y}px" cx="${xs(i)}" cy="${y}" r="${small?7:10}" fill="var(--station)" stroke="${c}" stroke-width="${small?3:4}"/>${small&&i%2?'':`<text x="${xs(i)}" y="${y+(small?24:32)}" text-anchor="middle" font-size="${small?11:13}" font-weight="700" fill="var(--ink)">${p.n}</text>`}${small?'':`<text x="${xs(i)}" y="${y+48}" text-anchor="middle" font-size="11.5" fill="var(--soft)">${i%2?'':esc(p.short)}</text><text x="${xs(i)}" y="${y+62}" text-anchor="middle" font-size="11.5" fill="var(--soft)">${i%2?esc(p.short):''}</text>`}</g>`});
+  const g=xs(n-1);sts+=`<g class="hst" data-n="end" tabindex="0" role="link" aria-label="Go to the Architect terminus"><circle cx="${g}" cy="${y}" r="${small?11:15}" fill="var(--station)" stroke="var(--ink)" stroke-width="3"/><circle cx="${g}" cy="${y}" r="${small?5:7}" fill="var(--d)"/>${small?'':`<text x="${g+6}" y="${y+62}" text-anchor="end" font-size="13" font-weight="800" fill="var(--ink)">Architect</text>`}</g>`;
+  hero.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Seventeen stops in four stages">${segs}${heads}${sts}</svg>`;
+  hero.querySelectorAll('.hst').forEach(el=>{const go=()=>jump(el.dataset.n);el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}})});
 }
-const ro=new ResizeObserver(()=>drawMap());ro.observe(map);
-document.getElementById('legend').innerHTML=STAGES.map(s=>`<span><i style="background:${s.color}"></i><strong>${s.when}</strong> ${esc(s.name)}</span>`).join('');
+const roH=new ResizeObserver(()=>drawHero());roH.observe(hero);
 
-const tabs=document.getElementById('tabs');
-function drawTabs(){
-  tabs.innerHTML=PH.map(p=>`<button data-n="${p.n}" aria-pressed="${!q&&!selP&&p.n===sel}"><i style="background:${stage(p.s).color}"></i>${p.n} · ${esc(p.short)}</button>`).join('');
-  const cur=tabs.querySelector('[aria-pressed=true]');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
-}
-tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.n,false)});
-
+/* chapters */
 const tagHtml=t=>(t.includes('C')?'<span class="tag c">★ CCNA</span>':'')+(t.includes('B')?'<span class="tag b">BD</span>':'')+(t.includes('A')?'<span class="tag">AM</span>':'')+(t.includes('R')?'<span class="tag">RM</span>':'');
 const chips=(t,except)=>t.projects.filter(x=>x!==except).map(x=>`<button class="pchip" data-p="${x}" aria-label="Open project ${label(x)}">P${label(x)}</button>`).join('');
 const hi=(text,ql)=>{if(!ql)return esc(text);const i=text.toLowerCase().indexOf(ql);if(i<0)return esc(text);return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+ql.length))+'</mark>'+esc(text.slice(i+ql.length))};
+let filt='all',q='';
 const match=(t,ql)=>(filt==='all'||t.tags.includes(filt))&&(!ql||t.text.toLowerCase().includes(ql));
-const emptyMsg=()=>filt==='C'?'No CCNA ★ topics here.':filt==='B'?'No Bangladesh-market topics here.':'Nothing here.';
-
-function phaseBlock(p,ql,nav){
-  const st=stage(p.s),ts=topics(p),cc=ts.filter(t=>t.tags.includes('C')).length;
+const decor=`<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="14"/><circle cx="100" cy="100" r="40" fill="currentColor"/><path d="M0 100H20M180 100H200" stroke="currentColor" stroke-width="14"/></svg>`;
+function chapterHTML(p,ql){
+  const st=stage(p.s),ts=topics(p),cc=ts.filter(t=>t.tags.includes('C')).length,bd=ts.filter(t=>t.tags.includes('B')).length;
   const groups=p.g.map((gr,gi)=>{const items=ts.filter(t=>t.gi===gi&&match(t,ql));if(!items.length)return '';
-    return `<div class="grp"><h3>${esc(gr[0])}<small>${items.length}</small></h3><ul>${items.map(t=>`<li>${hi(t.text,ql)}${tagHtml(t.tags)}${chips(t)}</li>`).join('')}</ul></div>`}).join('');
-  if(ql&&!groups)return '';
-  const idx=PH.indexOf(p),prev=PH.at(idx-1),next=PH.at(idx+1);
-  const navHtml=nav?`<div class="nav"><button data-go="${idx>0?prev.n:''}"${idx>0?'':' disabled'}>← ${idx>0?'Phase '+prev.n:'Previous'}</button><button data-go="${next?next.n:''}"${next?'':' disabled'}>${next?'Phase '+next.n:'Next'} →</button></div>`:'';
-  const projs=[...new Set(ts.flatMap(t=>t.projects))];
-  return `<div style="--line:${st.color};margin-bottom:34px"><div class="head"><div><div class="kicker">${st.when} · ${esc(st.name)} · ${esc(p.time)}</div><h2>Phase ${p.n}: ${esc(p.name)}</h2><p class="lead">${esc(p.goal)}</p></div><div class="facts"><b>${ts.length}</b>topics · ${cc} on CCNA</div></div>${groups?`<div class="groups">${groups}</div>`:`<p class="empty">${emptyMsg()}</p>`}<div class="foot"><span><strong>Projects:</strong>${projs.map(x=>`<button class="pchip" data-p="${x}">P${label(x)}</button>`).join('')}</span>${navHtml}</div></div>`;
+    return `<div class="grp"><h4>${esc(gr[0])}<small>${items.length}</small></h4><ul>${items.map(t=>`<li>${hi(t.text,ql)}${tagHtml(t.tags)}${chips(t)}</li>`).join('')}</ul></div>`}).join('');
+  const shown=ts.filter(t=>match(t,ql)).length;
+  const prim=PROJ.filter(r=>primary(r[0])===p.n);
+  const idx=PH.indexOf(p),nx=PH.at(idx+1);
+  return `<article class="ch${(ql||filt!=='all')&&!shown?' dim':''}" id="phase-${p.n}" data-n="${p.n}" style="--line:${st.color}">
+   <div class="chhead"><div class="big" aria-hidden="true">${p.n}</div><div><div class="kicker">Stop ${p.n} · ${esc(st.name)} · ${esc(p.time)}</div><h3>${esc(p.name)}</h3><p class="goal">${esc(p.goal)}</p>
+   <div class="meta"><span><b>${ts.length}</b> topics</span><span><b>${cc}</b> on CCNA</span><span><b>${bd}</b> for BD jobs</span><span><b>${[...new Set(ts.flatMap(t=>t.projects))].length}</b> projects touch this stop</span></div></div></div>
+   ${groups?`<div class="groups">${groups}</div>`:`<p class="none">${ql?'No matches at this stop.':filt==='C'?'No CCNA ★ topics at this stop.':'No Bangladesh-market topics at this stop.'}</p>`}
+   ${prim.length?`<div class="build"><h4>Build at this stop</h4><div class="pcards">${prim.map(r=>`<button class="pcard" data-p="${r[0]}"><b>Project ${label(r[0])}</b><strong>${esc(r[1])}</strong><span>${byProj(r[0]).length} topics · open →</span></button>`).join('')}</div></div>`:''}
+   <div class="next">${nx?`<a href="#phase-${nx.n}">Next stop: ${nx.n} · ${esc(nx.short)} →</a>`:`<a href="#finale">Final stop: Architect →</a>`}</div></article>`;
 }
-function projectBlock(id){
-  const r=PROJ.find(x=>x[0]===id),ts=byProj(id).filter(t=>match(t,''));
-  const phases=projPhases(id).map(n=>PH.find(p=>p.n===n));
-  const st=stage(phases[0].s);
-  const groups=phases.map(p=>{const items=ts.filter(t=>t.p===p);if(!items.length)return '';
-    return `<div class="grp" style="--line:${stage(p.s).color}"><h3>Phase ${p.n}: ${esc(p.name)}<small>${items.length}</small></h3><ul>${items.map(t=>`<li>${esc(t.text)}${tagHtml(t.tags)}${chips(t,id)}</li>`).join('')}</ul></div>`}).join('');
-  return `<div style="--line:${st.color};margin-bottom:34px"><div class="head"><div><div class="kicker">Project · covers ${phases.length} phase${phases.length>1?'s':''}</div><h2>P${label(id)}: ${esc(r[1])}</h2><p class="pdesc">${esc(r[2])}</p></div><div class="facts"><b>${byProj(id).length}</b>topics it proves</div></div>${groups?`<div class="groups">${groups}</div>`:`<p class="empty">${emptyMsg()}</p>`}<div class="foot"><span>Other projects can also touch these topics; the chips show where.</span><button class="back" data-go="${sel}">← Back to Phase ${sel}</button></div></div>`;
+const chaptersEl=document.getElementById('chapters');
+function drawChapters(){
+  const ql=q.trim().toLowerCase();let html='',last='';
+  PH.forEach(p=>{if(p.s!==last){last=p.s;const s=stage(p.s),stops=PH.filter(x=>x.s===s.id);
+    html+=`<section class="inter ${s.id==='c'?'c':''}" style="--line:${s.color}" id="stage-${s.id}"><div class="when">${esc(s.when)} · stage ${STAGES.indexOf(s)+1} of 4</div><h2>${esc(s.name)}</h2><p>${esc(INTRO[s.id])}</p><div class="stops">${stops.map(x=>`<a href="#phase-${x.n}">${x.n} · ${esc(x.short)}</a>`).join('')}</div>${decor}</section>`}
+    html+=chapterHTML(p,ql)});
+  chaptersEl.innerHTML=html;
+  const info=document.getElementById('qinfo');
+  if(ql||filt!=='all'){const n=ALL.filter(t=>match(t,ql)).length;info.innerHTML=`${n} topic${n===1?'':'s'}${n?' <button id="qnext">Jump to next ↓</button>':''}`}else info.textContent='';
+  chapters=[...chaptersEl.querySelectorAll('.ch')];onScroll();
 }
-function drawDetail(){
-  const box=document.getElementById('detail'),ql=q.trim().toLowerCase();
-  let html='';
-  if(ql)html=PH.map(p=>phaseBlock(p,ql,false)).join('')||`<p class="empty">No topics match “${esc(q)}”.</p>`;
-  else if(selP)html=projectBlock(selP);
-  else html=phaseBlock(PH.find(p=>p.n===sel),'',true);
-  box.innerHTML=html;
-}
-document.getElementById('detail').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&g.dataset.go!==''){pick(+g.dataset.go,true);return}const c=e.target.closest('.pchip');if(c)openProject(c.dataset.p)});
+let chapters=[];
 
-document.getElementById('proj').innerHTML=PROJ.map(r=>{const ph=projPhases(r[0]);return `<tr><td class="n">${label(r[0])}</td><td><strong>${esc(r[1])}</strong><br><span style="color:var(--soft);font-size:14px">${esc(r[2])}</span></td><td>${ph.map(n=>`<span class="dot" style="background:${stage(PH.find(p=>p.n===n).s).color}"></span>${n}`).join(' ')}</td><td>${byProj(r[0]).length}</td><td><button class="view" data-p="${r[0]}">View topics</button></td></tr>`}).join('');
-document.getElementById('proj').addEventListener('click',e=>{const b=e.target.closest('.view');if(b)openProject(b.dataset.p)});
-document.getElementById('certs').innerHTML=CERTS.map(r=>`<tr><td>${esc(r[0])}</td><td style="white-space:nowrap">${esc(r[1])}</td></tr>`).join('');
+/* rail */
+const rail=document.getElementById('rail');let railY=[],railH=0;
+function drawRail(){
+  const H=rail.clientHeight||700,W=rail.clientWidth||230,n=PH.length+1,top=18,bot=H-24,step=(bot-top)/(n-1),x=22;
+  railY=Array.from({length:n},(_,i)=>top+i*step);railH=H;
+  let base='',col='',sts='';
+  for(let i=0;i<n-1;i++){const s=stage((PH.at(i+1)||{s:'d'}).s).color;base+=`<path d="M${x} ${railY[i]}V${railY[i+1]}" stroke="var(--rule)" stroke-width="8" stroke-linecap="round"/>`;col+=`<path d="M${x} ${railY[i]}V${railY[i+1]}" stroke="${s}" stroke-width="8" stroke-linecap="round"/>`}
+  PH.forEach((p,i)=>{const c=stage(p.s).color;sts+=`<g class="rs" data-n="${p.n}" tabindex="0" role="link" aria-label="Go to phase ${p.n}, ${esc(p.name)}"><rect x="0" y="${railY[i]-step/2}" width="${W}" height="${step}" fill="transparent"/><circle class="dot" cx="${x}" cy="${railY[i]}" r="7" fill="var(--station)" stroke="${c}" stroke-width="3.5"/><text class="lab" x="${x+20}" y="${railY[i]+4.5}" font-size="13.5" font-weight="600" fill="var(--soft)">${p.n} · ${esc(p.short)}</text></g>`});
+  const g=railY[n-1];sts+=`<g class="rs" data-n="end" tabindex="0" role="link" aria-label="Go to the Architect terminus"><circle cx="${x}" cy="${g}" r="11" fill="var(--station)" stroke="var(--ink)" stroke-width="3"/><circle cx="${x}" cy="${g}" r="5" fill="var(--d)"/><text class="lab" x="${x+20}" y="${g+5}" font-size="14" font-weight="800" fill="var(--ink)">Architect</text></g>`;
+  rail.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Journey progress"><defs><clipPath id="fill"><rect id="fillRect" x="0" y="0" width="${W}" height="0"/></clipPath></defs>${base}<g clip-path="url(#fill)">${col}</g>${sts}<g id="packet"><circle class="${reduce?'':'ping'}" cx="${x}" cy="0" r="9" fill="var(--line)"/><circle cx="${x}" cy="0" r="9" fill="var(--ink)" stroke="var(--station)" stroke-width="3"/></g></svg>`;
+  rail.querySelectorAll('.rs').forEach(el=>{const go=()=>jump(el.dataset.n);el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}})});
+  onScroll();
+}
+const roR=new ResizeObserver(()=>drawRail());roR.observe(rail);
 
-const scrollToDetail=()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;document.getElementById('phases').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
-function clearSearch(){q='';document.getElementById('q').value=''}
-function pick(n,scroll){sel=n;selP=null;clearSearch();if(location.hash!==`#phase-${n}`)history.replaceState(null,'',`#phase-${n}`);refresh();if(scroll)scrollToDetail()}
-function openProject(id){selP=id;clearSearch();if(location.hash!==`#project-${id}`)history.replaceState(null,'',`#project-${id}`);refresh();scrollToDetail()}
-function refresh(){drawMap();drawTabs();drawDetail()}
-document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));drawDetail()});
-document.getElementById('q').addEventListener('input',e=>{q=e.target.value;drawTabs();drawDetail()});
-window.addEventListener('hashchange',()=>{fromHash();refresh()});
-refresh();
+/* scroll story */
+const mnow=document.getElementById('mnow'),mprog=document.getElementById('mprog'),finale=document.getElementById('finale');
+let active=-1,ticking=false;
+function onScroll(){
+  if(!chapters.length)return;
+  const vh=innerHeight,mark=vh*0.38;let idx=0,frac=0;
+  for(let i=0;i<chapters.length;i++){const r=chapters[i].getBoundingClientRect();if(r.top<=mark){idx=i;frac=Math.min(1,Math.max(0,(mark-r.top)/r.height))}}
+  if(chapters[0].getBoundingClientRect().top>mark){idx=0;frac=0}
+  const fr=finale.getBoundingClientRect();let atEnd=fr.top<=mark;
+  const pos=atEnd?PH.length:idx+frac;
+  if(railY.length){const i=Math.floor(pos),f=pos-i,y=i>=railY.length-1?railY.at(-1):railY[i]+(railY[i+1]-railY[i])*f;
+    const pk=rail.querySelector('#packet');if(pk)pk.setAttribute('transform',`translate(0 ${y})`);
+    const fl=rail.querySelector('#fillRect');if(fl)fl.setAttribute('height',y);
+    rail.querySelectorAll('.rs').forEach((g,k)=>{const on=atEnd?g.dataset.n==='end':k===idx;const t=g.querySelector('.lab');if(t){t.setAttribute('fill',on||k<idx?'var(--ink)':'var(--soft)');t.setAttribute('font-weight',on?'800':'600')}const d=g.querySelector('.dot');if(d)d.setAttribute('r',on?10:7)})}
+  const p=PH[idx],c=stage(p.s).color;
+  document.documentElement.style.setProperty('--line',atEnd?'var(--d)':c);
+  mprog.style.width=(pos/PH.length*100)+'%';
+  if(idx!==active||atEnd!==onScroll.end){active=idx;onScroll.end=atEnd;chapters.forEach((ch,k)=>ch.classList.toggle('on',k===idx&&!atEnd));
+    mnow.querySelector('span').textContent=atEnd?'Terminus · Architect':`Stop ${p.n} · ${p.name}`;}
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;onScroll()})}},{passive:true});
+addEventListener('resize',onScroll);
+
+/* jumping */
+function jump(n){const el=n==='end'?finale:document.getElementById('phase-'+n);if(el){el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});history.replaceState(null,'',n==='end'?'#finale':'#phase-'+n)}mlist.classList.remove('open');mbtn.setAttribute('aria-expanded','false')}
+const mbtn=document.getElementById('mbtn'),mlist=document.getElementById('mlist');
+mlist.innerHTML=PH.map(p=>`<a href="#phase-${p.n}"><i style="background:${stage(p.s).color}"></i>${p.n} · ${esc(p.short)}</a>`).join('')+`<a href="#finale"><i style="background:var(--ink)"></i>Architect</a>`;
+mbtn.onclick=()=>{const o=mlist.classList.toggle('open');mbtn.setAttribute('aria-expanded',o)};
+mlist.addEventListener('click',e=>{if(e.target.closest('a')){mlist.classList.remove('open');mbtn.setAttribute('aria-expanded','false')}});
+
+/* filters and search */
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));drawChapters()});
+let qt;document.getElementById('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value;drawChapters()},120)});
+document.getElementById('qinfo').addEventListener('click',e=>{if(e.target.id!=='qnext')return;const list=chapters.filter(c=>!c.classList.contains('dim'));const mark=innerHeight*0.38;const nx=list.find(c=>c.getBoundingClientRect().top>mark+4)||list[0];if(nx)nx.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+
+/* drawer */
+const drawer=document.getElementById('drawer'),veil=document.getElementById('veil');let lastFocus=null;
+function openProject(id){
+  const r=PROJ.find(x=>x[0]===id);if(!r)return;const ph=projPhases(id).map(n=>PH.find(p=>p.n===n)),c=stage(PH.find(p=>p.n===primary(id)).s).color;
+  drawer.style.setProperty('--line',c);
+  document.getElementById('dnum').textContent='P'+label(id);
+  document.getElementById('dtitle').textContent=r[1];
+  document.getElementById('ddesc').textContent=r[2];
+  document.getElementById('dbody').innerHTML=`<div class="dsteps"><strong>${byProj(id).length} topics</strong> across ${ph.length} stop${ph.length>1?'s':''}. Done means: diagram and addressing table, configs on GitHub, verification output, three break-and-fix scenarios, README and video notes.</div>`+ph.map(p=>`<div class="dphase"><a href="#phase-${p.n}" data-close><i style="background:${stage(p.s).color}"></i>Stop ${p.n} · ${esc(p.name)}</a><ul>${byProj(id).filter(t=>t.p===p).map(t=>`<li>${esc(t.text)}${tagHtml(t.tags)}${chips(t,id)}</li>`).join('')}</ul></div>`).join('');
+  lastFocus=document.activeElement;drawer.classList.add('open');veil.classList.add('open');drawer.setAttribute('aria-hidden','false');document.getElementById('dclose').focus();
+  history.replaceState(null,'','#project-'+id);
+}
+function closeDrawer(){drawer.classList.remove('open');veil.classList.remove('open');drawer.setAttribute('aria-hidden','true');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+document.getElementById('dclose').onclick=closeDrawer;veil.onclick=closeDrawer;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))closeDrawer()});
+document.getElementById('dbody').addEventListener('click',e=>{const c=e.target.closest('.pchip');if(c){openProject(c.dataset.p);return}if(e.target.closest('[data-close]'))closeDrawer()});
+document.body.addEventListener('click',e=>{const b=e.target.closest('#chapters .pchip,#chapters .pcard,#pgrid .pg');if(b)openProject(b.dataset.p)});
+
+/* projects + certs */
+document.getElementById('pgrid').innerHTML=PROJ.map(r=>{const ph=projPhases(r[0]);return `<button class="pg" data-p="${r[0]}"><span class="num">${label(r[0])}</span><strong>${esc(r[1])}</strong><p>${esc(r[2])}</p><span class="dots">${ph.map(n=>`<i style="background:${stage(PH.find(p=>p.n===n).s).color}"></i>${n}`).join(' ')} · ${byProj(r[0]).length} topics</span></button>`}).join('');
+document.getElementById('certs').innerHTML=CERTS.map(r=>`<li><i></i><strong>${esc(r[0])}</strong><span>${esc(r[1])}</span></li>`).join('');
+
+drawChapters();
+const h=location.hash;let m;
+if((m=h.match(/^#project-([0-9c]+)$/)))openProject(m[1]);
+else if((m=h.match(/^#phase-(\d+)$/)))requestAnimationFrame(()=>document.getElementById('phase-'+m[1])?.scrollIntoView());
 }
 </script>
 </body>
