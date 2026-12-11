@@ -1,6 +1,6 @@
 # Network Engineer Roadmap
 
-A cinematic 3D subway ride from zero to network/cloud architect. Scroll to drive a train along a glowing elevated line through a night city; it stops at 17 stations, where a panel shows what to learn and the projects that prove it. Built with Three.js and bloom post-processing.
+An immersive, icy 3D roadmap from zero to network/cloud architect. An igloo of 17 numbered ice blocks assembles as you scroll; inside, each phase is a frosted ice crystal with its topics and the projects that prove them. Built with Three.js, bloom and a custom chromatic-aberration pass.
 
 **Live site:** https://abirahosan.github.io/network-engineer-roadmap/
 
