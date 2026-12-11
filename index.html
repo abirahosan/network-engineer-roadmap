@@ -65,7 +65,7 @@ body.nogl{background:radial-gradient(120% 90% at 40% 40%,#c9ced8,#8d94a1)}
 <div class="hud" id="foot"><div class="sc" id="scrollHint">Scroll down to<br>discover.</div><button id="snd" aria-pressed="false"><svg width="16" height="14" viewBox="0 0 16 14" aria-hidden="true"><path d="M1 5h3l4-4v12L4 9H1z" fill="currentColor"/><path id="sndx" d="M11 4l4 6m0-6l-4 6" stroke="currentColor" stroke-width="1.3"/></svg><span id="sndt">Sound: Off</span></button></div>
 <div class="hud" id="status"></div>
 <div id="labs"></div>
-<div id="beat" aria-live="polite"></div>
+
 
 <style>
 .ov{position:fixed;z-index:10;transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -193,6 +193,50 @@ body.nogl{background:radial-gradient(120% 90% at 40% 40%,#c9ced8,#8d94a1)}
 @media(max-width:820px){.b-title{left:18px;right:18px;bottom:9vh;max-width:none}.b-title .st{gap:20px}.b-list{left:18px;right:18px;width:auto;top:auto;bottom:5vh;transform:none}.b-list li{font-size:15px;padding:8px 0}}
 </style>
 <style>
+#scrim{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s;background:linear-gradient(90deg,rgba(20,24,32,.74) 0%,rgba(20,24,32,.6) 34%,rgba(20,24,32,.18) 58%,rgba(20,24,32,0) 72%)}
+#scrim.on{opacity:1}
+#topfade{position:fixed;left:0;top:0;width:62vw;height:150px;z-index:7;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(180deg,rgba(26,30,40,.97) 0%,rgba(26,30,40,.85) 45%,rgba(26,30,40,0) 100%);-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
+#topfade.on{opacity:1}
+@media(max-width:820px){#topfade{width:100%;height:110px;-webkit-mask-image:none;mask-image:none}}
+#flow{position:relative;z-index:6}
+#flow .sp{pointer-events:none}
+.sp-intro{height:170vh}.sp-dive{height:110vh}.sp-gap{height:75vh}.sp-end{height:190vh}
+.phase{position:relative;padding:20vh max(5vw,20px) 16vh;color:#fff}
+.phase .col{max-width:min(620px,50vw)}
+.phase .k{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.08em;color:rgba(255,255,255,.78)}
+.phase .k i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:9px;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.phase h2{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(40px,5vw,72px);line-height:.98;letter-spacing:-.035em;margin:16px 0 18px}
+.phase .goal{font-size:clamp(17px,1.4vw,20px);line-height:1.55;margin:0;max-width:46ch;color:rgba(255,255,255,.92)}
+.phase .st{display:flex;gap:34px;margin:26px 0 8px;padding:16px 0;border-top:1px solid rgba(255,255,255,.25);border-bottom:1px solid rgba(255,255,255,.25)}
+.phase .st b{display:block;font-family:Unbounded,sans-serif;font-weight:600;font-size:26px;line-height:1.1}
+.phase .st span{font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.08em;color:rgba(255,255,255,.72)}
+.phase .g{margin-top:56px}
+.phase .g h3{display:flex;align-items:baseline;gap:14px;font-family:Unbounded,sans-serif;font-weight:600;font-size:clamp(21px,1.8vw,26px);letter-spacing:-.02em;margin:0 0 12px}
+.phase .g h3 span{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.06em;color:rgba(255,255,255,.65)}
+.phase ol{list-style:none;margin:0;padding:0}
+.phase li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:12px 0;border-top:1px solid rgba(255,255,255,.2);font-size:17px;line-height:1.5}
+.phase li:last-child{border-bottom:1px solid rgba(255,255,255,.2)}
+.phase li .n{font:500 11.5px 'JetBrains Mono',monospace;color:rgba(255,255,255,.6)}
+.phase li .r{display:flex;gap:8px;align-items:center;white-space:nowrap}
+.phase .sx{font:700 10px 'JetBrains Mono',monospace;background:#fff;color:#1b202a;border-radius:2px;padding:2px 6px;text-shadow:none}
+.phase .pl{border:0;background:none;color:rgba(255,255,255,.75);font:500 12px 'JetBrains Mono',monospace;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.35);padding:4px 0;min-height:28px}
+.phase .pl:hover{color:#fff;text-decoration-color:#fff}
+.phase .bd{margin-top:64px}
+.phase .bd h3{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.08em;color:rgba(255,255,255,.7);margin:0 0 8px;text-transform:uppercase}
+.phase .pj{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid rgba(255,255,255,.28);background:none;color:#fff;padding:18px 0;cursor:pointer;text-shadow:inherit}
+.phase .pj:last-child{border-bottom:1px solid rgba(255,255,255,.28)}
+.phase .pj .pn{font:700 24px 'JetBrains Mono',monospace;letter-spacing:-.03em}
+.phase .pj strong{font-size:19px;display:block;font-weight:600}
+.phase .pj small{font:500 11.5px 'JetBrains Mono',monospace;color:rgba(255,255,255,.7)}
+.phase .pj .ar{font-size:22px;transition:transform .25s}
+.phase .pj:hover .ar{transform:translateX(6px)}
+.only-ccna .phase li:not(.c){display:none}
+.only-ccna .phase .g[data-c="0"]{display:none}
+.js .rv3{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv3.in{opacity:1;transform:none}
+@media(max-width:820px){#scrim{background:linear-gradient(180deg,rgba(20,24,32,.15) 0%,rgba(20,24,32,.62) 32%,rgba(20,24,32,.72) 100%)}.phase{padding:42vh 20px 12vh}.phase .col{max-width:none}.phase li{font-size:16px;grid-template-columns:28px minmax(0,1fr)}.phase li .r{grid-column:2;justify-content:flex-start;margin-top:4px}.phase .st{gap:22px}}
+</style>
+<style>
 #finale{left:max(3vw,16px);right:max(3vw,16px);bottom:max(3vh,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:end;text-shadow:none}
 #finale h2{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(34px,5vw,68px);line-height:.95;letter-spacing:-.03em;margin:0;text-shadow:0 2px 20px rgba(40,46,58,.4)}
 #finale .sub{font:500 12.5px 'JetBrains Mono',monospace;color:var(--soft);margin-top:12px;text-shadow:0 1px 8px rgba(40,46,58,.5)}
@@ -259,7 +303,8 @@ mark{background:#1b202a;color:#fff;border-radius:2px;padding:0 2px}
 <div class="modal" id="mPhase" role="dialog" aria-modal="true" aria-label="All topics in this phase"><div class="mbox ice"><div class="mhead"><h2 id="mpht">All topics</h2><button class="x" data-close aria-label="Close">×</button></div><div class="mbody" id="mphb"></div></div></div>
 <div id="veil"></div>
 <aside id="drawer" class="ice" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true"><div class="dh"><div><div class="pn" id="dnum"></div><h2 id="dtitle"></h2><p id="ddesc"></p></div><button class="x" id="dclose" aria-label="Close project">×</button></div><div class="db" id="dbody"></div></aside>
-<div id="track"></div>
+<div id="scrim"></div><div id="topfade"></div>
+<main id="flow"></main>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
@@ -420,16 +465,31 @@ function scramble(el,text,dur=700){if(reduce){el.textContent=text;return}const t
   const step=now=>{if(el._sid!==id)return;const p=Math.min(1,(now-t0)/dur);let s='';for(let i=0;i<text.length;i++){const c=text[i];s+=(c===' '||i<p*text.length)?c:GLY[(Math.random()*GLY.length)|0]}el.textContent=s;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 
 /* scroll timeline */
-let ccna=false,SEG=[],TOTAL=0;
-function beatsOf(k){const p=PH[k],ts=topics(p);const b=[{t:'title',len:.85}];p.g.forEach((g,gi)=>{if(ts.some(t=>t.gi===gi&&(!ccna||t.tags.includes('C'))))b.push({t:'grp',gi,len:.75})});if(PROJ.some(r=>primary(r[0])===p.n))b.push({t:'proj',len:.8});return b}
-function buildSeg(){SEG=[{type:'intro',k:0,len:1.4},{type:'dive',k:0,len:1}];
-  for(let k=0;k<N;k++){if(k>0)SEG.push({type:'travel',k,len:.9});const beats=beatsOf(k);SEG.push({type:'dwell',k,beats,len:beats.reduce((a,b)=>a+b.len,0)+.1})}
-  SEG.push({type:'travel',k:N,len:.9});SEG.push({type:'end',k:N,len:1.8});let acc=0;SEG.forEach(s=>{s.start=acc;acc+=s.len});TOTAL=acc}
+let ccna=false,SEG=[];
+document.documentElement.classList.add('js');
+const flow=$('flow');
+function phaseHTML(k){const p=PH[k],st=stage(p.s),ts=topics(p),cc=ts.filter(t=>t.tags.includes('C')).length;const prim=PROJ.filter(r=>primary(r[0])===p.n);
+  return `<section class="phase" id="phase-${p.n}" data-type="dwell" data-k="${k}" style="--line:${HEX[p.s]}"><div class="col">
+  <div class="k rv3"><i></i>PHASE ${pad(p.n)}/16 · ${esc(st.name.toUpperCase())} · ${esc(st.when.toUpperCase())}</div>
+  <h2 class="rv3">${esc(p.name)}</h2><p class="goal rv3">${esc(p.goal)}</p>
+  <div class="st rv3"><div><b>${ts.length}</b><span>TOPICS</span></div><div><b>${cc}</b><span>ON CCNA</span></div><div><b>${esc(p.time.replace(/, then ongoing/,'+'))}</b><span>DURATION</span></div></div>
+  ${p.g.map((gr,gi)=>{const items=ts.filter(t=>t.gi===gi);const hc=items.some(t=>t.tags.includes('C'))?1:0;return `<div class="g" data-c="${hc}"><h3 class="rv3"><span>${pad(gi+1)}</span>${esc(gr[0])}</h3><ol>${items.map((t,j)=>`<li class="rv3${t.tags.includes('C')?' c':''}"><span class="n">${pad(j+1)}</span><span>${esc(t.text)}</span><span class="r">${t.tags.includes('C')?'<span class="sx">★ CCNA</span>':''}${t.projects.map(x=>`<button class="pl" data-p="${x}" aria-label="Open project ${label(x)}">P${label(x)}</button>`).join('')}</span></li>`).join('')}</ol></div>`}).join('')}
+  ${prim.length?`<div class="bd"><h3 class="rv3">Build in this phase</h3>${prim.map(r=>`<button class="pj rv3" data-p="${r[0]}"><span class="pn">P${label(r[0])}</span><span><strong>${esc(r[1])}</strong><small>${byProj(r[0]).length} TOPICS PROVEN · OPEN PROJECT</small></span><span class="ar" aria-hidden="true">→</span></button>`).join('')}</div>`:''}
+  </div></section>`}
+flow.innerHTML=`<div class="sp sp-intro" data-type="intro" data-k="0"></div><div class="sp sp-dive" data-type="dive" data-k="0"></div>`+PH.map((p,k)=>(k?`<div class="sp sp-gap" data-type="travel" data-k="${k}"></div>`:'')+phaseHTML(k)).join('')+`<div class="sp sp-gap" data-type="travel" data-k="${N}"></div><div class="sp sp-end" data-type="end" data-k="${N}"></div>`;
+flow.addEventListener('click',e=>{const c=e.target.closest('[data-p]');if(c)openProject(c.dataset.p)});
+function buildSeg(){const els=[...flow.children],H=innerHeight,lead=H*.5;
+  SEG=els.map(el=>({type:el.dataset.type,k:+el.dataset.k,top:el.offsetTop}));
+  SEG.forEach((sg,i)=>{sg.start=sg.type==='intro'?0:sg.top-lead;});
+  SEG.forEach((sg,i)=>{const nx=SEG[i+1];sg.len=Math.max(1,(nx?nx.start:document.documentElement.scrollHeight-H+1)-sg.start)})}
 buildSeg();
-const track=$('track');const sizeTrack=()=>{track.style.height=(TOTAL*innerHeight+innerHeight)+'px'};sizeTrack();
-const segAt=t=>SEG.find(s=>t<s.start+s.len)||SEG.at(-1);
+const roF=new ResizeObserver(()=>buildSeg());roF.observe(flow);
+const ioR=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ioR.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+flow.querySelectorAll('.rv3').forEach(el=>ioR.observe(el));
+if(reduce)flow.querySelectorAll('.rv3').forEach(el=>el.classList.add('in'));
+const segAt=y=>SEG.find(s=>y<s.start+s.len)||SEG.at(-1);
 const ease=f=>f<.5?4*f*f*f:1-((-2*f+2)**3)/2;
-const go=(k,instant)=>{const s=k>=N?SEG.at(-1):SEG.find(x=>x.type==='dwell'&&x.k===k);if(s)scrollTo({top:(s.start+(k>=N?0.75:0.05))*innerHeight,behavior:reduce||instant?'auto':'smooth'})};
+const go=(k,instant)=>{const el=k>=N?flow.querySelector('[data-type=end]'):$('phase-'+PH[k].n);if(!el)return;const y=k>=N?el.offsetTop+el.offsetHeight*.45:el.offsetTop+innerHeight*.02;scrollTo({top:y,behavior:reduce||instant?'auto':'smooth'})};
 
 /* ---------- 3D ---------- */
 let G=null;
@@ -515,7 +575,7 @@ function initGL(){try{if(!window.THREE)throw 0;G=build()}catch(e){console.warn(e
 /* ---------- UI ---------- */
 $('idx').innerHTML=PH.map((p,k)=>`<button data-k="${k}" aria-label="Go to phase ${p.n}, ${esc(p.name)}"><span>${esc(p.short)}</span>${pad(p.n)}<i></i></button>`).join('')+`<button data-k="${N}" aria-label="Go to Architect"><span>Architect</span>AR<i></i></button>`;
 $('idx').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k)});
-$('goBtn').onclick=()=>scrollTo({top:SEG[1].start*innerHeight+innerHeight*.9,behavior:reduce?'auto':'smooth'});
+$('goBtn').onclick=()=>go(0);
 $('restart').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 const tagHtml=t=>(t.includes('C')?'<span class="tag c">★ CCNA</span>':'')+(t.includes('B')?'<span class="tag">BD</span>':'')+(t.includes('A')?'<span class="tag">AM</span>':'')+(t.includes('R')?'<span class="tag">RM</span>':'');
 const chips=(t,except)=>t.projects.filter(x=>x!==except).map(x=>`<button class="pchip" data-p="${x}" aria-label="Open project ${label(x)}">P${label(x)}</button>`).join('');
@@ -526,23 +586,8 @@ function phaseFull(k){const p=PH[k],st=stage(p.s),ts=topics(p),cc=ts.filter(t=>t
   return `<div class="ph"><div class="top"><div class="no">${pad(p.n)}<small>/16</small></div><div class="stg"><i style="background:${HEX[p.s]}"></i>${esc(st.name.toUpperCase())}<br>${esc(st.when.toUpperCase())}</div></div><h2>${esc(p.name)}</h2><p>${esc(p.goal)}</p><div class="stats3"><div><b>${ts.length}</b><span>TOPICS</span></div><div><b>${cc}</b><span>ON CCNA</span></div><div><b>${esc(p.time.replace(/, then ongoing/,'+'))}</b><span>DURATION</span></div></div></div>${groups}${prim.length?`<div class="build"><h3>Build in this phase</h3>${prim.map(r=>`<button class="pcard" data-p="${r[0]}"><span class="pn">P${label(r[0])}</span><span><strong>${esc(r[1])}</strong><small>${byProj(r[0]).length} TOPICS PROVEN</small></span><span class="ar">→</span></button>`).join('')}</div>`:''}`}
 function openPhase(k){$('mpht').textContent=`Phase ${pad(PH[k].n)} · all topics`;$('mphb').innerHTML=phaseFull(k);modal($('mPhase'),true)}
 $('mphb').addEventListener('click',e=>{const c=e.target.closest('.pchip,.pcard');if(c)openProject(c.dataset.p)});
-const curK=()=>{const t=scrollY/innerHeight,sg=segAt(t);return sg.type==='dwell'?sg.k:-1};
-$('bCcna').onclick=()=>{const cur=curK();ccna=!ccna;$('bCcna').setAttribute('aria-pressed',ccna);buildSeg();sizeTrack();lastBeat='';if(cur>=0)go(cur,true)};
-const beatEl=$('beat');let lastBeat='',beatNode=null;
-function beatHTML(k,b){const p=PH[k],st=stage(p.s),ts=topics(p),cc=ts.filter(t=>t.tags.includes('C')).length;let d=0;const D=()=>`style="--d:${d++}"`;
-  if(b.t==='title'){const ng=p.g.filter((g,gi)=>ts.some(t=>t.gi===gi&&(!ccna||t.tags.includes('C')))).length;
-    return `<div class="b b-title"><div class="k rv2" ${D()}><i></i>PHASE ${pad(p.n)}/16 · ${esc(st.name.toUpperCase())} · ${esc(st.when.toUpperCase())}</div><h2 class="rv2" ${D()} id="btitle">${esc(p.name)}</h2><p class="rv2" ${D()}>${esc(p.goal)}</p><div class="st rv2" ${D()}><div><b>${ts.length}</b><span>TOPICS</span></div><div><b>${cc}</b><span>ON CCNA</span></div><div><b>${esc(p.time.replace(/, then ongoing/,'+'))}</b><span>DURATION</span></div></div><div class="hint rv2" ${D()}><span>SCROLL ↓ ${ng} GROUP${ng>1?'S':''}</span><button class="lnk" data-all="${k}">ALL TOPICS ↗</button></div></div>`}
-  if(b.t==='grp'){const gr=p.g[b.gi],items=ts.filter(t=>t.gi===b.gi&&(!ccna||t.tags.includes('C')));const gs=p.g.map((g,gi)=>gi).filter(gi=>ts.some(t=>t.gi===gi&&(!ccna||t.tags.includes('C'))));const gi2=gs.indexOf(b.gi)+1;
-    const prj=[...new Set(items.flatMap(t=>t.projects))];
-    return `<div class="b b-list"><div class="k rv2" ${D()}><i></i>[${pad(gi2)}/${pad(gs.length)}] PHASE ${pad(p.n)} · ${esc(p.short.toUpperCase())}</div><h3 class="rv2" ${D()}>${esc(gr[0])}</h3><ol>${items.map((t,j)=>`<li class="rv2" ${D()}><span class="n">${pad(j+1)}</span><span>${esc(t.text)}${t.tags.includes('C')?'<span class="sx">★ CCNA</span>':''}</span></li>`).join('')}</ol><div class="ft rv2" ${D()}><span>PROVEN IN ${prj.map(x=>`<button class="pl" data-p="${x}">P${label(x)}</button>`).join(' · ')}</span><button class="lnk" data-all="${k}">ALL TOPICS ↗</button></div></div>`}
-  const prim=PROJ.filter(r=>primary(r[0])===p.n),nx=PH[k+1];
-  return `<div class="b b-list b-proj"><div class="k rv2" ${D()}><i></i>BUILD IN PHASE ${pad(p.n)}</div><h3 class="rv2" ${D()}>Prove it with ${prim.length>1?'these projects':'this project'}</h3>${prim.map(r=>`<button class="pj rv2" ${D()} data-p="${r[0]}"><span class="pn">P${label(r[0])}</span><span><strong>${esc(r[1])}</strong><small>${byProj(r[0]).length} TOPICS PROVEN · OPEN</small></span><span class="ar">→</span></button>`).join('')}<button class="nx rv2" ${D()} data-go="${k+1}">${nx?`NEXT STOP → ${pad(nx.n)} ${esc(nx.short.toUpperCase())}`:'NEXT STOP → ARCHITECT'}</button></div>`}
-function showBeat(k,bi,b){const key=k+':'+bi+':'+ccna;if(key===lastBeat)return;lastBeat=key;
-  const old=beatNode;if(old){old.classList.add('out');setTimeout(()=>old.remove(),380)}
-  if(k<0){beatNode=null;return}
-  const w=document.createElement('div');w.innerHTML=beatHTML(k,b);const n=w.firstElementChild;n.style.setProperty('--line',HEX[PH[k].s]);beatEl.appendChild(n);beatNode=n;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add('in')));const h=n.querySelector('#btitle');if(h)scramble(h,PH[k].name,800)}
-beatEl.addEventListener('click',e=>{const a=e.target.closest('[data-all]');if(a){openPhase(+a.dataset.all);return}const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);return}const c=e.target.closest('[data-p]');if(c)openProject(c.dataset.p)});
+const curK=()=>{const sg=segAt(scrollY);return sg.type==='dwell'?sg.k:-1};
+$('bCcna').onclick=()=>{const cur=curK();ccna=!ccna;$('bCcna').setAttribute('aria-pressed',ccna);document.body.classList.toggle('only-ccna',ccna);requestAnimationFrame(()=>{buildSeg();if(cur>=0)go(cur,true)})};
 const modal=(m,open)=>m.classList.toggle('open',open);
 $('pgrid').innerHTML=PROJ.map(r=>`<button class="pg" data-p="${r[0]}"><span class="num">P${label(r[0])} · ${byProj(r[0]).length} TOPICS</span><strong>${esc(r[1])}</strong><p>${esc(r[2])}</p><span class="ph2">PHASES ${projPhases(r[0]).map(pad).join(' · ')}</span></button>`).join('');
 $('bProj').onclick=()=>modal($('mProj'),true);$('allProj').onclick=()=>modal($('mProj'),true);
@@ -587,30 +632,28 @@ const proj=(v)=>{v3.copy(v).project(G.cam);return [(v3.x+1)/2*innerWidth,(1-v3.y
 /* loop */
 let pos=0,vel=0,clock=0,lastT=0,loaded=false,cp=new THREE.Vector3(),cl=new THREE.Vector3(),camInit=false,mx=0,my=0,lastSegKey='';
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-function state(){const t=scrollY/innerHeight,s=segAt(t),f=Math.min(1,Math.max(0,(t-s.start)/s.len));return {t,s,f}}
+function state(){const y=scrollY,s=segAt(y),f=Math.min(1,Math.max(0,(y-s.start)/s.len));return {t:y/innerHeight,s,f}}
 function frame(now){
   const dt=Math.min(.05,lastT?(now-lastT)/1000:1/60);lastT=now;const L=a=>reduce?1:1-Math.pow(1-a,dt*60);clock+=dt;
   const {t,s,f}=state();
-  let bi=-1,bk=null;if(s.type==='dwell'){const tt=t-s.start;let a=0;for(let i=0;i<s.beats.length;i++){a+=s.beats[i].len;if(tt<a||i===s.beats.length-1){bi=i;break}}bk=s.beats[bi]}
-  const XL=3.0,XR=-2.7,X=bk&&bk.t!=='title'?XL:XR;
   // targets
   let assemble=1,camP=new THREE.Vector3(),camL=new THREE.Vector3(),white=0,showNums=false,dens=.012,ringA=0;
   const ph=k=>G?G.crystals[k].pos:new THREE.Vector3();
-  const dwellP=(k,x=X)=>ph(k).clone().add(small?new THREE.Vector3(0,-3.2,14):new THREE.Vector3(x,.3,10.5));
-  const dwellL=(k,x=X)=>ph(k).clone().add(small?new THREE.Vector3(0,-3,0):new THREE.Vector3(x,.2,0));
+  const dwellP=k=>ph(k).clone().add(small?new THREE.Vector3(0,-5.2,19):new THREE.Vector3(-5.6,.2,17));
+  const dwellL=k=>ph(k).clone().add(small?new THREE.Vector3(0,-4.8,0):new THREE.Vector3(-5.6,.1,0));
   if(s.type==='intro'){assemble=Math.min(1,f/.75);const a=0.55-0.55*ease(Math.min(1,f));camP.set(Math.sin(a)*17,4.2-f*.8,Math.cos(a)*17);camL.set(0,2.2,0);showNums=true}
   else if(s.type==='dive'){const e=ease(f);camP.set(0,3.4-e*2.2,16.2-e*13.5);camL.set(0,2-e*.8,0);white=Math.max(0,(f-.55)/.45);dens=.012+white*.25}
-  else if(s.type==='dwell'){camP.copy(dwellP(s.k));camL.copy(dwellL(s.k));dens=.02}
+  else if(s.type==='dwell'){camP.copy(dwellP(s.k));camL.copy(dwellL(s.k));dens=.024}
   else if(s.type==='travel'){const e=ease(f);const a=s.k===N?null:null;
-    const from=dwellP(s.k-1,XL),fromL=dwellL(s.k-1,XL);let to,toL;if(s.k<N){to=dwellP(s.k,XR);toL=dwellL(s.k,XR)}else{to=G?G.F.clone().add(new THREE.Vector3(0,0,22)):new THREE.Vector3();toL=G?G.F.clone():new THREE.Vector3()}
+    const from=dwellP(s.k-1),fromL=dwellL(s.k-1);let to,toL;if(s.k<N){to=dwellP(s.k);toL=dwellL(s.k)}else{to=G?G.F.clone().add(new THREE.Vector3(0,0,22)):new THREE.Vector3();toL=G?G.F.clone():new THREE.Vector3()}
     camP.copy(from).lerp(to,e);camL.copy(fromL).lerp(toL,e);const w=Math.sin(Math.PI*f);white=w*.85;dens=.02+w*.09}
   else if(s.type==='end'){ringA=Math.min(1,f/.7);camP.copy(G?G.F:new THREE.Vector3()).add(new THREE.Vector3(Math.sin(f*.6)*4,small?-1:0,small?30:27-f*3));camL.copy(G?G.F:new THREE.Vector3()).add(new THREE.Vector3(small?0:-4.5,small?-4.5:-2.4,0));dens=.016}
   if(s.type==='dive'&&f>.98){white=1}
   // UI states
   $('hero').classList.toggle('hide',s.type!=='intro');$('mani').style.opacity=s.type==='intro'?1:0;$('tools').style.opacity=s.type==='intro'?0:1;$('tools').style.pointerEvents=s.type==='intro'?'none':'auto';
   $('scrollHint').style.opacity=t<.3?1:0;
-  $('idx').style.opacity=(s.type==='dwell'||s.type==='end')?0:1;$('idx').style.pointerEvents=(s.type==='dwell'||s.type==='end')?'none':'auto';$('status').style.opacity=s.type==='end'?0:1;$('foot').style.opacity=(s.type==='end'||(small&&s.type==='dwell'))?0:1;$('foot').style.pointerEvents=(s.type==='end'||(small&&s.type==='dwell'))?'none':'auto';
-  const dwell=s.type==='dwell';showBeat(dwell?s.k:-1,bi,bk);
+  $('idx').style.opacity=s.type==='end'?0:1;$('idx').style.pointerEvents=s.type==='end'?'none':'auto';$('scrim').classList.toggle('on',s.type==='dwell'||s.type==='travel');$('topfade').classList.toggle('on',s.type==='dwell'||s.type==='travel');document.querySelector('#logo span').style.opacity=(s.type==='dwell'||s.type==='travel')?0:1;$('status').style.opacity=s.type==='end'?0:1;$('foot').style.opacity=(s.type==='end'||s.type==='dwell'||s.type==='travel')?0:1;$('foot').style.pointerEvents=(s.type==='end'||s.type==='dwell'||s.type==='travel')?'none':'auto';$('status').style.opacity=(s.type==='dwell'||s.type==='end')?0:1;
+  const dwell=s.type==='dwell';
   $('finale').classList.toggle('hide',!(s.type==='end'&&f>.45));
   const activeK=s.type==='end'?N:(s.type==='dwell'?s.k:(s.type==='travel'?s.k-1+(f>.5?1:0):-1));
   $('idx').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===activeK));
@@ -624,7 +667,7 @@ function frame(now){
     G.door.material.color.setScalar(1+assemble*.9);
     G.snow.position.y=-(clock*1.2)%40;G.snow.position.x=Math.sin(clock*.2)*2;
     // crystals
-    G.crystals.forEach((c,k)=>{c.grp.rotation.y=(reduce?0:Math.sin(clock*.25+k)*.35)+mx*.25;c.grp.rotation.x=(reduce?0:Math.sin(clock*.2+k)*.08)+my*.12;c.grp.position.y=c.pos.y+(reduce?0:Math.sin(clock*.5+k)*.25);
+    G.crystals.forEach((c,k)=>{const sr=(s.type==='dwell'&&s.k===k)?f*Math.PI*1.4:(s.type==='travel'&&s.k-1===k?Math.PI*1.4:0);c.grp.rotation.y=sr+(reduce?0:Math.sin(clock*.25+k)*.25)+mx*.15;c.grp.rotation.x=(reduce?0:Math.sin(clock*.2+k)*.08)+my*.12;c.grp.position.y=c.pos.y+(reduce?0:Math.sin(clock*.5+k)*.25);
       c.grp.children.forEach(ch=>{if(ch.userData.sp){ch.rotation.x+=dt*ch.userData.sp;ch.rotation.y+=dt*ch.userData.sp*.7}})});
     // ring
     G.ringBlocks.forEach(m=>{const u=m.userData,a=Math.min(1,Math.max(0,(ringA-u.delay)/(1-u.delay))),e=ease(a);m.position.lerpVectors(u.away,u.home,e);m.quaternion.copy(u.aq).slerp(u.q,e)});
@@ -644,17 +687,15 @@ function frame(now){
       for(let i=0;i<pts.length-1;i++){path+=`M${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}L${pts[i+1][0].toFixed(1)} ${pts[i+1][1].toFixed(1)}`}
       path=`<path d="${path}" stroke="rgba(255,255,255,${Math.min(.85,(assemble-.2)*1.4)})" stroke-width="1" fill="none"/>`}
     else numLabs.forEach(el=>el.style.display='none');
-    if(dwell&&!small&&beatNode&&bk&&bk.t!=='title'&&beatNode.classList.contains('in')){const c=G.crystals[s.k];const a=proj(c.grp.localToWorld(new THREE.Vector3(1.4,.9,.7)));const r=beatNode.getBoundingClientRect();const tx=r.left-18,ty=r.top+8;
-      path+=`<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${(tx-40).toFixed(1)} ${ty.toFixed(1)}H${tx.toFixed(1)}" stroke="rgba(255,255,255,.8)" stroke-width="1" fill="none"/><circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="3" fill="#fff"/><circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="9" fill="none" stroke="rgba(255,255,255,.5)"/>`}
     svg.innerHTML=path;
   }
   requestAnimationFrame(frame);
 }
-addEventListener('resize',()=>{sizeTrack();if(G){G.r.setSize(innerWidth,innerHeight,false);G.cam.aspect=innerWidth/innerHeight;G.cam.updateProjectionMatrix();if(G.comp)G.comp.setSize(innerWidth,innerHeight)}});
+addEventListener('resize',()=>{buildSeg();if(G){G.r.setSize(innerWidth,innerHeight,false);G.cam.aspect=innerWidth/innerHeight;G.cam.updateProjectionMatrix();if(G.comp)G.comp.setSize(innerWidth,innerHeight)}});
 const startLoad=()=>{let p=0;const lt=$('lt');const iv=setInterval(()=>{p=Math.min(99,p+7+Math.random()*9);lt.textContent=String(p|0).padStart(3,'0')+'% — FREEZING'},90);
   setTimeout(()=>{initGL();clearInterval(iv);lt.textContent='100% — READY';
-    const h=location.hash;let m;if((m=h.match(/^#phase-(\d+)$/))){const k=PH.findIndex(p=>p.n===+m[1]);if(k>=0)scrollTo(0,(SEG.find(x=>x.type==='dwell'&&x.k===k).start+.1)*innerHeight)}
-    else if(h==='#architect')scrollTo(0,(SEG.at(-1).start+.75)*innerHeight);else if((m=h.match(/^#project-([0-9c]+)$/)))openProject(m[1]);
+    buildSeg();const h=location.hash;let m;if((m=h.match(/^#phase-(\d+)$/))){const k=PH.findIndex(p=>p.n===+m[1]);if(k>=0)go(k,true)}
+    else if(h==='#architect')go(N,true);else if((m=h.match(/^#project-([0-9c]+)$/)))openProject(m[1]);
     setTimeout(()=>{$('loader').classList.add('done');loaded=true;scramble($('heroT'),'Zero to network architect',1100)},250);requestAnimationFrame(frame)},60)};
 (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(startLoad);
 }
