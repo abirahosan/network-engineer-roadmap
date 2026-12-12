@@ -946,7 +946,7 @@ $('vAdd').onclick=()=>{vRow();$('vRows').lastChild.querySelector('.vnm').focus()
 $('vRows').addEventListener('click',e=>{const d=e.target.closest('.vdel');if(d){d.parentElement.remove();vRenum()}});
 $('vEx').onclick=()=>{$('vNet').value='192.168.10.0/24';$('vRows').innerHTML='';[['Sales LAN',100],['Engineering',50],['Guest Wi-Fi',25],['Servers',10],['WAN link R1–R2',2],['WAN link R1–R3',2]].forEach(r=>vRow(...r));vCalc()};
 $('vGo').onclick=vCalc;
-$('mVlsm').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();vCalc()}});
+$('mVlsm').addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT')return;if(e.key==='Enter'){e.preventDefault();SND.click();vCalc();return}if(e.key.length===1||e.key==='Backspace'||e.key==='Delete')SND.key()});
 const openVlsm=()=>{if(!$('vRows').children.length){[['Sales LAN',100],['Engineering',50],['Guest Wi-Fi',25],['WAN link',2]].forEach(r=>vRow(...r));vCalc()}modal($('mVlsm'),true);setTimeout(()=>$('vNet').focus({preventScroll:true}),80)};
 $('bVlsm').onclick=openVlsm;
 flow.addEventListener('click',e=>{if(e.target.closest('.vcta'))openVlsm()});
@@ -1010,7 +1010,7 @@ return {
   arrive(){play('click',{vol:.45,rate:.95})},
   clink(){play('light',{vol:.12,rate:1.25,jitter:.12})},
   toggleTone(st){buzz(8);play('click',{vol:.7,rate:st?1.08:.92,jitter:0})},
-  key(){play('light',{vol:.08,rate:1.4,jitter:.1})},
+  key(){const n=performance.now();if(n-(this._k||0)<28)return;this._k=n;play('light',{vol:.28,rate:1.35,jitter:.12})},
   finale(){play('hard',{vol:.8})},
   seg(type){const h=type==='intro';if(h===home)return;home=h;scSync()}
 }})();
