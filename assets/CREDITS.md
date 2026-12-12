@@ -16,3 +16,4 @@ These were supplied by the site owner. Check each sound's licence on the site it
 
 ## Opening music
 "Lifted Clouds of Eons" from the Wuthering Waves soundtrack is not hosted here. It streams from SoundCloud through SoundCloud's official embedded player, and remains the property of its rights holders.
+- `sfx/whoosh.mp3`: "Simple Whoosh 02" by Dragon Studio, supplied by the site owner (home → Foundations transition).

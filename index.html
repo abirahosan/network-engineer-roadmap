@@ -979,7 +979,7 @@ $('certs').innerHTML=CERTS.map(r=>`<li>${esc(r[0])}<span>${esc(r[1])}</span></li
 
 /* sound: user-supplied UI clips + SoundCloud opening music (home screen only) */
 const SND=(()=>{let ac=null,on=false,home=true,master=null,bufs={},lastHover=0,lastReveal=0,sc=null,scReady=false,scVol=0,scTarget=0,scTimer=null;
-const FILES={light:'sfx/select-light.mp3',click:'sfx/click-digital.mp3',hard:'sfx/select-hard.mp3'};
+const FILES={light:'sfx/select-light.mp3',click:'sfx/click-digital.mp3',hard:'sfx/select-hard.mp3',whoosh:'sfx/whoosh.mp3'};
 const SC_URL='https://soundcloud.com/smart-gaming-234650944/lifted-clouds-of-eons';
 const buzz=ms=>{try{if(navigator.vibrate&&matchMedia('(pointer:coarse)').matches)navigator.vibrate(ms)}catch(e){}};
 function load(n,p){const urls=[`assets/${p}`,`https://cdn.jsdelivr.net/gh/abirahosan/network-engineer-roadmap@main/assets/${p}`];
@@ -1005,7 +1005,7 @@ return {
   click(){play('click',{vol:.75})},
   open(){buzz(12);play('hard',{vol:.8})},
   close(){buzz(6);play('light',{vol:.5,rate:.82,jitter:.02})},
-  hop(){const n=performance.now();if(n-(this._h||0)<2500)return;this._h=n;buzz(25);play('hard',{vol:.9,rate:.9,jitter:0});play('click',{vol:.5,when:.12})},
+  hop(){const n=performance.now();if(this._h!=null&&n-this._h<3500)return;this._h=n;buzz(25);play('whoosh',{vol:.5,jitter:0})},
   travel(){},
   arrive(){play('click',{vol:.45,rate:.95})},
   clink(){play('light',{vol:.12,rate:1.25,jitter:.12})},
