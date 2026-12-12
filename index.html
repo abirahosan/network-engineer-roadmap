@@ -74,7 +74,7 @@ body.nogl{background:radial-gradient(120% 90% at 40% 40%,#c9ced8,#8d94a1)}
 <div class="hud" id="mani"><div>////// Manifesto</div><p>Everything a network and cloud architect knows, frozen into 17 phases. Every topic is proven by a hands-on project. Scroll to break the ice.</p></div>
 <div class="hud" id="tools" style="opacity:0"><button class="tb" id="bCcna" aria-pressed="false">★ CCNA</button><button class="tb" id="bSearch">SEARCH</button><button class="tb" id="bProj">PROJECTS</button><button class="tb" id="bSnd" aria-pressed="false" aria-label="Sound"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></div>
 <nav class="hud" id="idx" aria-label="Jump to a phase"></nav>
-<div class="hud" id="foot"><div class="sc" id="scrollHint">Scroll down to<br>discover.</div><button id="snd" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="sndt">Sound: Off</span><span class="sndh">· turn on for the full ride</span></button><a id="scCredit" href="https://soundcloud.com/user-279960107/sets/wuthering-waves-wuwa" target="_blank" rel="noopener">♪ Wuthering Waves OST · SoundCloud</a></div>
+<div class="hud" id="foot"><div class="sc" id="scrollHint">Scroll down to<br>discover.</div><button id="snd" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="sndt">Sound: Off</span><span class="sndh">· turn on for the full ride</span></button><a id="scCredit" href="https://soundcloud.com/smart-gaming-234650944/lifted-clouds-of-eons" target="_blank" rel="noopener">♪ Lifted Clouds of Eons · Wuthering Waves</a></div>
 <div class="hud" id="status"></div>
 <div id="labs"></div>
 
@@ -889,18 +889,18 @@ $('certs').innerHTML=CERTS.map(r=>`<li>${esc(r[0])}<span>${esc(r[1])}</span></li
 /* sound: user-supplied UI clips + SoundCloud opening music (home screen only) */
 const SND=(()=>{let ac=null,on=false,home=true,master=null,bufs={},lastHover=0,lastReveal=0,sc=null,scReady=false,scVol=0,scTarget=0,scTimer=null;
 const FILES={light:'sfx/select-light.mp3',click:'sfx/click-digital.mp3',hard:'sfx/select-hard.mp3'};
-const SC_URL='https://soundcloud.com/user-279960107/sets/wuthering-waves-wuwa';
+const SC_URL='https://soundcloud.com/smart-gaming-234650944/lifted-clouds-of-eons';
 const buzz=ms=>{try{if(navigator.vibrate&&matchMedia('(pointer:coarse)').matches)navigator.vibrate(ms)}catch(e){}};
 function load(n,p){const urls=[`assets/${p}`,`https://cdn.jsdelivr.net/gh/abirahosan/network-engineer-roadmap@main/assets/${p}`];
   const tryAt=i=>{if(i>=urls.length)return;fetch(urls[i]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).then(d=>bufs[n]=d).catch(()=>tryAt(i+1))};tryAt(0)}
 function init(){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);Object.entries(FILES).forEach(([n,p])=>load(n,p))}
 function play(n,{vol=1,rate=1,jitter=.04,when=0}={}){if(!on||!ac||!bufs[n])return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=bufs[n];s.playbackRate.value=rate*(1+(Math.random()*2-1)*jitter);g.gain.value=vol;s.connect(g).connect(master);s.start(ac.currentTime+when)}
 // SoundCloud widget (official embed) for the opening music
-function scInit(){if(sc||!window.SC||!SC.Widget)return;const f=document.createElement('iframe');f.id='scPlayer';f.allow='autoplay';f.title='Opening music: Wuthering Waves soundtrack on SoundCloud';
+function scInit(){if(sc||!window.SC||!SC.Widget)return;const f=document.createElement('iframe');f.id='scPlayer';f.allow='autoplay';f.title='Opening music: Lifted Clouds of Eons (Wuthering Waves) on SoundCloud';
   f.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(SC_URL)+'&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false';
   f.style.cssText='position:fixed;left:-9999px;bottom:0;width:300px;height:120px;border:0;opacity:0;pointer-events:none';document.body.appendChild(f);
   sc=SC.Widget(f);sc.bind(SC.Widget.Events.READY,()=>{scReady=true;sc.setVolume(0);scSync()});
-  sc.bind(SC.Widget.Events.PLAY,()=>{sc.getCurrentSound(s=>{const c=document.getElementById('scCredit');if(c&&s){c.textContent='♪ '+s.title;c.href=s.permalink_url||SC_URL}})})}
+  sc.bind(SC.Widget.Events.FINISH,()=>{if(on&&home){sc.seekTo(0);sc.play()}});sc.bind(SC.Widget.Events.PLAY,()=>{sc.getCurrentSound(s=>{const c=document.getElementById('scCredit');if(c&&s){c.textContent='♪ '+s.title;c.href=s.permalink_url||SC_URL}})})}
 function scSync(){if(!scReady)return;scTarget=on&&home?45:0;if(scTarget>0)sc.play();clearInterval(scTimer);scTimer=setInterval(()=>{scVol+=Math.sign(scTarget-scVol)*Math.min(3,Math.abs(scTarget-scVol));sc.setVolume(scVol);if(scVol===scTarget){clearInterval(scTimer);if(scVol===0)sc.pause()}},60);
   const c=document.getElementById('scCredit');if(c)c.classList.toggle('on',on&&home)}
 return {
