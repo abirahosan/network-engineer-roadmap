@@ -1049,8 +1049,8 @@ $('bSnd').onclick=$('snd').onclick=()=>{try{const v=SND.toggle();$('snd').setAtt
 
 /* reminder to turn sound on */
 const nudge=$('sndNudge');let nudgeT=null;
-const hideNudge=(remember)=>{nudge.classList.remove('show');nudge.setAttribute('aria-hidden','true');clearTimeout(nudgeT);if(remember){try{sessionStorage.setItem('ner-nudge','1')}catch(e){}}};
-const showNudge=()=>{let seen=false;try{seen=sessionStorage.getItem('ner-nudge')==='1'}catch(e){}if(seen||SND.on)return;nudge.classList.add('show');nudge.setAttribute('aria-hidden','false');setTimeout(()=>$('nzOn').focus({preventScroll:true}),300)};
+const hideNudge=(remember)=>{nudge.classList.remove('show');nudge.setAttribute('aria-hidden','true');clearTimeout(nudgeT);};
+const showNudge=()=>{if(SND.on)return;nudge.classList.add('show');nudge.setAttribute('aria-hidden','false');setTimeout(()=>$('nzOn').focus({preventScroll:true}),300)};
 $('nzOn').onclick=()=>{if(!SND.on)$('snd').click();hideNudge(true)};
 $('nzX').onclick=$('nzSkip').onclick=()=>hideNudge(true);nudge.addEventListener('click',e=>{if(e.target===nudge)hideNudge(true)});addEventListener('keydown',e=>{if(e.key==='Escape'&&nudge.classList.contains('show'))hideNudge(true)});
 ['snd','bSnd'].forEach(id=>$(id).addEventListener('click',()=>{if(SND.on)hideNudge(true)}));
