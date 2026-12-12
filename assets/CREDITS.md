@@ -15,4 +15,4 @@ Everything else (snow, steel, concrete, trees, sounds) is generated in code.
 These were supplied by the site owner. Check each sound's licence on the site it came from.
 
 ## Opening music
-The Wuthering Waves soundtrack is not hosted here. It streams from SoundCloud through SoundCloud's official embedded player, and remains the property of its rights holders.
+"Lifted Clouds of Eons" from the Wuthering Waves soundtrack is not hosted here. It streams from SoundCloud through SoundCloud's official embedded player, and remains the property of its rights holders.
