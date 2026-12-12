@@ -1,6 +1,6 @@
 # Network Engineer Roadmap
 
-An immersive, icy 3D roadmap from zero to network/cloud architect. An igloo of 17 numbered ice blocks assembles as you scroll; inside, each phase is a frosted ice crystal with its topics and the projects that prove them. Built with Three.js, bloom and a custom chromatic-aberration pass.
+An immersive 3D roadmap from zero to network/cloud architect. A steel telecom tower of 17 numbered sections rises on a frozen lake under a real winter sky as you scroll; then the camera climbs into the clouds, where each phase is a network device with its topics and the projects that prove them. Built with Three.js, a real HDRI sky, CC0 photo textures (see `assets/CREDITS.md`) and generated sound.
 
 **Live site:** https://abirahosan.github.io/network-engineer-roadmap/
 
