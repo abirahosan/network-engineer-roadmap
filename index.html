@@ -569,7 +569,7 @@ function scramble(el,text,dur=700){if(typeof SND!=='undefined')SND.beeps();if(re
 
 /* scroll timeline */
 let ccna=false,SEG=[];
-document.documentElement.classList.add('js');
+document.documentElement.classList.add('js');try{history.scrollRestoration='manual'}catch(e){}if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);
 const flow=$('flow');
 function phaseHTML(k){const p=PH[k],st=stage(p.s),ts=topics(p),cc=ts.filter(t=>t.tags.includes('C')).length;const prim=PROJ.filter(r=>primary(r[0])===p.n);
   return `<section class="phase" id="phase-${p.n}" data-type="dwell" data-k="${k}" style="--line:${HEX[p.s]};--acc:${ACC[p.s]}"><div class="col">
@@ -879,7 +879,7 @@ const drawer=$('drawer'),veil=$('veil');let lastFocus=null;
 function openProject(id){const r=PROJ.find(x=>x[0]===id);if(!r)return;const ph=projPhases(id).map(n=>PH.find(p=>p.n===n));
   drawer.style.setProperty('--acc',ACC[projStage(id)]);$('dnum').innerHTML=`<b>${label(id)}</b>PROJECT · ${byProj(id).length} TOPICS · ${ph.length} PHASE${ph.length>1?'S':''}`;$('dtitle').textContent=r[1];$('ddesc').textContent=r[2];
   $('dbody').innerHTML=`<div class="dsteps"><strong>Done means:</strong> diagram and addressing table, configs on GitHub, verification output, three break-and-fix scenarios, README and video notes.</div>`+ph.map(p=>`<div class="dph" style="--pa:${ACC[p.s]}"><button data-go="${PH.indexOf(p)}">PHASE ${pad(p.n)} · ${esc(p.name.toUpperCase())} →</button><ul>${byProj(id).filter(t=>t.p===p).map(t=>`<li><span class="tt">${esc(t.text)}</span>${tagHtml(t.tags)}${chips(t,id)}</li>`).join('')}</ul></div>`).join('');
-  lastFocus=document.activeElement;drawer.classList.add('open');veil.classList.add('open');drawer.setAttribute('aria-hidden','false');$('dclose').focus();history.replaceState(null,'','#project-'+id)}
+  lastFocus=document.activeElement;drawer.classList.add('open');veil.classList.add('open');drawer.setAttribute('aria-hidden','false');$('dclose').focus();void 0}
 function closeDrawer(){drawer.classList.remove('open');veil.classList.remove('open');drawer.setAttribute('aria-hidden','true');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
 $('dclose').onclick=closeDrawer;veil.onclick=closeDrawer;
 $('dbody').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){closeDrawer();document.querySelectorAll('.modal').forEach(m=>modal(m,false));go(+g.dataset.go);return}const c=e.target.closest('.pchip');if(c)openProject(c.dataset.p)});
@@ -971,7 +971,7 @@ function frame(now){
   $('idx').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===activeK));
   const key=s.type+s.k;if(key!==lastSegKey){const pk=lastSegKey;lastSegKey=key;const st=$('status');if(pk){if(s.type==='dive')SND.hop();else if(s.type==='dwell')SND.arrive(PH[s.k].n);else if(s.type==='travel')SND.travel(s.k);else if(s.type==='end')SND.finale()}SND.seg(s.type,s.k,(s.type==='dwell'||s.type==='travel')&&PH[Math.min(s.k,N-1)]?PH[Math.min(s.k,N-1)].s:null);
     const msg=s.type==='intro'?'// 17 SECTIONS · BUILDING THE TOWER':s.type==='dive'?'// HOPPING IN':s.type==='dwell'?`// PHASE ${pad(PH[s.k].n)} · ${PH[s.k].name.toUpperCase()}`:s.type==='end'?'// ARCHITECT · RING COMPLETE':`// TRAVELLING TO ${s.k<N?pad(PH[s.k].n):'ARCHITECT'}`;scramble(st,msg,600);
-    const h=dwell?'#phase-'+PH[s.k].n:s.type==='end'?'#architect':'';if(h&&location.hash!==h&&!drawer.classList.contains('open'))history.replaceState(null,'',h)}
+    }
   if(G){
     // igloo blocks
     G.blocks.forEach(m=>{const u=m.userData,a=Math.min(1,Math.max(0,(assemble-u.delay)/(1-u.delay))),e=ease(a);
@@ -1011,8 +1011,7 @@ function frame(now){
 addEventListener('resize',()=>{buildSeg();if(G){G.r.setSize(innerWidth,innerHeight,false);G.cam.aspect=innerWidth/innerHeight;G.cam.updateProjectionMatrix();if(G.comp)G.comp.setSize(innerWidth,innerHeight)}});
 const startLoad=()=>{let p=0;const lt=$('lt');const iv=setInterval(()=>{p=Math.min(99,p+7+Math.random()*9);lt.textContent=String(p|0).padStart(3,'0')+'% — FREEZING'},90);
   setTimeout(()=>{initGL();clearInterval(iv);lt.textContent='100% — READY';
-    buildSeg();const h=location.hash;let m;if((m=h.match(/^#phase-(\d+)$/))){const k=PH.findIndex(p=>p.n===+m[1]);if(k>=0)go(k,true)}
-    else if(h==='#architect')go(N,true);else if((m=h.match(/^#project-([0-9c]+)$/)))openProject(m[1]);
+    buildSeg();if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);
     setTimeout(()=>{$('loader').classList.add('done');loaded=true;scramble($('heroT'),'Zero to network architect',1100)},250);requestAnimationFrame(frame)},60)};
 (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(startLoad);
 }
