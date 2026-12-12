@@ -408,7 +408,6 @@ background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.03) 40
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
@@ -676,19 +675,22 @@ function build(){
       .replace('mapN.xy *= normalScale;','mapN.xy *= normalScale;vec3 iN=texture2D(iceN,iuv).xyz*2.-1.;iN.xy*=.45;mapN=normalize(mix(mapN,iN,ik));')};
   const terr=new THREE.Mesh(tg,groundM);terr.receiveShadow=true;scene.add(terr);
   // real photo textures (CC0: Poly Haven sky, ambientCG ice); procedural fallback if offline
-  const ASSET=n=>[`assets/${n}`,`https://abirahosan.github.io/network-engineer-roadmap/assets/${n}`];
+  const ASSET=n=>[`assets/${n}`,`https://cdn.jsdelivr.net/gh/abirahosan/network-engineer-roadmap@main/assets/${n}`];
   const loadTex=(n,srgb,cb)=>{const [a,b]=ASSET(n),L=new THREE.TextureLoader();const ok=t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(srgb)t.encoding=THREE.sRGBEncoding;cb(t)};L.load(a,ok,undefined,()=>L.load(b,ok,undefined,()=>{}))};
   let iceLoaded=0;const iceDone=()=>{if(++iceLoaded===3)iceU.iceOn.value=1};
   loadTex('ice_color.jpg',false,t=>{iceU.iceC.value=t;iceDone()});loadTex('ice_normal.jpg',false,t=>{iceU.iceN.value=t;iceDone()});loadTex('ice_rough.jpg',false,t=>{iceU.iceR.value=t;iceDone()});
   const env={room:scene.environment,hdr:null,bg:null};
-  if(THREE.RGBELoader){const [a,b]=ASSET('winter_lake_01_1k.hdr');const RL=new THREE.RGBELoader().setDataType(THREE.HalfFloatType);
-    const ok=t=>{env.hdr=pm.fromEquirectangular(t).texture;t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;env.bg=t;skyU.tSky.value=t;skyU.uHas.value=1};RL.load(a,ok,undefined,()=>RL.load(b,ok,undefined,()=>{}))}
   // fallback sky (only if the photo sky fails)
-  const skyU={uTop:{value:new THREE.Color('#5b77a3')},uHor:{value:FOG.clone()},uFog:{value:FOG.clone()},uSun:{value:new THREE.Vector3(.782,.198,.591)},uMix:{value:1},tSky:{value:null},uHas:{value:0},uExp:{value:1}};
+  const skyU={uTop:{value:new THREE.Color('#5b77a3')},uHor:{value:FOG.clone()},uFog:{value:FOG.clone()},uSun:{value:new THREE.Vector3(.782,.198,.591)},uMix:{value:1},tSky:{value:null},uHas:{value:0},uExp:{value:1},uCap:{value:0}};
   const sky=new THREE.Mesh(new THREE.SphereGeometry(600,64,32),new THREE.ShaderMaterial({uniforms:skyU,side:THREE.BackSide,depthWrite:false,fog:false,
     vertexShader:'varying vec3 vD;void main(){vD=normalize((modelMatrix*vec4(position,1.)).xyz-cameraPosition);gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}',
-    fragmentShader:'uniform vec3 uTop,uHor,uSun,uFog;uniform float uMix,uHas,uExp;uniform sampler2D tSky;varying vec3 vD;void main(){vec3 d=normalize(vD);vec3 c;if(uHas>.5){vec2 uv=vec2(atan(d.z,d.x)*.1591549+.5,asin(clamp(d.y,-1.,1.))*.3183099+.5);c=texture2D(tSky,uv).rgb*uExp;}else{c=mix(uHor,uTop,smoothstep(.0,.5,d.y));float s=max(dot(d,uSun),0.);c+=vec3(1.,.8,.6)*(pow(s,8.)*.3+pow(s,80.)*.5);}gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\nfloat hz=1.-smoothstep(-.02,.075,d.y);gl_FragColor.rgb=mix(gl_FragColor.rgb,uFog,hz);}'}));
+    fragmentShader:'uniform vec3 uTop,uHor,uSun,uFog;uniform float uMix,uHas,uExp,uCap;uniform sampler2D tSky;varying vec3 vD;vec3 rgbe(vec2 p){vec4 t=texture2D(tSky,(p+.5)/vec2(1024.,512.));return t.rgb*exp2(t.a*255.-136.)*255.;}void main(){vec3 d=normalize(vD);vec3 c;if(uHas>.5){vec2 uv=vec2(atan(d.z,d.x)*.1591549+.5,asin(clamp(d.y,-1.,1.))*.3183099+.5);vec2 p=uv*vec2(1024.,512.)-.5;vec2 i=floor(p),f=fract(p);c=mix(mix(rgbe(i),rgbe(i+vec2(1.,0.)),f.x),mix(rgbe(i+vec2(0.,1.)),rgbe(i+1.),f.x),f.y)*uExp;}else{c=mix(uHor,uTop,smoothstep(.0,.5,d.y));float s=max(dot(d,uSun),0.);c+=vec3(1.,.8,.6)*(pow(s,8.)*.3+pow(s,80.)*.5);}gl_FragColor=vec4(c,1.);if(uCap>.5)return;\n#include <tonemapping_fragment>\n#include <encodings_fragment>\nfloat hz=1.-smoothstep(-.02,.075,d.y);gl_FragColor.rgb=mix(gl_FragColor.rgb,uFog,hz);}'}));
   sky.renderOrder=-10;sky.frustumCulled=false;scene.add(sky);
+  {const L=new THREE.TextureLoader(),[a,b]=ASSET('sky_rgbe.png');const ok=t=>{t.premultiplyAlpha=false;t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;t.needsUpdate=true;skyU.tSky.value=t;skyU.uHas.value=1;
+      // bake the photo sky into an environment map so steel and ice reflect it
+      try{const capU=Object.assign({},skyU,{uCap:{value:1}});const cs=new THREE.Scene();const cm=new THREE.Mesh(new THREE.SphereGeometry(10,64,32),new THREE.ShaderMaterial({uniforms:capU,vertexShader:sky.material.vertexShader,fragmentShader:sky.material.fragmentShader,side:THREE.BackSide,toneMapped:false,depthWrite:false}));cs.add(cm);
+        const rt=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType,format:THREE.RGBAFormat,generateMipmaps:false});const cc=new THREE.CubeCamera(.1,100,rt);cs.add(cc);requestAnimationFrame(()=>{cc.update(r,cs);env.hdr=pm.fromCubemap(rt.texture).texture;env.bg=1})}catch(e){console.warn(e)}};
+    L.load(a,ok,undefined,()=>L.load(b,ok,undefined,()=>{}))}
   // ---- telecom lattice tower: 17 sections = 17 phases ----
   const BU=THREE.BufferGeometryUtils,mergeG=gs=>BU?BU.mergeBufferGeometries(gs.map(g=>g.index?g:g)):gs[0];
   const up=new THREE.Vector3(0,1,0);
