@@ -43,6 +43,7 @@ body.nogl{background:radial-gradient(120% 90% at 40% 40%,#c9ced8,#8d94a1)}
 .tb[aria-pressed=true]{background:#fff;color:#2a2f3a}
 #foot{left:max(3vw,16px);bottom:max(3vh,16px)}
 #foot .sc{margin-bottom:12px;transition:opacity .5s}
+#scCredit{display:block;margin-top:4px;font:500 10.5px 'JetBrains Mono',monospace;color:rgba(255,255,255,.6);text-decoration:none;max-width:42ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;transition:opacity .5s}#scCredit.on{opacity:1;pointer-events:auto}#scCredit:hover{color:#fff;text-decoration:underline}
 #snd .sndh{opacity:.6;margin-left:2px}#snd[aria-pressed=true] .sndh{display:none}
 #bSnd{padding:7px 13px}#bSnd[aria-pressed=true]{background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04)),rgba(30,35,46,.35);color:#fff}
 #bSnd .eq,#snd .eq{display:inline-flex;gap:2px;align-items:center;height:14px}
@@ -73,7 +74,7 @@ body.nogl{background:radial-gradient(120% 90% at 40% 40%,#c9ced8,#8d94a1)}
 <div class="hud" id="mani"><div>////// Manifesto</div><p>Everything a network and cloud architect knows, frozen into 17 phases. Every topic is proven by a hands-on project. Scroll to break the ice.</p></div>
 <div class="hud" id="tools" style="opacity:0"><button class="tb" id="bCcna" aria-pressed="false">★ CCNA</button><button class="tb" id="bSearch">SEARCH</button><button class="tb" id="bProj">PROJECTS</button><button class="tb" id="bSnd" aria-pressed="false" aria-label="Sound"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></div>
 <nav class="hud" id="idx" aria-label="Jump to a phase"></nav>
-<div class="hud" id="foot"><div class="sc" id="scrollHint">Scroll down to<br>discover.</div><button id="snd" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="sndt">Sound: Off</span><span class="sndh">· turn on for the full ride</span></button></div>
+<div class="hud" id="foot"><div class="sc" id="scrollHint">Scroll down to<br>discover.</div><button id="snd" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="sndt">Sound: Off</span><span class="sndh">· turn on for the full ride</span></button><a id="scCredit" href="https://soundcloud.com/user-279960107/sets/wuthering-waves-wuwa" target="_blank" rel="noopener">♪ Wuthering Waves OST · SoundCloud</a></div>
 <div class="hud" id="status"></div>
 <div id="labs"></div>
 
@@ -405,6 +406,7 @@ background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.03) 40
 <div id="scrim"></div><div id="topfade"></div>
 <main id="flow"></main>
 
+<script src="https://w.soundcloud.com/player/api.js" async></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
@@ -884,64 +886,42 @@ $('dbody').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(drawer.classList.contains('open'))closeDrawer();else document.querySelectorAll('.modal.open').forEach(m=>modal(m,false))});
 $('certs').innerHTML=CERTS.map(r=>`<li>${esc(r[0])}<span>${esc(r[1])}</span></li>`).join('');
 
-/* sound: igloo-style generative design (WebAudio, no files): home-only score, scroll-driven wind + ice shards, data beeps, glitch UI ticks */
-const SND=(()=>{let ac=null,on=false,home=true,master,comp,revIn,dry,musBus,musLP,nb=null,chordVoices=[],ci=0,nextChord=0,nextNote=0,timer=null;
-let windG,windF,windF2,shardG,shardF,vel=0,velT=0,lastBeep=0,lastHover=0,grainT=0;
-const PROG=[[146.83,220,277.18,369.99],[123.47,185,293.66,369.99],[98,146.83,246.94,369.99],[110,164.81,246.94,329.63]];
-const MEL=[293.66,329.63,369.99,440,493.88,587.33,659.25,739.99];
-const T=()=>ac.currentTime,R=(a,b)=>a+Math.random()*(b-a);
-function ir(sec){const r=ac.sampleRate,l=r*sec,b=ac.createBuffer(2,l,r);for(let c=0;c<2;c++){const d=b.getChannelData(c);let lp=0;for(let i=0;i<l;i++){lp+=((Math.random()*2-1)-lp)*.25;d[i]=lp*Math.pow(1-i/l,2.6)*2}}return b}
-function init(){ac=new (window.AudioContext||window.webkitAudioContext)();
-  master=ac.createGain();master.gain.value=0;comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;master.connect(comp).connect(ac.destination);
-  const rev=ac.createConvolver();rev.buffer=ir(3);revIn=ac.createGain();revIn.gain.value=.6;revIn.connect(rev).connect(master);dry=ac.createGain();dry.connect(master);
-  musLP=ac.createBiquadFilter();musLP.type='lowpass';musLP.frequency.value=1100;musBus=ac.createGain();musBus.gain.value=0;musBus.connect(musLP);musLP.connect(dry);musLP.connect(revIn);
-  nb=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate);const nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
-  // wind bed: two band-passed noise layers, swells with scroll speed
-  const ws=ac.createBufferSource();ws.buffer=nb;ws.loop=true;windF=ac.createBiquadFilter();windF.type='bandpass';windF.Q.value=.7;windF.frequency.value=450;windF2=ac.createBiquadFilter();windF2.type='lowpass';windF2.frequency.value=1400;
-  windG=ac.createGain();windG.gain.value=0;ws.connect(windF).connect(windF2).connect(windG);windG.connect(dry);const wr=ac.createGain();wr.gain.value=.35;windG.connect(wr).connect(revIn);ws.start();
-  const wl=ac.createOscillator();wl.frequency.value=.13;const wlg=ac.createGain();wlg.gain.value=180;wl.connect(wlg).connect(windF.frequency);wl.start();
-  // shard bed: bright resonant noise (crystalline shimmer)
-  const ss=ac.createBufferSource();ss.buffer=nb;ss.loop=true;ss.playbackRate.value=.73;shardF=ac.createBiquadFilter();shardF.type='bandpass';shardF.Q.value=6;shardF.frequency.value=3400;
-  shardG=ac.createGain();shardG.gain.value=0;ss.connect(shardF).connect(shardG);const sw=ac.createGain();sw.gain.value=.9;shardG.connect(sw).connect(revIn);shardG.connect(dry);ss.start(0,1.3);
-  timer=setInterval(tick,250);(function upd(){if(ac){vel+=(velT-vel)*(velT>vel?.2:.05);velT*=.86;const t=T(),x=Math.min(1,vel);
-    windG.gain.setTargetAtTime(on?x*.22:0,t,.06);windF.frequency.setTargetAtTime(380+x*900,t,.1);windF2.frequency.setTargetAtTime(900+x*2600,t,.1);
-    shardG.gain.setTargetAtTime(on?Math.pow(x,1.4)*.09:0,t,.05);shardF.frequency.setTargetAtTime(2600+x*2400,t,.15);
-    if(on&&x>.08&&t>grainT){grainT=t+R(.03,.09)/(.3+x);grain(x)}}requestAnimationFrame(upd)})()}
-function chord(){const t=T(),c=PROG[ci%PROG.length];ci++;
-  chordVoices.forEach(v=>{v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(v.g.gain.value,t);v.g.gain.linearRampToValueAtTime(0,t+5);v.o.forEach(o=>o.stop(t+5.2))});
-  chordVoices=c.map((f,i)=>{const g=ac.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.05/(1+i*.35),t+3.5);g.connect(musBus);
-    const o1=ac.createOscillator();o1.frequency.value=f;o1.connect(g);const g2=ac.createGain();g2.gain.value=.18;const o2=ac.createOscillator();o2.frequency.value=f*2;o2.connect(g2).connect(g);o1.start(t);o2.start(t);return {g,o:[o1,o2]}})}
-function felt(f,v,when=0){const t=T()+when,g=ac.createGain(),o=ac.createOscillator();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+3.2);o.connect(g).connect(musBus);o.start(t);o.stop(t+3.3)}
-function tick(){if(!on||!home)return;const t=T();if(t>=nextChord){chord();nextChord=t+10}if(t>=nextNote){nextNote=t+R(3,7);felt(MEL[Math.floor(Math.random()*MEL.length)],.03)}}
-// building blocks
-function tone(f,dur,v,{type='sine',when=0,wet=.25,f2=0,pan=0}={}){const t=T()+when,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  let n=g;if(ac.createStereoPanner&&pan){const p=ac.createStereoPanner();p.pan.value=pan;g.connect(p);n=p}o.connect(g);n.connect(dry);if(wet){const w=ac.createGain();w.gain.value=wet;n.connect(w).connect(revIn)}o.start(t);o.stop(t+dur+.02)}
-function hiss(dur,freq,q,v,{when=0,type='bandpass',wet=.2,f2=0,att=.001}={}){const t=T()+when,s=ac.createBufferSource();s.buffer=nb;const f=ac.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(freq,t);if(f2)f.frequency.exponentialRampToValueAtTime(f2,t+dur);const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f).connect(g);g.connect(dry);if(wet){const w=ac.createGain();w.gain.value=wet;g.connect(w).connect(revIn)}s.start(t,Math.random()*3);s.stop(t+dur+.05)}
-function grain(x){tone(R(2400,6800),R(.04,.12),.012+x*.02,{wet:.9,pan:R(-.8,.8),type:Math.random()<.3?'triangle':'sine'})}
+/* sound: user-supplied UI clips + SoundCloud opening music (home screen only) */
+const SND=(()=>{let ac=null,on=false,home=true,master=null,bufs={},lastHover=0,lastReveal=0,sc=null,scReady=false,scVol=0,scTarget=0,scTimer=null;
+const FILES={light:'sfx/select-light.mp3',click:'sfx/click-digital.mp3',hard:'sfx/select-hard.mp3'};
+const SC_URL='https://soundcloud.com/user-279960107/sets/wuthering-waves-wuwa';
 const buzz=ms=>{try{if(navigator.vibrate&&matchMedia('(pointer:coarse)').matches)navigator.vibrate(ms)}catch(e){}};
+function load(n,p){const urls=[`assets/${p}`,`https://cdn.jsdelivr.net/gh/abirahosan/network-engineer-roadmap@main/assets/${p}`];
+  const tryAt=i=>{if(i>=urls.length)return;fetch(urls[i]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).then(d=>bufs[n]=d).catch(()=>tryAt(i+1))};tryAt(0)}
+function init(){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);Object.entries(FILES).forEach(([n,p])=>load(n,p))}
+function play(n,{vol=1,rate=1,jitter=.04,when=0}={}){if(!on||!ac||!bufs[n])return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=bufs[n];s.playbackRate.value=rate*(1+(Math.random()*2-1)*jitter);g.gain.value=vol;s.connect(g).connect(master);s.start(ac.currentTime+when)}
+// SoundCloud widget (official embed) for the opening music
+function scInit(){if(sc||!window.SC||!SC.Widget)return;const f=document.createElement('iframe');f.id='scPlayer';f.allow='autoplay';f.title='Opening music: Wuthering Waves soundtrack on SoundCloud';
+  f.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(SC_URL)+'&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false';
+  f.style.cssText='position:fixed;left:-9999px;bottom:0;width:300px;height:120px;border:0;opacity:0;pointer-events:none';document.body.appendChild(f);
+  sc=SC.Widget(f);sc.bind(SC.Widget.Events.READY,()=>{scReady=true;sc.setVolume(0);scSync()});
+  sc.bind(SC.Widget.Events.PLAY,()=>{sc.getCurrentSound(s=>{const c=document.getElementById('scCredit');if(c&&s){c.textContent='♪ '+s.title;c.href=s.permalink_url||SC_URL}})})}
+function scSync(){if(!scReady)return;scTarget=on&&home?45:0;if(scTarget>0)sc.play();clearInterval(scTimer);scTimer=setInterval(()=>{scVol+=Math.sign(scTarget-scVol)*Math.min(3,Math.abs(scTarget-scVol));sc.setVolume(scVol);if(scVol===scTarget){clearInterval(scTimer);if(scVol===0)sc.pause()}},60);
+  const c=document.getElementById('scCredit');if(c)c.classList.toggle('on',on&&home)}
 return {
   get on(){return on},
-  toggle(){if(!ac)init();on=!on;if(ac.state==='suspended')ac.resume();const t=T();master.gain.setTargetAtTime(on?.9:0,t,.25);musBus.gain.setTargetAtTime(on&&home?1:0,t,2);
-    if(on){nextChord=t+.1;nextNote=t+2.5;this.beeps(true)}buzz(10);return on},
-  // scroll: feeds the wind/shard beds (velocity in viewport heights per second)
-  scroll(dy,dt){if(!ac)return;velT=Math.max(velT,Math.min(1.4,Math.abs(dy)/innerHeight/Math.max(dt,.016)*.55))},
-  // data beeps when text scrambles in (like a terminal printing)
-  beeps(force){if(!on)return;const t=T();if(!force&&t-lastBeep<.4)return;lastBeep=t;const n=Math.floor(R(8,16)),base=R(1250,1550);let w=0;for(let i=0;i<n;i++){const f=base*[1,1,1.5,2,.75,1.25][Math.floor(Math.random()*6)];tone(f,R(.018,.04),R(.035,.06),{type:'square',when:w,wet:.15,pan:R(-.3,.3)});w+=R(.035,.07)}},
-  // hover: short rising digital tick (ui-short); long version for big targets (ui-long)
-  hover(big){const n=performance.now();if(!on||n-lastHover<70)return;lastHover=n;const k=big?6:3;for(let i=0;i<k;i++){const w=i*(big?.07:.085)+R(0,.015),v=.025+(i/k)*.05;hiss(.025,R(5500,8500),3,v,{when:w,wet:.15});tone(R(2200,3400),.02,v*.6,{when:w,wet:.1})}},
+  toggle(){if(!ac)init();on=!on;if(ac.state==='suspended')ac.resume();master.gain.setTargetAtTime(on?.9:0,ac.currentTime,.05);scInit();scSync();if(on)setTimeout(()=>play('click',{vol:.8}),60);buzz(10);return on},
+  scroll(){},
+  beeps(){const n=performance.now();if(n-lastReveal<350)return;lastReveal=n;play('light',{vol:.18,rate:1.15,jitter:.08})},
+  hover(big){const n=performance.now();if(n-lastHover<70)return;lastHover=n;play('light',{vol:big?.45:.3})},
   press(){buzz(8)},
   release(){},
-  click(){buzz(8);if(!on)return;hiss(.006,4200,.8,.12,{type:'highpass',wet:.1});tone(1500,.16,.07,{wet:.5});tone(3000,.05,.02,{wet:.4})},
-  open(){buzz(12);if(!on)return;this.click();hiss(2.2,300,.8,.11,{when:.18,type:'lowpass',f2:2400,att:.9,wet:.5});tone(110,2.2,.08,{when:.2,f2:55,wet:.4});for(let i=0;i<6;i++)tone(R(1800,4200),.3,.012,{when:.6+i*.12,wet:.9,pan:R(-.6,.6)})},
-  close(){buzz(6);if(!on)return;hiss(1.2,2000,.8,.06,{type:'lowpass',f2:250,att:.25,wet:.5});tone(900,.12,.03,{f2:500,wet:.4})},
-  hop(){const n=performance.now();if(!on||n-(this._h||0)<2500)return;this._h=n;buzz(25);this.click();hiss(3,200,.7,.16,{when:.15,type:'lowpass',f2:3200,att:1.6,wet:.6});tone(65,3,.12,{when:.15,f2:130,wet:.4});velT=1.2},
+  click(){play('click',{vol:.75})},
+  open(){buzz(12);play('hard',{vol:.8})},
+  close(){buzz(6);play('light',{vol:.5,rate:.82,jitter:.02})},
+  hop(){const n=performance.now();if(n-(this._h||0)<2500)return;this._h=n;buzz(25);play('hard',{vol:.9,rate:.9,jitter:0});play('click',{vol:.5,when:.12})},
   travel(){},
-  arrive(){this.beeps()},
-  clink(k){if(!on)return;tone(R(2600,5200),.09,.018,{wet:.8,pan:R(-.6,.6)});hiss(.012,1800+k*60,2,.03,{wet:.3})},
-  toggleTone(st){buzz(8);if(!on)return;this.click();tone(st?1800:1200,.06,.03,{when:.05,wet:.3})},
-  key(){if(!on)return;tone(R(1300,1600),.02,.015,{type:'square',wet:.1})},
-  finale(){if(!on)return;this.beeps(true);for(let i=0;i<10;i++)tone(R(1500,5000),.6,.02,{when:.2+i*.09,wet:.9,pan:R(-.7,.7)})},
-  seg(type){const h=type==='intro';if(h===home)return;home=h;if(!ac)return;const t=T();musBus.gain.cancelScheduledValues(t);musBus.gain.setTargetAtTime(on&&home?1:0,t,home?1.5:.6);if(home){nextChord=t+.1;nextNote=t+2}}
+  arrive(){play('click',{vol:.45,rate:.95})},
+  clink(){play('light',{vol:.12,rate:1.25,jitter:.12})},
+  toggleTone(st){buzz(8);play('click',{vol:.7,rate:st?1.08:.92,jitter:0})},
+  key(){play('light',{vol:.08,rate:1.4,jitter:.1})},
+  finale(){play('hard',{vol:.8})},
+  seg(type){const h=type==='intro';if(h===home)return;home=h;scSync()}
 }})();
 $('bSnd').onclick=$('snd').onclick=()=>{try{const v=SND.toggle();$('snd').setAttribute('aria-pressed',v);$('bSnd').setAttribute('aria-pressed',v);$('sndt').textContent='Sound: '+(v?'On':'Off');try{localStorage.setItem('ner-snd',v?'1':'0')}catch(e){}}catch(e){$('sndt').textContent='Sound unavailable'}};
 // interactive hooks
