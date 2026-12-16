@@ -21,6 +21,10 @@ button{font-family:inherit;color:inherit}
 #track{position:relative;z-index:0;pointer-events:none}
 body.nogl{background:radial-gradient(120% 90% at 40% 40%,#c9ced8,#8d94a1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+body.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.lite .vbox,body.lite #sndNudge .nz-card,body.lite .fc,body.lite .gl,body.lite .pg .cd,body.lite .sbox,body.lite #drawer,body.lite .tb,body.lite .phase .pj,body.lite .phase .c20c{background-color:rgba(16,20,30,.9)!important}
+body.lite .modal{background:rgba(8,10,16,.9)!important}
 </style>
 </head>
 <body>
@@ -794,7 +798,8 @@ function treeGeometry(){const P=[],C=[],tc=new THREE.Color();
 
 function noise2(x,y){const s=Math.sin(x*1.7+y*2.3)*0.5+Math.sin(x*0.63-y*1.1)*0.8+Math.sin(x*0.21+y*0.37)*2.2+Math.sin(x*3.1+y*0.7)*0.2;return s}
 function build(){
-  const r=new THREE.WebGLRenderer({canvas:$('scene'),antialias:!small,powerPreference:'high-performance'});
+  const SOFT=(()=>{try{const c=document.createElement('canvas'),g=c.getContext('webgl');if(!g)return true;const e=g.getExtension('WEBGL_debug_renderer_info');const n=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'';return /swiftshader|llvmpipe|software|basic render|microsoft basic/i.test(n)}catch(_){return false}})();window.__soft=SOFT;
+  const r=new THREE.WebGLRenderer({canvas:$('scene'),antialias:!small&&!SOFT,powerPreference:'high-performance'});
   r.setPixelRatio(Math.min(devicePixelRatio,small?1.25:1.3));r.setSize(innerWidth,innerHeight,false);
   r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.95;if(!small){r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap}
   const scene=new THREE.Scene();const FOG=new THREE.Color('#9ea5b1');scene.background=FOG;scene.fog=new THREE.FogExp2(FOG,0.012);
@@ -1129,7 +1134,8 @@ const proj=(v)=>{v3.copy(v).project(G.cam);return [(v3.x+1)/2*innerWidth,(1-v3.y
 
 /* loop */
 const _uc=new Map();const setSt=(el,p,v)=>{const k=el.id+'|'+p;if(_uc.get(k)!==v){_uc.set(k,v);el.style[p]=v}};const setCl=(el,c,on)=>{const k=el.id+'#'+c;if(_uc.get(k)!==on){_uc.set(k,on);el.classList.toggle(c,on)}};
-let _lastPath=null,_lastActive=-2,_fAvg=16,_slowT=0,_fastT=0,_q=1,_qTop=0,_shF=0;const QPR=[1.6,1.3,1.05,.85];
+let _lastPath=null,_lastActive=-2,_fAvg=16,_slowT=0,_fastT=0,_q=1,_qTop=0,_shF=0;const QPR=[1.6,1.3,1.05,.85,.7];
+function applyQ(){document.body.classList.toggle('lite',_q>=3);if(G&&G.comp)G.comp.passes.forEach(p=>{if(THREE.UnrealBloomPass&&p instanceof THREE.UnrealBloomPass)p.enabled=_q<2})}
 const overlayOpen=()=>!!document.querySelector('.modal.open,#drawer.open');
 let pos=0,vel=0,clock=0,lastT=0,loaded=false,cp=new THREE.Vector3(),cl=new THREE.Vector3(),camInit=false,mx=0,my=0,lastSegKey='';
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
@@ -1188,12 +1194,12 @@ function frame(now){
     const prevZ=G.cam.position.clone();G.cam.position.copy(cp);G.cam.lookAt(cl);vel=vel*.85+(prevZ.distanceTo(cp)/Math.max(dt,.001))*.15*.01;
     G.scene.fog.density+=(dens-G.scene.fog.density)*L(.12);
     if(G.fx){const real=(s.type==='intro'||s.type==='end'||(s.type==='dive'&&f<.6))?1:0;G.fx.uniforms.uShift.value=(.0018+Math.min(.03,vel*.06))*(1-real*.85)+white*.02;G.fx.uniforms.uGrain.value=real?.018:.045;G.fx.uniforms.uTime.value=clock;G.fx.uniforms.uWhite.value+=(white*.9-G.fx.uniforms.uWhite.value)*L(.2)}
-    if(G.r.shadowMap.enabled){G.r.shadowMap.autoUpdate=false;if((_shF++)%3===0)G.r.shadowMap.needsUpdate=true}
-    if(G.comp)G.comp.render();else G.r.render(G.scene,G.cam);
+    if(G.r.shadowMap.enabled){G.r.shadowMap.autoUpdate=false;if(_q<3&&(_shF++)%3===0)G.r.shadowMap.needsUpdate=true}
+    if(G.comp&&_q<3)G.comp.render();else G.r.render(G.scene,G.cam);
     {const ms=rawMs,sec=ms/1000;_fAvg+=(ms-_fAvg)*.1;if(_fAvg>24){_slowT+=sec;_fastT=0}else if(_fAvg<13){_fastT+=sec;_slowT=0}else{_slowT=0;_fastT=0}
-     if(!window.__pt0)window.__pt0=now;if(now-window.__pt0<3000){_slowT=_fastT=0;_fAvg=16}
+     if(!window.__pt0){window.__pt0=now;if(window.__soft&&_q<4){_q=4;_qTop=4;applyQ();const pr=QPR[4];G.r.setPixelRatio(pr);G.r.setSize(innerWidth,innerHeight,false);if(G.comp){G.comp.setPixelRatio&&G.comp.setPixelRatio(pr);G.comp.setSize(innerWidth,innerHeight)}}}if(now-window.__pt0<3000){_slowT=_fastT=0;_fAvg=16}
      let nq=_q;if(_slowT>1.2&&_q<QPR.length-1){nq=_q+1;_qTop=nq}else if(_fastT>6&&_q>_qTop)nq=_q-1;
-     if(nq!==_q){_q=nq;_slowT=_fastT=0;_fAvg=16;const pr=Math.min(devicePixelRatio,small?Math.min(1.25,QPR[_q]):QPR[_q]);G.r.setPixelRatio(pr);G.r.setSize(innerWidth,innerHeight,false);if(G.comp){G.comp.setPixelRatio&&G.comp.setPixelRatio(pr);G.comp.setSize(innerWidth,innerHeight)}}}
+     if(nq!==_q){_q=nq;_slowT=_fastT=0;_fAvg=16;applyQ();const pr=Math.min(devicePixelRatio,small?Math.min(1.25,QPR[_q]):QPR[_q]);G.r.setPixelRatio(pr);G.r.setSize(innerWidth,innerHeight,false);if(G.comp){G.comp.setPixelRatio&&G.comp.setPixelRatio(pr);G.comp.setSize(innerWidth,innerHeight)}}}
     // projected labels
     let path='';
     if(showNums&&!small&&assemble>.2){const pts=G.blocks.map(m=>proj(m.userData.lo?m.userData.lo.clone().add(m.position):m.position));
