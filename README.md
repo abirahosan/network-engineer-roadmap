@@ -4,6 +4,8 @@ An immersive 3D roadmap from zero to network/cloud architect. A steel telecom to
 
 **Live site:** https://abirahosan.github.io/network-engineer-roadmap/
 
+**Progress tracker:** https://abirahosan.github.io/network-engineer-roadmap/tracker/ (297 topics, with free videos and articles for each one)
+
 ## What's inside
 
 - **17 phases, 261 topics:** foundations, switching, IP addressing, routing, wireless, services, security, protocols, Linux and code, automation and AI, operations, ISP networks, data center, cloud, resilience, architecture and career
