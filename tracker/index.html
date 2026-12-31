@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Network roadmap tracker</title>
-<meta name="description" content="Network engineer roadmap tracker: 297 topics with free videos and articles, 32 projects and certifications.">
+<meta name="description" content="Network engineer roadmap tracker: 297 topics with free videos and articles, and 32 projects.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -41,7 +41,7 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;font-weight:700}
 @media(max-width:700px){#ports{grid-template-columns:repeat(9,minmax(0,1fr))}.pt{height:52px}}
 </style>
 <header><div class="w">
- <div class="top"><div><h1>Network roadmap tracker</h1><p>From zero to network and cloud architect. Tap a topic to see the free videos and articles you need, then tick it off.</p></div>
+ <div class="top"><div><h1>Network roadmap tracker</h1></div>
  <div class="hb"><button id="in" hidden>Sign in with Google</button><button id="go">Start learning</button></div></div>
  <div class="sw"><div class="swt"><b id="pc">0%</b><span id="cn"></span></div><div id="ports" aria-label="Phases"></div></div>
 </div></header>
@@ -92,13 +92,10 @@ main{padding-bottom:80px}
 .cert::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--line);z-index:-1}
 .cert h3{margin:0 auto;background:var(--bg);padding:2px 10px;font-size:18px}
 #none{text-align:center;padding:60px 0;color:var(--mute)}
-footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--mute);font-size:15px}
 @media(max-width:640px){.ph{display:flex;flex-direction:column;gap:18px;padding-left:22px}.ph::before{left:4px;margin:0}.ph svg{display:none}.mid{display:contents}.pr{order:9;display:flex;flex-direction:column;gap:6px}.pn{order:-2}.goal{order:-1;margin:-10px 0 0;padding:0}#q{flex-basis:100%}.seg{flex:1}.seg button{flex:1 0 auto}}
 @media(min-width:641px){.pr{display:flex;flex-direction:column;gap:6px;background:var(--bg)}}
 </style>
 <main class="w"><div id="map"></div><p id="none" hidden>Nothing matches. Try another word or choose All.</p></main>
-<footer><div class="w">Layout idea from <a href="https://roadmap.sh/network-engineer">roadmap.sh</a>. Topics come from <a href="https://abirahosan.github.io/network-engineer-roadmap/">the 3D roadmap</a>, checked against every topic on roadmap.sh. All videos and articles were free when they were added in January 2027. Article time is counted as about 8 minutes each. CCNA tags follow the 200-301 v2.0 exam.<br><button id="rs">Reset progress</button></div></footer>
-<style>#rs{min-height:44px;padding:0;margin-top:6px;border:0;background:none;color:var(--mute);font:inherit;text-decoration:underline}</style>
 <style>
 #dr{position:fixed;z-index:9;inset:0 0 0 auto;width:min(420px,100%);background:var(--card);border-left:2px solid var(--ink);padding:16px 20px 24px;overflow:auto;box-shadow:-12px 0 40px #0003}
 @media(max-width:640px){#dr{inset:auto 0 0;max-height:78%;border-left:0;border-top:2px solid var(--ink);border-radius:14px 14px 0 0}}
@@ -111,8 +108,6 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--mute);fo
 .rs{list-style:none;margin:0;padding:0}.rs li{display:flex;border-bottom:1px solid var(--line)}.rs button{flex:none;width:44px;min-height:48px;border:0;background:none;display:grid;place-items:center;padding:0;margin-left:-10px}.rs a{flex:1;padding:9px 0 10px 4px;text-decoration:none;font-weight:500;line-height:1.3;overflow-wrap:anywhere}.rs a:hover{text-decoration:underline}.rs small{display:block;font-weight:400;font-size:14.5px;color:var(--mute)}
 .rs i{width:21px;height:21px;border:2px solid var(--mute);border-radius:5px;display:grid;place-items:center;font:700 15px/1 Barlow,sans-serif}.rs [aria-pressed=true] i{background:var(--done);border-color:var(--done);color:var(--bg)}.rs [aria-pressed=true]+a{color:var(--mute)}
 .nd{background:var(--soft);border-radius:8px;padding:12px 14px;margin:18px 0 6px!important;line-height:1.4}.nd strong{font-size:18px}.nd.k{background:var(--doneb)}
-#dr .sr{color:var(--mute);margin-top:12px}
-#dr textarea{width:100%;min-height:110px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font:16px/1.45 Barlow,sans-serif;resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .lk{display:block;width:100%;text-align:left;margin-bottom:6px;font-weight:500}
 #to{position:fixed;z-index:10;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:8px;padding:4px 6px 4px 16px;max-width:calc(100% - 32px)}
@@ -457,10 +452,10 @@ T.forEach(o=>o.res=RES[o.id]||[[],[]]);
 PROJ.forEach(([n,name,desc])=>{ // a project sits in the phase that has most of its topics
   const c=PH.map(p=>p.items.filter(t=>t.pr.includes(n)).length),ph=PH[c.indexOf(Math.max(...c))];
   const o=add({id:'p'+n,k:'p',n,text:name,desc,core:CORE.includes(n),ph});P.push(o);ph.projects.push(o)});
-const C=CERTS.map(([text,when],i)=>add({id:'c-'+slug(text),k:'c',text,desc:when,i}));
+const OLD=CERTS.map(([t])=>'c-'+slug(t)); // older saves may hold these
 // ---- progress: {id:{s:status,t:time,n:note}}, newest entry wins when two devices differ
 const rid=x=>'r:'+(x[0]==='v'?x[1]:x[1].replace(/^https:\/\//,'').replace(/[^A-Za-z0-9]+/g,'-').slice(-90));
-const RK=new Set(T.flatMap(o=>o.res.flat().map(rid)));const seen=x=>st(rid(x))==='d';
+const RK=new Set([...OLD,...T.flatMap(o=>o.res.flat().map(rid))]);const seen=x=>st(rid(x))==='d';
 let S={};const st=id=>S[id]?.s||'',note=id=>S[id]?.n||'';
 const clean=o=>{const r={};if(o&&typeof o==='object')for(const k in o){const v=o[k];if((IT[k]||RK.has(k))&&v&&typeof v==='object')r[k]={s:['d','l','s'].includes(v.s)?v.s:'',t:+v.t||0,n:String(v.n||'').slice(0,4000)}}return r};
 const merge=o=>{o=clean(o);let ch=false;for(const k in o)if(!S[k]||o[k].t>S[k].t){S[k]=o[k];ch=true}return ch};
@@ -490,15 +485,13 @@ async function google(){ // public site: Google sign-in and Firestore
 function connect(){if(FB)return google();settled=true;say('Your progress is saved in this browser.')}
 // ---- draw the map once, then patch it
 const node=o=>`<div class="n ${o.k==='p'?'p':''}" id="n-${o.id}" data-id="${o.id}"><button class="x" aria-label="Tick off ${E(o.text)}"><i></i></button><button class="t">${o.k==='p'?`P${o.n.padStart(2,'0')} ${E(o.text)}${o.core?'<em>Core project</em>':''}`:E(o.text)+(o.k==='c'?`<em>${E(o.desc)}</em>`:'')}</button>${o.k==='t'?'<b></b>':''}</div>`;
-const certs=(title,l)=>`<div class="cert"><h3>${title}</h3>${l.map(i=>node(C[i])).join('')}</div>`;
 let h='',last='';
 PH.forEach(p=>{const sg=STAGES.find(s=>s.id===p.s);
   if(p.s!==last){h+=`<div class="stage"><h2>${E(sg.name)}</h2></div>`;last=p.s}
   const L=[],R=[];let a=0,b=0;p.groups.forEach((g,i)=>{const w=g.ts.length+1.4;if(a<=b){L.push(i);a+=w}else{R.push(i);b+=w}});
   const side=(l,c)=>`<div class="side ${c}">${l.map(i=>`<div class="gr"><h3>${E(p.groups[i].name)}</h3>${p.groups[i].ts.map(node).join('')}</div>`).join('')}</div>`;
-  h+=`<section class="ph" id="phase-${p.n}" style="--s:var(--${p.s})"><svg aria-hidden="true"></svg>${side(L,'L')}<div class="mid"><button class="pn" data-ph="${p.n}">${p.n}. ${E(p.name)}<small></small></button><p class="goal">${E(p.goal)}</p>${p.projects.length?`<div class="pr"><h3>Projects</h3>${p.projects.map(node).join('')}</div>`:''}</div>${side(R,'R')}</section>`;
-  if(p.n===6)h+=certs('Exam milestone',[0]);if(p.n===13)h+=certs('Exam milestones',[1,2])});
-h+=certs('Later and optional exams',[3,4,5,6,7]);
+  h+=`<section class="ph" id="phase-${p.n}" style="--s:var(--${p.s})"><svg aria-hidden="true"></svg>${side(L,'L')}<div class="mid"><button class="pn" data-ph="${p.n}">${p.n}. ${E(p.name)}<small></small></button>${p.projects.length?`<div class="pr"><h3>Projects</h3>${p.projects.map(node).join('')}</div>`:''}</div>${side(R,'R')}</section>`;
+});
 $('map').innerHTML=h;
 $('ports').innerHTML=PH.map(p=>`<button class="pt" data-ph="${p.n}" style="--s:var(--${p.s});--p:0%"><i></i><u></u><span>${p.n}</span></button>`).join('');
 function wires(){document.querySelectorAll('.ph').forEach(s=>{if(s.hidden)return;const v=s.querySelector('svg');if(getComputedStyle(v).display==='none')return;
@@ -513,8 +506,7 @@ function stats(){
   const n=(l,s)=>l.filter(o=>st(o.id)===s).length,d=n(T,'d'),k=n(T,'s'),l=n(T,'l'),of=T.length-k;
   const pct=(a,b)=>!b?100:a===b?100:Math.min(99,a&&Math.max(1,Math.round(a/b*100)));
   $('pc').textContent=pct(d,of)+'%';
-  const wk=Date.now()-6048e5,w=T.filter(o=>st(o.id)==='d'&&S[o.id].t>wk).length;
-  $('cn').innerHTML=`<strong>${d}</strong> of ${of} topics done · <strong>${l}</strong> learning${k?` · <strong>${k}</strong> skipped`:''} · <strong>${n(P,'d')}</strong> of ${P.length} projects · <strong>${w}</strong> this week`;
+  $('cn').innerHTML=`<strong>${d}</strong> of ${of} topics done · <strong>${l}</strong> learning${k?` · <strong>${k}</strong> skipped`:''}`;
   PH.forEach((p,i)=>{const a=n(p.items,'d'),t=p.items.length-n(p.items,'s'),full=a===t,b=$('ports').children[i];
     b.style.setProperty('--p',pct(a,t)+'%');b.className='pt '+(full?'k':a||n(p.items,'l')?'l':'');b.setAttribute('aria-label',`Phase ${p.n}, ${p.name}: ${a} of ${t} done`);b.title=`${p.name}: ${a} of ${t}`;
     document.querySelector(`#phase-${p.n} .pn small`).textContent=full?'Phase complete':`${a} of ${t} topics done`});
@@ -540,17 +532,15 @@ const AM=8,tm=m=>m<60?m+' min':m<600?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min'
 const row=x=>`<li><button data-r="${E(rid(x))}" aria-pressed="${seen(x)}" aria-label="Mark as finished"><i>${seen(x)?'✓':''}</i></button><a href="${x[0]==='v'?'https://www.youtube.com/watch?v='+x[1]:E(x[1])}" target="_blank" rel="noopener">${x[0]==='v'?'Video by '+E(x[2]):E(x[3])}<small>${x[0]==='v'?'YouTube, '+tm(x[3]):'Article, '+E(x[2])}</small></a></li>`;
 const pl=(n,w)=>n?`${n} ${w}${n>1?'s':''}`:'';
 function need(o){const l=o.res[0],v=l.filter(x=>x[0]==='v'),a=l.length-v.length,c=l.filter(seen).length,m=v.reduce((s,x)=>s+x[3],0)+a*AM,e=$('nd');if(!e)return;
-  const all=c===l.length;e.classList.toggle('k',all);e.innerHTML=all?`<strong>You've finished everything you need.</strong><br>${st(o.id)==='d'?'This topic is done.':'If you can explain it in your own words, mark it Done.'}`:`<strong>${l.length===1?'1 is enough':l.length+' are enough'}: ${[pl(v.length,'video'),pl(a,'article')].filter(Boolean).join(' and ')}</strong><br>About ${tm(m)}. ${c?c+' of '+l.length+' finished.':'All free.'}`}
+  const all=c===l.length;e.classList.toggle('k',all);e.innerHTML=all?`<strong>You've finished everything you need.</strong><br>${st(o.id)==='d'?'This topic is done.':'If you can explain it in your own words, mark it Done.'}`:`<strong>${l.length===1?'1 is enough':l.length+' are enough'}: ${[pl(v.length,'video'),pl(a,'article')].filter(Boolean).join(' and ')}</strong><br>About ${tm(m)}. ${c?c+' of '+l.length+' finished.':''}`}
 function panel(id,focus){const o=IT[id];if(!o)return;close(true);open=id;$('n-'+id).classList.add('on');
   const sq=encodeURIComponent((o.k==='c'?o.text:o.text+' networking')),list=o.k==='t'?P.filter(p=>o.pr.includes(p.n)):o.k==='p'?T.filter(t=>t.pr.includes(o.n)):[];
-  $('dr').innerHTML=head(o.k==='c'?'Certification':`${o.ph.n}. ${E(o.ph.name)}`)+`<h2>${E(o.text)}</h2>${o.desc?`<p>${E(o.desc)}</p>`:''}${o.ccna?'<p>On the CCNA 200-301 v2.0 exam.</p>':''}${o.bd?'<p>Often asked for in Bangladesh network jobs.</p>':''}
+  $('dr').innerHTML=head(o.k==='c'?'Certification':`${o.ph.n}. ${E(o.ph.name)}`)+`<h2>${E(o.text)}</h2>${o.desc?`<p>${E(o.desc)}</p>`:''}
   <div class="st" role="group" aria-label="Status">${['','l','d','s'].map(s=>`<button class="b" data-s="${s}">${s==='s'?'Skip':NAME[s]}</button>`).join('')}</div>
   ${o.k==='t'?`<p class="nd" id="nd"></p><ul class="rs">${o.res[0].map(row).join('')}</ul>${o.res[1].length?`<h3>Go deeper (optional)</h3><ul class="rs">${o.res[1].map(row).join('')}</ul>`:''}`:''}
-  <p class="sr">${o.k==='t'?'Still stuck? Search':'Look it up on'} <a href="https://www.youtube.com/results?search_query=${sq}">YouTube</a> or <a href="https://www.google.com/search?q=${sq}">Google</a>.</p>
-  ${list.length?`<h3>${o.k==='t'?'Practise it in':'Topics it covers'}</h3>${list.map(x=>`<button class="b lk" data-go="${x.id}">${x.k==='p'?'P'+x.n.padStart(2,'0')+' ':''}${E(x.text)}</button>`).join('')}`:''}
-  <h3><label for="nt">Notes</label></h3><textarea id="nt" placeholder="What clicked, what to revise, useful commands"></textarea>
+  ${o.k==='p'&&list.length?`<h3>Learn first</h3>${list.map(x=>`<button class="b lk" data-go="${x.id}">${E(x.text)}</button>`).join('')}`:''}
   ${o.k==='t'?'<div class="row"><button class="b" id="nx">Next topic</button></div>':''}`;
-  if(o.k==='t')need(o);$('nt').value=note(id);$('nt').oninput=e=>{S[id]={s:st(id),t:Date.now(),n:e.target.value.slice(0,4000)};save()};
+  if(o.k==='t')need(o);
   if($('nx'))$('nx').onclick=()=>{const x=T[(T.indexOf(o)+1)%T.length];jump(x.id)};
   $('dr').hidden=false;$('dr').scrollTop=0;sync();if(focus)$('cl').focus({preventScroll:true})}
 function close(k){if(open)$('n-'+open)?.classList.remove('on');const was=open;open=null;$('dr').hidden=true;if(!k&&was)$('n-'+was).querySelector('.t').focus({preventScroll:true})}
@@ -558,9 +548,8 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const scrollTo_=(e,b)=>e.scrollIntoView({behavior:calm?'auto':'smooth',block:b});
 function jump(id){if($('n-'+id).hidden){filter='all';$('q').value='';press();show()}panel(id,true);scrollTo_($('n-'+id),innerWidth<641?'start':'center')}
 function phase(n){const p=PH[n],rest=p.items.filter(o=>st(o.id)!=='d').map(o=>o.id);close(true);
-  $('dr').innerHTML=head('Phase '+p.n)+`<h2>${E(p.name)}</h2><p>${E(p.goal)}</p><p>${p.items.length-rest.length} of ${p.items.length} topics done.</p><div class="row"><button class="b" id="al" ${rest.length?'':'disabled'}>Mark the whole phase done</button></div>`;
+  $('dr').innerHTML=head('Phase '+p.n)+`<h2>${E(p.name)}</h2><p>${p.items.length-rest.length} of ${p.items.length} topics done.</p><div class="row"><button class="b" id="al" ${rest.length?'':'disabled'}>Mark the whole phase done</button></div>`;
   $('dr').hidden=false;$('cl').focus({preventScroll:true});$('al').onclick=()=>{set(rest,'d',`${p.name} marked done`);close(true)}}
-{let sure=false;const b=$('rs');b.onclick=()=>{const ids=Object.keys(S).filter(k=>IT[k]&&st(k));if(!ids.length){b.textContent='Nothing to reset';return}if(!sure){sure=true;b.textContent=`Yes, set all ${ids.length} back to To do`;setTimeout(()=>{sure=false;b.textContent='Reset progress'},6000);return}sure=false;b.textContent='Reset progress';set(ids,'','Progress reset')}}
 // ---- events
 $('map').onclick=e=>{const p=e.target.closest('.pn');if(p)return phase(p.dataset.ph);const n=e.target.closest('.n');if(!n)return;const id=n.dataset.id;
   e.target.closest('.x')?set([id],st(id)==='d'?'':'d'):panel(id,true)};
