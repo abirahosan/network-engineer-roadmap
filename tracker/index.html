@@ -53,12 +53,10 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;font-weight:700}
 .seg button{border:0;background:var(--card);height:44px;padding:0 13px;font-weight:600}
 .seg button+button{border-left:1.5px solid var(--line)}
 .seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#more{height:44px;padding:0 13px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);font-weight:600}
 #sv{padding-top:12px;width:100%;color:var(--mute);font-size:14px;margin:0}
 </style>
 <div id="bar"><div class="w"><input id="q" type="search" placeholder="Search topics and projects" aria-label="Search topics and projects">
-<div class="seg" id="fl" role="group" aria-label="Show"><button data-f="all" aria-pressed="true">All</button><button data-f="ccna" aria-pressed="false">CCNA</button><button data-f="todo" aria-pressed="false">To do</button></div>
-<button id="more">Backup</button></div></div>
+<div class="seg" id="fl" role="group" aria-label="Show"><button data-f="all" aria-pressed="true">All</button><button data-f="ccna" aria-pressed="false">CCNA</button><button data-f="todo" aria-pressed="false">To do</button></div></div></div>
 <div class="w"><p id="sv" role="status">Loading your progress…</p></div>
 <style>
 main{padding-bottom:80px}
@@ -99,7 +97,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--mute);fo
 @media(min-width:641px){.pr{display:flex;flex-direction:column;gap:6px;background:var(--bg)}}
 </style>
 <main class="w"><div id="map"></div><p id="none" hidden>Nothing matches. Try another word or choose All.</p></main>
-<footer><div class="w">Layout idea from <a href="https://roadmap.sh/network-engineer">roadmap.sh</a>. Topics come from <a href="https://abirahosan.github.io/network-engineer-roadmap/">the 3D roadmap</a>, checked against every topic on roadmap.sh. All videos and articles were free when they were added in January 2027. Article time is counted as about 8 minutes each. CCNA tags follow the 200-301 v2.0 exam.</div></footer>
+<footer><div class="w">Layout idea from <a href="https://roadmap.sh/network-engineer">roadmap.sh</a>. Topics come from <a href="https://abirahosan.github.io/network-engineer-roadmap/">the 3D roadmap</a>, checked against every topic on roadmap.sh. All videos and articles were free when they were added in January 2027. Article time is counted as about 8 minutes each. CCNA tags follow the 200-301 v2.0 exam.<br><button id="rs">Reset progress</button></div></footer>
+<style>#rs{min-height:44px;padding:0;margin-top:6px;border:0;background:none;color:var(--mute);font:inherit;text-decoration:underline}</style>
 <style>
 #dr{position:fixed;z-index:9;inset:0 0 0 auto;width:min(420px,100%);background:var(--card);border-left:2px solid var(--ink);padding:16px 20px 24px;overflow:auto;box-shadow:-12px 0 40px #0003}
 @media(max-width:640px){#dr{inset:auto 0 0;max-height:78%;border-left:0;border-top:2px solid var(--ink);border-radius:14px 14px 0 0}}
@@ -469,7 +468,7 @@ try{merge(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 let ref=null,ready=false,busy=false,dirty=false,timer;
 const say=t=>$('sv').textContent=t;
 const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
-function save(){const ok=local();dirty=true;if(ref){clearTimeout(timer);timer=setTimeout(push,500)}else if(settled)say(ok?'Saved in this browser.':'This browser is not letting the page save. Use Backup to keep your progress.')}
+function save(){const ok=local();dirty=true;if(ref){clearTimeout(timer);timer=setTimeout(push,500)}else if(settled)say(ok?'Saved in this browser.':'This browser is not letting the page save.')}
 async function push(){if(!ref||!ready||busy||!dirty)return;busy=true;dirty=false;say('Saving…');
   try{await ref.set({items:JSON.parse(JSON.stringify(S))});say('Saved to your account.')}
   catch(e){dirty=true;say('Could not reach your account. Saved in this browser for now.')}
@@ -561,12 +560,7 @@ function jump(id){if($('n-'+id).hidden){filter='all';$('q').value='';press();sho
 function phase(n){const p=PH[n],rest=p.items.filter(o=>st(o.id)!=='d').map(o=>o.id);close(true);
   $('dr').innerHTML=head('Phase '+p.n)+`<h2>${E(p.name)}</h2><p>${E(p.goal)}</p><p>${p.items.length-rest.length} of ${p.items.length} topics done.</p><div class="row"><button class="b" id="al" ${rest.length?'':'disabled'}>Mark the whole phase done</button></div>`;
   $('dr').hidden=false;$('cl').focus({preventScroll:true});$('al').onclick=()=>{set(rest,'d',`${p.name} marked done`);close(true)}}
-function backup(){close(true);
-  $('dr').innerHTML=head('Backup')+`<h2>Move or reset your progress</h2><p>Copy this code to keep a backup, or paste one from another device and load it.</p><textarea id="bk" aria-label="Progress code" spellcheck="false"></textarea><div class="row"><button class="b" id="cp">Copy</button><button class="b" id="ld">Load code</button></div><p id="bm" role="status"></p><h3>Start over</h3><p>Sets every topic back to To do. Your notes and ticked videos stay.</p><button class="b" id="rs">Reset progress</button>`;
-  $('dr').hidden=false;$('bk').value=JSON.stringify(S);$('cl').focus({preventScroll:true});
-  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('bk').value);$('bm').textContent='Copied.'}catch(e){$('bk').select();$('bm').textContent='Press Ctrl+C or Cmd+C to copy.'}};
-  $('ld').onclick=()=>{try{const o=clean(JSON.parse($('bk').value));if(!Object.keys(o).length)throw 0;const now=Date.now();for(const k in o)S[k]=o[k];for(const k in S)if(o[k])S[k].t=S[k].t||now;paint();save();$('bm').textContent='Loaded.'}catch(e){$('bm').textContent='That code is not valid. Copy the whole code and try again.'}};
-  let sure=false;$('rs').onclick=()=>{const ids=Object.keys(S).filter(k=>IT[k]&&st(k));if(!ids.length){$('rs').textContent='Nothing to reset';return}if(!sure){sure=true;$('rs').textContent=`Yes, reset ${ids.length} items`;return}set(ids,'','Progress reset');close(true)}}
+{let sure=false;const b=$('rs');b.onclick=()=>{const ids=Object.keys(S).filter(k=>IT[k]&&st(k));if(!ids.length){b.textContent='Nothing to reset';return}if(!sure){sure=true;b.textContent=`Yes, set all ${ids.length} back to To do`;setTimeout(()=>{sure=false;b.textContent='Reset progress'},6000);return}sure=false;b.textContent='Reset progress';set(ids,'','Progress reset')}}
 // ---- events
 $('map').onclick=e=>{const p=e.target.closest('.pn');if(p)return phase(p.dataset.ph);const n=e.target.closest('.n');if(!n)return;const id=n.dataset.id;
   e.target.closest('.x')?set([id],st(id)==='d'?'':'d'):panel(id,true)};
@@ -575,7 +569,7 @@ $('dr').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='c
   if(on&&!st(open)){S[open]={s:'l',t:Date.now(),n:note(open)};sync()}T.forEach(t=>{if(t.res.flat().some(x=>rid(x)===k))mark(t)});stats();need(o);save()}else if('s'in b.dataset)set([open],b.dataset.s);else if(b.dataset.go)jump(b.dataset.go)};
 $('ports').onclick=e=>{const b=e.target.closest('.pt');if(!b)return;filter='all';$('q').value='';press();show();scrollTo_($('phase-'+b.dataset.ph),'start')};
 $('go').onclick=()=>{const x=next();if(x)jump(x.id)};
-$('more').onclick=backup;$('q').oninput=show;
+$('q').oninput=show;
 const press=()=>$('fl').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
 $('fl').onclick=e=>{const f=e.target.dataset.f;if(f){filter=f;press();show()}};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dr').hidden)close()});
