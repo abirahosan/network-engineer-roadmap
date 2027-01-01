@@ -119,7 +119,6 @@ main{padding-bottom:80px}
 .rkl{list-style:none;margin:0 0 20px;padding:0}.rkl li{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid var(--line)}
 .rkl b{width:28px;font-size:18px}.rkl span{flex:1;overflow-wrap:anywhere;font-weight:500}.rkl span i{display:block;height:5px;margin-top:5px;border-radius:3px;background:var(--done);min-width:3px}
 .rkl em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}.rkl .me{background:var(--doneb);border-radius:8px}
-#jf label{font-weight:600}#jn{flex:1 1 160px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-family:inherit}.b.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <aside id="dr" aria-label="Details" hidden></aside>
 <div id="to" role="status" hidden><span></span><button id="un">Undo</button></div>
@@ -596,31 +595,29 @@ async function push(){if(!ref||!ready||busy||!dirty)return;busy=true;dirty=false
   busy=false;if(dirty)setTimeout(push,4000)}
 let settled=false;
 let FB=window.FIREBASE_CONFIG||null,auth=null;const V='https://www.gstatic.com/firebasejs/13.5.1/';
-// ---- ranking: only people who join are listed, with the name they choose
+// ---- ranking: everyone who signs in is listed by first name and topics done
 let BD=null,rankOpen=false;
 const score=()=>T.filter(o=>st(o.id)==='d').length,myDoc=b=>b.F.doc(b.db,'board',b.u.uid);
 async function loadMe(){const b=BD;try{const d=await b.F.getDoc(myDoc(b));b.me=d.exists()?d.data():null;if(BD===b)sendScore()}catch(e){b.me=undefined}}
-async function sendScore(){const b=BD;if(!b?.me||!ready||b.me.done===score())return;const d={name:b.me.name,done:score()};try{await b.F.setDoc(myDoc(b),{...d,t:b.F.serverTimestamp()});b.me=d}catch(e){}}
+const firstName=u=>((u.displayName||'').trim().split(/\s+/)[0]||'Learner').slice(0,30);
+async function sendScore(quiet){const b=BD;if(!b||b.me===undefined||!ready)return;const d={name:firstName(b.u),done:score()};if(b.me&&b.me.done===d.done&&b.me.name===d.name)return;try{await b.F.setDoc(myDoc(b),{...d,t:b.F.serverTimestamp()});b.me=d;if(rankOpen&&!quiet)ranking()}catch(e){}}
 async function ranking(){close(true);rankOpen=true;const box=h=>{$('dr').innerHTML=head('')+'<h2>Ranking</h2>'+h;$('dr').hidden=false};
-  if(!BD){box('<p>Sign in with Google to see who has finished the most topics.</p><button class="b" id="rin">Sign in with Google</button>');$('rin').onclick=()=>$('in').click();return}
+  if(!BD){box('<p>Sign in with Google to see who has finished the most topics. Your first name and number of topics done will be shown to others who sign in.</p><button class="b" id="rin">Sign in with Google</button>');$('rin').onclick=()=>$('in').click();return}
   const b=BD;box('<p role="status">Loading the ranking…</p>');
-  let L;try{if(b.me===undefined){const d=await b.F.getDoc(myDoc(b));b.me=d.exists()?d.data():null}await sendScore();const q=await b.F.getDocs(b.F.query(b.F.collection(b.db,'board'),b.F.orderBy('done','desc'),b.F.limit(100)));L=q.docs.map(d=>({id:d.id,...d.data()}))}
+  let L;try{if(b.me===undefined){const d=await b.F.getDoc(myDoc(b));b.me=d.exists()?d.data():null}await sendScore(true);const q=await b.F.getDocs(b.F.query(b.F.collection(b.db,'board'),b.F.orderBy('done','desc'),b.F.limit(100)));L=q.docs.map(d=>({id:d.id,...d.data()}))}
   catch(e){if(rankOpen&&BD===b){box('<p>The ranking could not load. Check your connection and try again.</p><button class="b" id="rt">Try again</button>');$('rt').onclick=ranking}return}
   if(!rankOpen||BD!==b)return;let rank=0,last=-1;
   const rows=L.map((x,i)=>{const n=+x.done||0,me=x.id===b.u.uid;if(n!==last){rank=i+1;last=n}return `<li class="${me?'me':''}"><b>${rank}</b><span>${E(x.name)}${me?' (you)':''}<i style="width:${Math.min(100,n/T.length*100)}%"></i></span><em>${n}</em></li>`}).join('');
-  box((rows?`<ol class="rkl">${rows}</ol>`:'<p>No one has joined yet. Be the first.</p>')+(b.me?`<button class="b" id="lv">Leave the ranking</button>`:`<form id="jf"><label for="jn">Name to show</label><div class="row"><input id="jn" maxlength="30" required autocomplete="nickname" value="${E((b.u.displayName||'').split(' ')[0].slice(0,30))}"><button class="b go">Join</button></div><p class="sr">Everyone who signs in will see this name and how many topics you have done.</p></form>`)+'<p id="jm" role="alert"></p>');
-  const act=async(f,el)=>{el.disabled=true;try{await f();ranking()}catch(e){el.disabled=false;$('jm').textContent='That did not save. Check your connection and try again.'}};
-  if(b.me)$('lv').onclick=e=>act(async()=>{await b.F.deleteDoc(myDoc(b));b.me=null},e.target);
-  else $('jf').onsubmit=e=>{e.preventDefault();const name=$('jn').value.trim().slice(0,30);if(!name)return;act(async()=>{const d={name,done:score()};await b.F.setDoc(myDoc(b),{...d,t:b.F.serverTimestamp()});b.me=d},e.target.querySelector('button'))}}
+  box((rows?`<ol class="rkl">${rows}</ol>`:'<p>No one is on the ranking yet.</p>'))}
 $('rk').onclick=ranking;
 async function google(){ // public site: Google sign-in and Firestore
-  say('Your progress is saved in this browser. Sign in to keep it on every device.');settled=true;
+  say('Your progress is saved in this browser. Sign in to keep it on every device and join the ranking, which shows your first name and topics done.');settled=true;
   try{const [A,U,F]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
     const app=A.initializeApp(FB);auth=U.getAuth(app);const db=F.getFirestore(app),b=$('in');b.hidden=false;$('rk').hidden=false;let stop=null;
     U.onAuthStateChanged(auth,u=>{BD=u?{F,db,u,me:undefined}:null;if(rankOpen)ranking();stop?.();stop=null;ref=null;ready=false;b.textContent=u?'Sign out':'Sign in with Google';if(!u)return;
       loadMe();say('Signed in as '+(u.email||'you')+'. Loading your progress…');const d=F.doc(db,'users',u.uid);
       stop=F.onSnapshot(d,s=>{const rem=s.exists()?s.data().items:{},first=!ready;if(merge(rem)){local();paint()}
-        if(first&&!s.metadata.fromCache){ref={set:v=>F.setDoc(d,v)};ready=true;const c=clean(rem);if(Object.keys(S).some(k=>!c[k]||c[k].t<S[k].t)){dirty=true;push()}else say('Saved to '+(u.email||'your account')+'.')}},
+        if(first&&!s.metadata.fromCache){ref={set:v=>F.setDoc(d,v)};ready=true;const c=clean(rem);if(Object.keys(S).some(k=>!c[k]||c[k].t<S[k].t)){dirty=true;push()}else{say('Saved to '+(u.email||'your account')+'.');sendScore()}}},
         ()=>say('Could not load your saved progress. Changes are kept in this browser for now.'))});
     b.onclick=async()=>{b.disabled=true;try{if(auth.currentUser){if(ref&&dirty)await push();if(dirty)throw 0;stop?.();await U.signOut(auth);S={};try{localStorage.removeItem(KEY)}catch(e){}close(true);paint();say('Signed out. Your progress is safe in your account.')}
       else await U.signInWithPopup(auth,new U.GoogleAuthProvider())}catch(e){say(auth.currentUser?'Not signed out, because your last changes are not saved yet. Check your connection and try again.':'Sign-in did not finish. Allow pop-ups for this site and try again.')}b.disabled=false}
