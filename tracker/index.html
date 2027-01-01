@@ -26,23 +26,25 @@ header{padding:28px 0 22px}
 h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;font-weight:700}
 .top p{margin:6px 0 0;color:var(--mute);max-width:56ch}
 #in{min-height:48px;padding:0 18px;border:1.5px solid var(--ink);border-radius:8px;background:var(--card);font-weight:600;font-size:18px}.hb{display:flex;flex-wrap:wrap;gap:8px}
-#go{min-height:48px;padding:0 22px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;font-size:18px}
+#go small{display:block;font:500 14px/1.2 Barlow,sans-serif;opacity:.75}
+#go{text-align:left;line-height:1.2;min-height:52px;padding:6px 20px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;font-size:18px}
 .sw{margin-top:20px;background:#2a2d34;color:#f2f2ef;border-radius:10px;padding:14px 16px 16px;box-shadow:inset 0 2px 0 #474b55,inset 0 -3px 0 #191b20}
 .swt{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;margin-bottom:12px}
 .swt b{font-size:34px;line-height:1;font-family:"Barlow Semi Condensed",sans-serif}
 .swt span{font-size:15px;color:#c9ccd3}.swt span strong{color:#fff}
-#ports{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:6px}
-.pt{position:relative;border:0;background:#111317;border-radius:4px;height:64px;padding:0;overflow:hidden;color:#fff;font-weight:600;font-size:17px;box-shadow:inset 0 3px 5px #000}
-.pt i{position:absolute;inset:auto 0 0;height:var(--p);background:var(--s);transition:height .35s}
-.pt u{position:absolute;top:7px;left:50%;width:14px;height:5px;margin-left:-7px;border-radius:2px;background:#4a4e58}
+#ports{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.pt{position:relative;display:flex;align-items:center;gap:8px;border:0;background:#111317;border-radius:4px;height:44px;padding:0 10px;overflow:hidden;color:#fff;font-weight:600;font-size:15.5px;text-align:left;box-shadow:inset 0 2px 4px #000}
+.pt i{position:absolute;left:0;bottom:0;height:5px;width:var(--p);background:var(--s);transition:width .35s}
+.pt u{flex:none;width:9px;height:9px;border-radius:2px;background:#4a4e58}
 .pt.l u{background:#ffb52e}.pt.k u{background:#3ddc84}
-.pt span{position:absolute;inset:auto 0 9px;text-shadow:0 0 4px #000,0 0 2px #000}
+.pt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pt:hover{outline:2px solid #fff}
-@media(max-width:700px){#ports{grid-template-columns:repeat(9,minmax(0,1fr))}.pt{height:52px}}
+@media(max-width:900px){#ports{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){#ports{display:flex;overflow-x:auto;margin-inline:-16px;padding:2px 16px 4px;scrollbar-width:none}.pt{flex:none}}
 </style>
 <header><div class="w">
  <div class="top"><div><h1>Network roadmap tracker</h1></div>
- <div class="hb"><button id="in" hidden>Sign in with Google</button><button id="go">Start learning</button></div></div>
+ <div class="hb"><button id="in" hidden>Sign in with Google</button><button id="go"><small>Start</small>Loading…</button></div></div>
  <div class="sw"><div class="swt"><b id="pc">0%</b><span id="cn"></span></div><div id="ports" aria-label="Phases"></div></div>
 </div></header>
 <style>
@@ -95,7 +97,7 @@ main{padding-bottom:80px}
 @media(max-width:640px){.ph{display:flex;flex-direction:column;gap:18px;padding-left:22px}.ph::before{left:4px;margin:0}.ph svg{display:none}.mid{display:contents}.pr{order:9;display:flex;flex-direction:column;gap:6px}.pn{order:-2}.goal{order:-1;margin:-10px 0 0;padding:0}#q{flex-basis:100%}.seg{flex:1}.seg button{flex:1 0 auto}}
 @media(min-width:641px){.pr{display:flex;flex-direction:column;gap:6px;background:var(--bg)}}
 </style>
-<main class="w"><div id="map"></div><p id="none" hidden>Nothing matches. Try another word or choose All.</p></main>
+<main class="w"><div id="map"></div><div id="none" hidden><p id="nm"></p><button class="b" id="rsq">Show all topics</button></div></main>
 <style>
 #dr{position:fixed;z-index:9;inset:0 0 0 auto;width:min(420px,100%);background:var(--card);border-left:2px solid var(--ink);padding:16px 20px 24px;overflow:auto;box-shadow:-12px 0 40px #0003}
 @media(max-width:640px){#dr{inset:auto 0 0;max-height:78%;border-left:0;border-top:2px solid var(--ink);border-radius:14px 14px 0 0}}
@@ -557,6 +559,7 @@ const RS={
 "t16-ccnp-enterprise-then-a-professional-cloud-architect-exam":[["CCNP","ccnp@lbAgU5lR1O7L_5mCbNz_D"]],
 "t16-optional-comptia-network-and-security":[["CompTIA Network+","comptia-network@4RGbNOfMPDbBcvUFWTTCV"],["CompTIA Security+","comptia-security@AxeDcKK3cUtEojtHQPBw7"]]
 };
+const VT={"LkolbURrtTs": "OSI model, part 1", "0aGqGKrRE0g": "OSI model, part 2", "2iFFRqzX3yE": "OSI layers 5, 6 and 7", "gYN2qN11-wE": "How hosts communicate, part 1", "JI9Zm2tbUoE": "How hosts communicate, part 2", "AhOU2eOpmX0": "Everything switches do, part 1", "G7GyWjJtjNs": "Everything switches do, part 2", "BWZ-MHIhqjM": "What is subnetting (part 1)", "ljS07YTEJ2I": "Drawing the cheat sheet (part 2)", "5-wlfAdcmFQ": "Solving subnetting in 60 seconds (part 3)", "SM0kdVfhxZ0": "Subnetting practice examples (part 4)", "AzXys5kxpAM": "Everything routers do, part 1", "Ep-x_6kggKA": "How routers forward packets, part 2", "CM9BlFHB3q4": "OSPF areas and router types", "Wf755546JhA": "OSPF LSA types explained", "78x7_7og9XA": "Stub and NSSA areas", "1FOBkIoDbCc": "Type 1 and Type 2 LSAs in depth", "o_g-M7UBqI8": "Symmetric vs asymmetric encryption", "HHQ2QP_upGM": "Hashing and collisions", "0gGhuYOh-54": "What are access lists", "DR5ph1jY0Lk": "IPv6 ACLs", "ZkL10eoG1PY": "The TLS handshake", "LJDsdSh1CYM": "The complete TLS sequence", "HMoFvRK4HUo": "What is SSL, TLS and HTTPS", "Jefr7wFLu3M": "What is a PKI", "JA0vaIb4158": "The TLS 1.3 handshake", "wwwAXlE4OtU": "Do not design your network like this", "6-66D9J5PkY": "Data center networks", "VbEx7B_PTOE": "Linux for beginners, episode 1", "A3G-3hp88mo": "The Linux file system", "wOWhfNB_r-0": "Starting and stopping services", "vX3krP6JmOY": "Package management", "jwnvKOjmtEA": "sudo and managing users", "LfC6pv8VISk": "Managing processes", "mRMmlo_Uqcs": "Python, episode 1", "IXr0-J5XXMA": "Python, episode 2", "5-5Mf_L0UKw": "If and else in Python", "1KLgcBcWCsE": "Lists in Python", "bKFMS5C4CG0": "Docker networking", "eGz9DS-aIeY": "Docker containers 101", "7NLsuBIvVVA": "Installing networks", "L6P6ovTEPvU": "Cable issues", "rUONzfO11m8": "Switching issues", "3-KakmVmEpo": "Basic network device commands", "pbOi48USeVw": "Routing and IP issues", "UO3G_OJhBS4": "Wireless issues", "YtT8q2mUM9c": "Physical security", "5kY9kvzeWjA": "Security policies", "W_Npxwk4fbI": "Security awareness", "M_Af6_8JTuo": "On-path attacks", "ai6qS13gKRo": "Replay attacks", "hcaGiWteVTM": "VLAN hopping", "ttLNYwt-aq0": "MAC flooding", "6AcRzyPuOL8": "Rogue services", "2QijB5GtNE4": "ARP and DNS poisoning", "FVxENIjdAJk": "Performance issues", "CEZyq-fBn3w": "Network documentation", "cbHcjzlLjuc": "Configuration management", "48wRbMdHFVI": "Change management", "H9TYNjcpl-0": "Technical change management", "dsvNPjK0ihM": "Network redundancy", "Ok0XpAzwCVQ": "Power", "k7IOn3TiUc8": "How to pass Network+ N10-009", "KiEptGbnEBc": "How to pass Security+ SY0-701", "IYbtai7Nu2g": "Intro to the CLI", "SDocmq1c05s": "Lab: basic device security", "_S3greGajJA": "Virtualization and cloud", "K731pAS22Aw": "Containers", "cjFzOnm6u1g": "VLANs, part 1", "-tq7f3xtyLQ": "Lab: VLANs, part 1", "Jl9OOzNaBDU": "VLANs, part 2", "iRkFE_lpYgc": "Lab: VLANs, part 2", "OkPB028l2eE": "VLANs, part 3", "MQcCr3QW1vE": "Lab: VLANs, part 3", "j-bK-EFt9cY": "Spanning Tree, part 1", "nWpldCc8msY": "Spanning Tree, part 2", "Ev9gy7B5hx0": "Lab: analyzing STP", "EpazNsLlPps": "Rapid Spanning Tree", "zqzppl4LOwk": "PortFast", "jfC_AeJnuhY": "BPDU Guard and BPDU Filter", "2XE_PgkvSic": "Root Guard", "uJ5_Klha0ig": "Loop Guard", "vgw6Efre0Zw": "MSTP basics", "h8iuNNfiDW4": "MSTP regions", "xuo69Joy_Nc": "EtherChannel", "8gKF2fMMjA8": "Lab: configuring EtherChannel", "_hnMZBzXRRk": "CDP and LLDP", "4s8qqL7R9W8": "Lab: CDP and LLDP", "3ROdsfEUuhs": "IPv4 addressing, part 1", "FiAatRd84XI": "IPv4 addressing, part 2", "bQ8sdpGQu8c": "Subnetting, part 1", "IGhd-0di0Qo": "Subnetting, part 2", "z-JqCedc9EI": "Subnetting, part 3: VLSM", "Rn_E1Qv8--I": "Lab: VLSM", "ZNuXyOXae5U": "IPv6, part 1", "BrTMMOXFhDU": "IPv6, part 2", "BdsIahtrWIA": "Lab: IPv6, part 1", "WSBEVFANMmc": "Lab: IPv6, part 3", "Zfhpd7dl6QI": "Lab: IPv6, part 2", "hzkleGAC2_Y": "DHCP", "cgMsoIQB9Wk": "Lab: DHCP", "aHwAm8GYbn8": "Routing fundamentals", "4YrYV2io3as": "The life of a packet", "xSTgb8JLkvs": "Dynamic routing", "6I9UqdlNUEw": "Route selection", "YCv4-_sMvYE": "Static routing", "KuKC0G3LZc8": "Lab: floating static routes", "XHxOtIav2k8": "Lab: configuring static routes", "pvuaoJ9YzoI": "OSPF, part 1", "VtzfTA21ht0": "OSPF, part 2", "3ew26ujkiDI": "OSPF, part 3", "LeLRWjfylcs": "Lab: OSPF, part 1", "UEyQW-EcnY8": "Lab: OSPF, part 2", "Goekjm3bK5o": "Lab: OSPF, part 3", "43WnpwQMolo": "First hop redundancy protocols", "uho5Z2nFhb8": "Lab: configuring HSRP", "2TZCfTgopeg": "NAT, part 1", "kILDNs4KjYE": "NAT, part 2", "vNs1xxiwGJs": "Lab: dynamic NAT", "qGJaJx7OfUo": "NTP", "Miys7Ft9wWI": "Lab: NTP", "HXu0Ifj0oWU": "SNMP", "v8WxIytUdS4": "Lab: SNMP", "RaQPSKQ4J5A": "Syslog", "-R_CYM6Wm-Y": "Lab: Syslog", "50hcfsoBf4Q": "FTP and TFTP", "W9PLvA2wZ28": "Lab: FTP and TFTP", "4tsBgMCPVuc": "Intro to network automation", "7HhWCeXDTpA": "Software-defined networking", "H6FKJMiiL6E": "QoS, part 1", "4vurfhVjcMM": "QoS, part 2", "AvgYqI2qSD4": "SSH", "QnHq7iCOtTc": "Lab: SSH", "sHN3jOJIido": "Port security", "zZwhrxKeGj8": "Lab: port security", "qYYeg2kz1yE": "DHCP snooping", "HwbTKaIvL6s": "Dynamic ARP inspection", "z023_eRUtSo": "Standard ACLs", "dUttKY_CNXE": "Extended ACLs", "zesTvBZCESk": "ICMP", "aEEJphWMhQo": "Traceroute", "YLYnJ50m9Nc": "Lab: ICMP", "MOu7Pxj8Mpo": "Lab: traceroute", "Ge4644KUvh4": "VRF", "rLwWFBd_3Rw": "VRF-lite", "HCHFX5O1IaQ": "The TCP handshake", "-vgk9P-6dPY": "FINs vs resets", "8Mm5ep8MGMk": "3 things to check in every handshake", "BWILgDt6jz0": "Sequence numbers", "HTQLipAG27I": "Retransmissions and packet loss", "9xfjN5AR99I": "Sequence numbers, hands-on case", "Hq-nOMEPh4U": "Duplicate ACKs explained", "Qpkr_12RQ7k": "The receive window", "2PJVHvthrNU": "Window scaling", "x_5HlKEIViA": "Fixing a TCP zero window", "OU-A2EmVrKQ": "Wireshark for beginners", "-HDpYR_QSFw": "How to filter traffic", "Atde35_9AAc": "Where to capture traffic", "ZNS115MPsO0": "Reading captures with statistics", "nWvscuxqais": "Capturing network traffic", "DDMOY3RTfGw": "Fixing slow applications", "lKsA8EICnN0": "TCP completeness value", "l5k1ai_GBDE": "Terraform in 15 minutes", "POPP2WTJ8es": "What is infrastructure as code", "VnvRFRk_51k": "What is Kubernetes", "T4Z7visMM4E": "Kubernetes services", "5cNrTU6o3Fw": "Container communication in a pod", "WfyyVpEuvmM": "Accessing your MikroTik", "4d4s7cJjehk": "How to use WinBox", "H7Od7HtxEMc": "Default config and new WinBox", "HRiJiKC66WQ": "The MikroTik command line", "nBUh5Nk2F1k": "Adding a NAT rule", "d39IvN70Eb4": "Hardening your router", "vt_0BB6oV1w": "MPLS services, full lab", "q2_vwpCo37o": "MP-BGP L3VPN, full lab"};
 
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
@@ -611,7 +614,7 @@ PH.forEach(p=>{const sg=STAGES.find(s=>s.id===p.s);
   h+=`<section class="ph" id="phase-${p.n}" style="--s:var(--${p.s})"><svg aria-hidden="true"></svg>${side(L,'L')}<div class="mid"><button class="pn" data-ph="${p.n}">${p.n}. ${E(p.name)}<small></small></button>${p.projects.length?`<div class="pr"><h3>Projects</h3>${p.projects.map(node).join('')}</div>`:''}</div>${side(R,'R')}</section>`;
 });
 $('map').innerHTML=h;
-$('ports').innerHTML=PH.map(p=>`<button class="pt" data-ph="${p.n}" style="--s:var(--${p.s});--p:0%"><i></i><u></u><span>${p.n}</span></button>`).join('');
+$('ports').innerHTML=PH.map(p=>`<button class="pt" data-ph="${p.n}" style="--s:var(--${p.s});--p:0%"><i></i><u></u><span>${p.n} ${E(p.n?p.short:p.name)}</span></button>`).join('');
 function wires(){document.querySelectorAll('.ph').forEach(s=>{if(s.hidden)return;const v=s.querySelector('svg');if(getComputedStyle(v).display==='none')return;
   const b=s.getBoundingClientRect(),n=s.querySelector('.pn').getBoundingClientRect(),y=n.top-b.top+n.height/2;
   v.innerHTML=[...s.querySelectorAll('.gr:not([hidden])')].map(g=>{const r=g.getBoundingClientRect(),t=g.querySelector('.n:not([hidden])').getBoundingClientRect(),left=r.left<n.left,x1=(left?n.left:n.right)-b.left,x2=(left?r.right:r.left)-b.left,y2=t.top-b.top+t.height/2,m=(x1+x2)/2;return `<path d="M${x1} ${y}C${m} ${y} ${m} ${y2} ${x2} ${y2}"/>`}).join('')})}
@@ -628,7 +631,7 @@ function stats(){
   PH.forEach((p,i)=>{const a=n(p.items,'d'),t=p.items.length-n(p.items,'s'),full=a===t,b=$('ports').children[i];
     b.style.setProperty('--p',pct(a,t)+'%');b.className='pt '+(full?'k':a||n(p.items,'l')?'l':'');b.setAttribute('aria-label',`Phase ${p.n}, ${p.name}: ${a} of ${t} done`);b.title=`${p.name}: ${a} of ${t}`;
     document.querySelector(`#phase-${p.n} .pn small`).textContent=full?'Phase complete':`${a} of ${t} topics done`});
-  const x=next();$('go').textContent=!x?'All topics done':d||l?'Continue learning':'Start learning';$('go').disabled=!x}
+  const x=next();$('go').innerHTML=!x?'All topics done':`<small>${d||l?'Continue':'Start'}</small>${E(x.text.length>44?x.text.slice(0,42).replace(/[\s,;:]+\S*$/,'')+'…':x.text)}`;$('go').disabled=!x}
 function show(){const q=$('q').value.trim().toLowerCase();let any=false;
   for(const id in IT){const o=IT[id],s=st(id);
     const f=filter==='all'||(filter==='ccna'?(o.k==='t'?o.ccna:o.k==='c'&&o.i===0):!(s==='d'||s==='s'));
@@ -636,7 +639,7 @@ function show(){const q=$('q').value.trim().toLowerCase();let any=false;
     $('n-'+id).hidden=!(f&&hit);if(f&&hit)any=true}
   document.querySelectorAll('.gr,.pr,.cert,.ph').forEach(g=>g.hidden=!g.querySelector('.n:not([hidden])'));
   document.querySelectorAll('.stage').forEach(g=>{let e=g.nextElementSibling,v=false;while(e&&!e.classList.contains('stage')){if(!e.hidden)v=true;e=e.nextElementSibling}g.hidden=!v});
-  $('none').hidden=any;requestAnimationFrame(wires)}
+  $('none').hidden=any;if(!any)$('nm').textContent=q?`No topic matches “${$('q').value.trim()}”${filter==='all'?'':' in this filter'}.`:'Nothing left to do. Every topic is done or skipped.';requestAnimationFrame(wires)}
 function paint(){for(const id in IT)mark(IT[id]);stats();show();if(open&&!$('dr').contains(document.activeElement))panel(open)}
 // ---- change status, with undo
 let undo=null,tt;
@@ -647,7 +650,7 @@ $('un').onclick=()=>{if(!undo)return;undo.forEach(([id,s])=>{S[id]={s,t:Date.now
 const sync=()=>{$('dr').querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st(open)));if(IT[open]?.k==='t')need(IT[open])};
 const head=t=>`<div class="h"><span>${t}</span><button class="b" id="cl">Close</button></div>`;
 const AM=8,tm=m=>m<60?m+' min':m<600?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):Math.round(m/60)+' h';
-const row=x=>`<li><button data-r="${E(rid(x))}" aria-pressed="${seen(x)}" aria-label="Mark as finished"><i>${seen(x)?'✓':''}</i></button><a href="${x[0]==='v'?'https://www.youtube.com/watch?v='+x[1]:E(x[1])}" target="_blank" rel="noopener">${x[0]==='v'?'Video by '+E(x[2]):E(x[3])}<small>${x[0]==='v'?'YouTube, '+tm(x[3]):'Article, '+E(x[2])}</small></a></li>`;
+const row=x=>`<li><button data-r="${E(rid(x))}" aria-pressed="${seen(x)}" aria-label="Mark as finished"><i>${seen(x)?'✓':''}</i></button><a href="${x[0]==='v'?'https://www.youtube.com/watch?v='+x[1]:E(x[1])}" target="_blank" rel="noopener">${x[0]==='v'?E(VT[x[1]]||'Video by '+x[2]):E(x[3])}<small>${x[0]==='v'?(VT[x[1]]?'Video, '+E(x[2]):'YouTube')+', '+tm(x[3]):'Article, '+E(x[2])}</small></a></li>`;
 const pl=(n,w)=>n?`${n} ${w}${n>1?'s':''}`:'';
 function need(o){const l=o.res[0],v=l.filter(x=>x[0]==='v'),a=l.length-v.length,c=l.filter(seen).length,m=v.reduce((s,x)=>s+x[3],0)+a*AM,e=$('nd');if(!e)return;
   const all=c===l.length;e.classList.toggle('k',all);e.innerHTML=all?`<strong>You've finished everything you need.</strong><br>${st(o.id)==='d'?'This topic is done.':'If you can explain it in your own words, mark it Done.'}`:`<strong>${l.length===1?'1 is enough':l.length+' are enough'}: ${[pl(v.length,'video'),pl(a,'article')].filter(Boolean).join(' and ')}</strong><br>About ${tm(m)}. ${c?c+' of '+l.length+' finished.':''}`}
@@ -676,7 +679,7 @@ $('dr').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='c
   if(on&&!st(open)){S[open]={s:'l',t:Date.now(),n:note(open)};sync()}T.forEach(t=>{if(t.res.flat().some(x=>rid(x)===k))mark(t)});stats();need(o);save()}else if('s'in b.dataset)set([open],b.dataset.s);else if(b.dataset.go)jump(b.dataset.go)};
 $('ports').onclick=e=>{const b=e.target.closest('.pt');if(!b)return;filter='all';$('q').value='';press();show();scrollTo_($('phase-'+b.dataset.ph),'start')};
 $('go').onclick=()=>{const x=next();if(x)jump(x.id)};
-$('q').oninput=show;
+$('q').oninput=show;$('rsq').onclick=()=>{filter='all';$('q').value='';press();show();$('q').focus()};
 const press=()=>$('fl').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
 $('fl').onclick=e=>{const f=e.target.dataset.f;if(f){filter=f;press();show()}};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dr').hidden)close()});
