@@ -116,9 +116,9 @@ main{padding-bottom:80px}
 #to{position:fixed;z-index:10;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:8px;padding:4px 6px 4px 16px;max-width:calc(100% - 32px)}
 #to button{min-height:44px;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;padding:0 10px}
 #dr .sr{color:var(--mute);font-size:15px;margin-top:10px}
-.rkl{list-style:none;margin:0 0 20px;padding:0}.rkl li{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid var(--line)}
-.rkl b{width:28px;font-size:18px}.rkl span{flex:1;overflow-wrap:anywhere;font-weight:500}.rkl span i{display:block;height:5px;margin-top:5px;border-radius:3px;background:var(--done);min-width:3px}
-.rkl em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}.rkl .me{background:var(--doneb);border-radius:8px}
+#dr ol{list-style:none;margin:0 0 20px;padding:0}#dr ol li{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid var(--line)}
+#dr ol b{width:28px;font-size:18px}#dr ol span{flex:1;overflow-wrap:anywhere;font-weight:500}#dr ol span i{display:block;height:5px;margin-top:5px;border-radius:3px;background:var(--done);min-width:3px}
+#dr ol em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}#dr ol .me{background:var(--doneb);border-radius:8px}
 </style>
 <aside id="dr" aria-label="Details" hidden></aside>
 <div id="to" role="status" hidden><span></span><button id="un">Undo</button></div>
@@ -607,7 +607,7 @@ async function ranking(){close(true);rankOpen=true;const b=BD,box=h=>{if(!rankOp
   box('Loading the ranking…');
   try{await sendScore(true);const q=await wait(b.F.getDocs(b.F.query(b.F.collection(b.db,'board'),b.F.orderBy('done','desc'),b.F.limit(100))));
     let rank=0,last=-1;const rows=q.docs.map((x,i)=>{const v=x.data(),n=+v.done||0,me=x.id===b.u.uid;if(n!==last){rank=i+1;last=n}return `<li class="${me?'me':''}"><b>${rank}</b><span>${E(v.name)}${me?' (you)':''}<i style="width:${Math.min(100,n/T.length*100)}%"></i></span><em>${n}</em></li>`}).join('');
-    box(rows?`<ol class="rkl">${rows}</ol>`:'No one is on the ranking yet.')}
+    box(rows?`<ol>${rows}</ol>`:'No one is on the ranking yet.')}
   catch(e){box(`<p>The ranking could not load (${E(e.code||e.message||'unknown error')}). If you use an ad blocker, turn it off for this site and try again.</p><button class="b" id="rt">Try again</button>`);if($('rt'))$('rt').onclick=ranking}}
 $('rk').onclick=ranking;
 async function google(){ // public site: Google sign-in and Firestore
